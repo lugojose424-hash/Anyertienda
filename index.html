@@ -1,0 +1,2177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ANYER BOUTIQUE — Joyería y Accesorios Finos</title>
+  <meta name="description" content="Boutique exclusiva de accesorios, joyería fina, carteras, relojes y detalles con estilo, con panel de administración y pedidos personalizados por WhatsApp." />
+  <meta property="og:title" content="ANYER BOUTIQUE — Joyería y Accesorios Finos" />
+  <meta property="og:description" content="Boutique exclusiva de accesorios, joyería fina, carteras, relojes y detalles con estilo." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <!-- Google Fonts: Playfair Display & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          },
+          colors: {
+            brand: {
+              DEFAULT: '#C5A059', // Gold luxury
+              dark: '#9A7B38',
+              light: '#FBF8F2',
+              accent: '#1A1A1A',
+            },
+            luxury: {
+              bg: '#FAF8F5',
+              card: '#FFFFFF',
+              border: '#E8E3DD',
+              text: '#1F1F1F',
+              gold: '#C5A059',
+            }
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #FAF8F5;
+      color: #1F1F1F;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .font-serif {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* Ocultar scrollbar en barra de categorías */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Animaciones suaves */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+    .animate-slide-up {
+      animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Limitador de 2 líneas */
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .dropzone-active {
+      border-color: #C5A059 !important;
+      background-color: #FBF8F2 !important;
+    }
+  </style>
+</head>
+<body class="pb-24 md:pb-0 flex flex-col min-h-screen selection:bg-[#C5A059] selection:text-white">
+
+  <!-- Barra superior elegante -->
+  <div class="bg-[#1A1A1A] text-[#FAF8F5] text-[11px] sm:text-xs tracking-wider py-2 px-3 text-center border-b border-[#333]">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-6 gap-y-1 font-light">
+      <span class="flex items-center gap-1.5"><i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#C5A059]"></i> Envío cortesía en pedidos superiores a $35.00</span>
+      <span class="hidden sm:inline opacity-40">|</span>
+      <span class="flex items-center gap-1.5"><i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#C5A059]"></i> Garantía de Autenticidad y Calidad ANYER</span>
+      <span class="hidden md:inline opacity-40">|</span>
+      <span class="hidden md:flex items-center gap-1.5"><i data-lucide="gem" class="w-3.5 h-3.5 text-[#C5A059]"></i> Colección Exclusiva</span>
+    </div>
+  </div>
+
+  <!-- Header Fijo Boutique -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E8E3DD] shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5">
+      <div class="flex items-center justify-between gap-3 sm:gap-6">
+        
+        <!-- Logo ANYER (Click 5 veces rápido para abrir admin) -->
+        <button onclick="handleLogoClick()" class="flex items-center gap-2.5 shrink-0 group focus:outline-none text-left" title="ANYER Boutique">
+          <div class="w-10 h-10 rounded-full bg-[#1A1A1A] flex items-center justify-center text-[#C5A059] shadow-sm group-hover:scale-105 transition-transform border border-[#C5A059]/30">
+            <i data-lucide="gem" class="w-5 h-5"></i>
+          </div>
+          <div class="leading-tight">
+            <span class="block font-serif text-xl sm:text-2xl font-bold tracking-widest text-[#1A1A1A]">ANYER</span>
+            <span class="block text-[9px] uppercase tracking-widest text-[#8C8275] font-semibold -mt-0.5">Boutique & Accesorios</span>
+          </div>
+        </button>
+
+        <!-- Barra de búsqueda sofisticada -->
+        <div class="flex-1 max-w-xl relative hidden sm:block">
+          <i data-lucide="search" class="w-4 h-4 text-[#8C8275] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Buscar collares, zarcillos, carteras, relojes..."
+            class="w-full pl-10 pr-9 py-2.5 bg-[#FAF8F5] border border-[#E8E3DD] focus:border-[#C5A059] focus:bg-white rounded-full text-xs sm:text-sm transition-all outline-none text-[#1F1F1F] placeholder-[#9CA3AF]"
+            oninput="handleSearch(this.value)"
+          />
+          <button
+            id="clearSearchBtn"
+            onclick="clearSearch()"
+            class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700 p-0.5"
+            title="Limpiar"
+          >
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Botones de navegación (Tienda, Favoritos, Carrito) -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            id="navShopBtn"
+            onclick="switchView('shop')"
+            class="hidden md:flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold transition-colors bg-[#FBF8F2] text-[#9A7B38] border border-[#C5A059]/20"
+          >
+            <i data-lucide="store" class="w-4 h-4"></i>
+            <span>Catálogo</span>
+          </button>
+
+          <!-- Favoritos -->
+          <button
+            onclick="toggleFavoritesFilter()"
+            id="favFilterBtn"
+            class="relative p-2.5 rounded-full hover:bg-gray-100 text-[#1F1F1F] transition-colors border border-transparent hover:border-gray-200"
+            title="Mis Favoritos"
+          >
+            <i data-lucide="heart" class="w-5 h-5"></i>
+            <span id="favCountBadge" class="hidden absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 bg-[#1A1A1A] text-white text-[10px] font-bold rounded-full flex items-center justify-center border border-white">0</span>
+          </button>
+
+          <!-- Carrito -->
+          <button
+            onclick="openCartDrawer()"
+            class="relative flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#1A1A1A] hover:bg-[#2D2D2D] text-white transition-all shadow-sm"
+            title="Ver Carrito"
+          >
+            <i data-lucide="shopping-bag" class="w-4 h-4 text-[#C5A059]"></i>
+            <span class="hidden sm:inline text-xs font-medium tracking-wide">Bolsa</span>
+            <span id="cartCountBadge" class="min-w-[18px] h-[18px] px-1 bg-[#C5A059] text-white text-[10px] font-bold rounded-full flex items-center justify-center">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Búsqueda móvil -->
+      <div class="mt-2.5 relative sm:hidden">
+        <i data-lucide="search" class="w-4 h-4 text-[#8C8275] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+        <input
+          id="searchInputMobile"
+          type="text"
+          placeholder="Buscar zarcillos, carteras, relojes..."
+          class="w-full pl-10 pr-8 py-2 bg-[#FAF8F5] border border-[#E8E3DD] focus:border-[#C5A059] rounded-full text-xs transition-all outline-none"
+          oninput="handleSearch(this.value)"
+        />
+      </div>
+    </div>
+
+    <!-- Barra horizontal desplazable de categorías estilo boutique -->
+    <div class="border-t border-[#E8E3DD] bg-white">
+      <div class="max-w-7xl mx-auto px-4">
+        <div id="categoryChips" class="flex items-center gap-3 overflow-x-auto no-scrollbar py-2.5">
+          <!-- Renderizado por JS -->
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-1 space-y-6">
+
+    <!-- ==================== VISTA 1: TIENDA / BOUTIQUE ==================== -->
+    <section id="shopView" class="space-y-6 animate-fade">
+
+      <!-- Hero Banner Editorial Boutique -->
+      <div class="relative overflow-hidden rounded-2xl bg-[#1A1A1A] text-white p-6 sm:p-10 shadow-lg border border-[#333]">
+        <div class="relative z-10 max-w-xl space-y-3">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#C5A059]/20 text-[#C5A059] border border-[#C5A059]/40 text-[11px] font-semibold tracking-widest uppercase">
+            <i data-lucide="crown" class="w-3.5 h-3.5"></i>
+            Nueva Colección 2026
+          </span>
+          <h1 class="font-serif text-2xl sm:text-4xl font-normal tracking-wide leading-tight">
+            Elegancia y distinción en cada <span class="italic text-[#C5A059]">detalle</span>
+          </h1>
+          <p class="text-xs sm:text-sm text-gray-300 font-light leading-relaxed">
+            Descubre nuestra selección curada de joyería fina, zarcillos sofisticados, carteras de diseño y accesorios que realzan tu estilo único.
+          </p>
+          <div class="pt-2 flex items-center gap-3">
+            <button
+              onclick="resetAllFilters()"
+              class="px-6 py-2.5 rounded-full bg-[#C5A059] hover:bg-[#B89742] text-white text-xs font-semibold tracking-wider uppercase transition-all shadow-sm"
+            >
+              Explorar Catálogo
+            </button>
+          </div>
+        </div>
+        <div class="absolute right-0 top-0 bottom-0 w-1/2 opacity-25 md:opacity-40 pointer-events-none hidden sm:block bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#C5A059] via-transparent to-transparent"></div>
+      </div>
+
+      <!-- Barra de estado y ordenamiento -->
+      <div class="bg-white rounded-xl p-3 sm:px-5 shadow-xs border border-[#E8E3DD] flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 text-xs sm:text-sm">
+          <span id="resultsCount" class="font-bold text-[#1F1F1F]">0 piezas</span>
+          <span id="activeFilterPill" class="hidden inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FBF8F2] text-[#9A7B38] border border-[#C5A059]/30 text-xs font-semibold">
+            <span id="activeFilterText"></span>
+            <button onclick="resetAllFilters()" class="hover:text-red-600"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2 w-full sm:w-auto">
+          <label for="sortSelect" class="text-xs text-[#8C8275] font-medium shrink-0">Ordenar por:</label>
+          <select
+            id="sortSelect"
+            onchange="handleSort(this.value)"
+            class="flex-1 sm:flex-none bg-[#FAF8F5] border border-[#E8E3DD] rounded-lg px-3 py-1.5 text-xs font-medium text-[#1F1F1F] outline-none focus:border-[#C5A059]"
+          >
+            <option value="featured">Recomendados</option>
+            <option value="price_asc">Precio: Menor a Mayor</option>
+            <option value="price_desc">Precio: Mayor a Menor</option>
+            <option value="bestsellers">Más Populares</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Cuadrícula de Productos Boutique -->
+      <div id="productsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-5">
+        <!-- Renderizado por JS -->
+      </div>
+
+      <!-- Estado vacío -->
+      <div id="emptyShopState" class="hidden bg-white rounded-2xl p-12 text-center border border-[#E8E3DD]">
+        <div class="w-16 h-16 mx-auto mb-3 rounded-full bg-[#FBF8F2] text-[#C5A059] flex items-center justify-center border border-[#C5A059]/20">
+          <i data-lucide="search-x" class="w-7 h-7"></i>
+        </div>
+        <h3 class="font-serif text-lg font-bold text-[#1F1F1F]">No se encontraron piezas</h3>
+        <p class="text-xs text-[#8C8275] mt-1 mb-5">Intenta buscar con otros términos o limpia los filtros seleccionados.</p>
+        <button onclick="resetAllFilters()" class="px-6 py-2.5 rounded-full bg-[#1A1A1A] text-white text-xs font-semibold tracking-wider uppercase hover:bg-[#333] transition-colors">
+          Ver todo el catálogo
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== VISTA 2: ADMIN / PANEL DE GESTIÓN ==================== -->
+    <section id="adminView" class="hidden space-y-6 animate-fade">
+
+      <!-- Cabecera Admin -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white rounded-2xl p-5 shadow-xs border border-[#E8E3DD]">
+        <div>
+          <h2 class="font-serif text-xl font-bold text-[#1F1F1F] flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-xl bg-[#FBF8F2] text-[#C5A059] flex items-center justify-center border border-[#C5A059]/30">
+              <i data-lucide="sliders" class="w-5 h-5"></i>
+            </span>
+            Panel de Administración · ANYER Boutique
+          </h2>
+          <p class="text-xs text-[#8C8275] mt-0.5">Gestión de inventario, colecciones, fotos y seguridad de la boutique.</p>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <button
+            onclick="adminLogout()"
+            class="px-4 py-2 rounded-full border border-red-200 hover:bg-red-50 text-xs font-semibold text-red-600 flex items-center gap-1.5 transition-colors"
+          >
+            <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+            Cerrar Sesión
+          </button>
+          <button
+            onclick="switchView('shop')"
+            class="px-4 py-2 rounded-full border border-[#E8E3DD] hover:bg-gray-50 text-xs font-semibold text-[#1F1F1F] flex items-center gap-1.5 transition-colors"
+          >
+            <i data-lucide="store" class="w-3.5 h-3.5"></i>
+            Ir a la Tienda
+          </button>
+        </div>
+      </div>
+
+      <!-- Pestañas del Admin -->
+      <div class="flex border-b border-[#E8E3DD] gap-6 text-xs sm:text-sm font-semibold">
+        <button onclick="switchAdminTab('upload')" id="tabUploadBtn" class="pb-3 border-b-2 border-[#C5A059] text-[#1F1F1F] flex items-center gap-2">
+          <i data-lucide="plus-circle" class="w-4 h-4 text-[#C5A059]"></i>
+          <span id="tabUploadLabel">Nuevo Artículo</span>
+        </button>
+        <button onclick="switchAdminTab('inventory')" id="tabInventoryBtn" class="pb-3 border-b-2 border-transparent text-[#8C8275] hover:text-[#1F1F1F] flex items-center gap-2">
+          <i data-lucide="package" class="w-4 h-4"></i>
+          Inventario (<span id="invTabCount">0</span>)
+        </button>
+        <button onclick="switchAdminTab('settings')" id="tabSettingsBtn" class="pb-3 border-b-2 border-transparent text-[#8C8275] hover:text-[#1F1F1F] flex items-center gap-2">
+          <i data-lucide="settings" class="w-4 h-4"></i>
+          Configuración y Seguridad
+        </button>
+      </div>
+
+      <!-- PESTAÑA 1: NUEVO / EDITAR ARTÍCULO -->
+      <div id="adminTabUpload" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Formulario (8 cols) -->
+        <div class="lg:col-span-8 bg-white rounded-2xl p-5 sm:p-6 shadow-xs border border-[#E8E3DD]">
+          <div class="flex items-center justify-between mb-4 pb-3 border-b border-[#E8E3DD]">
+            <h3 id="formHeading" class="font-serif text-lg font-bold text-[#1F1F1F]">Publicar Nueva Pieza</h3>
+            <button id="cancelEditBtn" onclick="resetProductForm()" class="hidden text-xs text-red-600 font-semibold hover:underline">Cancelar edición</button>
+          </div>
+
+          <form id="productForm" onsubmit="handleSaveProduct(event)" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-[#1F1F1F] mb-1">Nombre de la pieza *</label>
+                <input
+                  id="prodTitle"
+                  type="text"
+                  required
+                  placeholder="Ej. Zarcillos de Perla Dorada"
+                  class="w-full bg-[#FAF8F5] border border-[#E8E3DD] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm focus:border-[#C5A059] outline-none"
+                  oninput="updateLivePreview()"
+                />
+              </div>
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <label class="text-xs font-semibold text-[#1F1F1F]">Categoría *</label>
+                  <button type="button" onclick="toggleNewCategoryBox()" class="text-[11px] text-[#C5A059] hover:underline font-semibold">+ Nueva categoría</button>
+                </div>
+                <select
+                  id="prodCategory"
+                  required
+                  class="w-full bg-[#FAF8F5] border border-[#E8E3DD] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm focus:border-[#C5A059] outline-none"
+                  onchange="handleCategorySelectChange()"
+                >
+                  <!-- Llenado por JS -->
+                </select>
+              </div>
+            </div>
+
+            <!-- Input nueva categoría desplegable -->
+            <div id="newCategoryBox" class="hidden p-3 bg-[#FBF8F2] rounded-xl border border-[#C5A059]/30 flex items-center gap-2">
+              <input id="newCategoryInput" type="text" placeholder="Nombre de la nueva categoría..." class="flex-1 bg-white border border-[#E8E3DD] rounded-lg px-3 py-1.5 text-xs outline-none focus:border-[#C5A059]" />
+              <button type="button" onclick="createCustomCategory()" class="px-3 py-1.5 bg-[#C5A059] text-white text-xs font-semibold rounded-lg hover:bg-[#B89742]">Crear</button>
+              <button type="button" onclick="toggleNewCategoryBox()" class="text-xs text-gray-500 px-2">Cancelar</button>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-[#1F1F1F] mb-1">Precio ($) *</label>
+                <input
+                  id="prodPrice"
+                  type="number"
+                  step="0.01"
+                  required
+                  placeholder="25.00"
+                  class="w-full bg-[#FAF8F5] border border-[#E8E3DD] rounded-xl px-3 py-2 text-xs sm:text-sm focus:border-[#C5A059] outline-none"
+                  oninput="updateLivePreview()"
+                />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-[#1F1F1F] mb-1">Precio anterior ($)</label>
+                <input
+                  id="prodOldPrice"
+                  type="number"
+                  step="0.01"
+                  placeholder="35.00"
+                  class="w-full bg-[#FAF8F5] border border-[#E8E3DD] rounded-xl px-3 py-2 text-xs sm:text-sm focus:border-[#C5A059] outline-none"
+                  oninput="updateLivePreview()"
+                />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-[#1F1F1F] mb-1">Stock *</label>
+                <input
+                  id="prodStock"
+                  type="number"
+                  required
+                  value="10"
+                  class="w-full bg-[#FAF8F5] border border-[#E8E3DD] rounded-xl px-3 py-2 text-xs sm:text-sm focus:border-[#C5A059] outline-none"
+                  oninput="updateLivePreview()"
+                />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-[#1F1F1F] mb-1">Vendidos</label>
+                <input
+                  id="prodSold"
+                  type="number"
+                  value="0"
+                  class="w-full bg-[#FAF8F5] border border-[#E8E3DD] rounded-xl px-3 py-2 text-xs sm:text-sm focus:border-[#C5A059] outline-none"
+                  oninput="updateLivePreview()"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-[#1F1F1F] mb-1">Etiqueta Boutique</label>
+                <select id="prodBadge" class="w-full bg-[#FAF8F5] border border-[#E8E3DD] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm focus:border-[#C5A059] outline-none" onchange="updateLivePreview()">
+                  <option value="">Sin etiqueta</option>
+                  <option value="Exclusivo">Exclusivo</option>
+                  <option value="Nuevo">Nuevo Ingreso</option>
+                  <option value="Edición Limitada">Edición Limitada</option>
+                  <option value="Bestseller">Bestseller</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-[#1F1F1F] mb-1">Variantes (separadas por coma)</label>
+                <input
+                  id="prodVariants"
+                  type="text"
+                  placeholder="Dorado, Plateado, Oro Rosa"
+                  class="w-full bg-[#FAF8F5] border border-[#E8E3DD] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm focus:border-[#C5A059] outline-none"
+                />
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="text-xs font-semibold text-[#1F1F1F]">Descripción detallada</label>
+                <span id="descCharCount" class="text-[10px] text-gray-400">0 / 600</span>
+              </div>
+              <textarea
+                id="prodDescription"
+                rows="3"
+                maxlength="600"
+                placeholder="Detalles de materiales, medidas, acabados..."
+                class="w-full bg-[#FAF8F5] border border-[#E8E3DD] rounded-xl p-3 text-xs sm:text-sm focus:border-[#C5A059] outline-none resize-none"
+                oninput="document.getElementById('descCharCount').textContent = this.value.length + ' / 600'"
+              ></textarea>
+            </div>
+
+            <!-- Carga y compresión de fotos -->
+            <div class="space-y-2">
+              <label class="block text-xs font-semibold text-[#1F1F1F]">Fotografías de la pieza (Máx. 5)</label>
+              <div
+                id="photoDropzone"
+                class="border-2 border-dashed border-[#E8E3DD] hover:border-[#C5A059] rounded-2xl p-5 text-center bg-[#FAF8F5] transition-all cursor-pointer relative"
+                onclick="document.getElementById('hiddenFileInput').click()"
+              >
+                <input id="hiddenFileInput" type="file" accept="image/*" multiple class="hidden" onchange="handleFileSelect(event)" />
+                <div class="w-10 h-10 mx-auto mb-2 rounded-full bg-white text-[#C5A059] flex items-center justify-center shadow-xs border border-[#E8E3DD]">
+                  <i data-lucide="camera" class="w-5 h-5"></i>
+                </div>
+                <p class="text-xs font-medium text-[#1F1F1F]">Arrastra fotos aquí o <span class="text-[#C5A059] underline">examina tus archivos</span></p>
+                <p class="text-[10px] text-[#8C8275] mt-0.5">Compresión automática inteligente para máxima velocidad</p>
+              </div>
+
+              <!-- URL externa opcional -->
+              <div class="flex gap-2 pt-1">
+                <input id="imageUrlInput" type="url" placeholder="O pega URL de imagen directa..." class="flex-1 bg-[#FAF8F5] border border-[#E8E3DD] rounded-xl px-3 py-2 text-xs outline-none focus:border-[#C5A059]" />
+                <button type="button" onclick="addImageFromUrl()" class="px-4 py-2 bg-gray-900 hover:bg-[#333] text-white text-xs font-semibold rounded-xl">Agregar URL</button>
+              </div>
+
+              <!-- Miniaturas cargadas -->
+              <div id="uploadedPhotosPreview" class="grid grid-cols-5 gap-2.5 pt-2">
+                <!-- JS -->
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-[#E8E3DD] flex justify-end gap-3">
+              <button
+                type="submit"
+                id="submitProductBtn"
+                class="px-6 py-3 rounded-full bg-[#1A1A1A] hover:bg-[#333] text-white text-xs font-semibold tracking-wider uppercase shadow-sm flex items-center gap-2 transition-all"
+              >
+                <i data-lucide="check" class="w-4 h-4 text-[#C5A059]"></i>
+                <span>Publicar en ANYER</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Vista previa en tiempo real (4 cols) -->
+        <div class="lg:col-span-4 space-y-4">
+          <div class="bg-white rounded-2xl p-5 shadow-xs border border-[#E8E3DD] sticky top-20">
+            <h4 class="font-serif text-sm font-bold text-[#1F1F1F] mb-3 flex items-center gap-1.5">
+              <i data-lucide="eye" class="w-4 h-4 text-[#C5A059]"></i>
+              Vista Previa en Tienda
+            </h4>
+            <div id="liveCardPreview" class="max-w-xs mx-auto">
+              <!-- Renderizado por JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PESTAÑA 2: INVENTARIO -->
+      <div id="adminTabInventory" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl p-5 shadow-xs border border-[#E8E3DD] space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="relative flex-1 max-w-md">
+              <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              <input
+                id="invSearchInput"
+                type="text"
+                placeholder="Buscar en el inventario..."
+                class="w-full pl-10 pr-4 py-2 bg-[#FAF8F5] border border-[#E8E3DD] rounded-xl text-xs outline-none focus:border-[#C5A059]"
+                oninput="renderInventoryTable()"
+              />
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="exportCatalogJSON()" class="px-3.5 py-2 rounded-xl border border-[#E8E3DD] hover:bg-gray-50 text-xs font-semibold text-[#1F1F1F] flex items-center gap-1.5">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                Exportar JSON
+              </button>
+              <label class="px-3.5 py-2 rounded-xl bg-[#1A1A1A] hover:bg-[#333] text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer shadow-xs">
+                <i data-lucide="upload" class="w-3.5 h-3.5 text-[#C5A059]"></i>
+                Importar JSON
+                <input type="file" accept=".json" class="hidden" onchange="importCatalogJSON(event)" />
+              </label>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-[#E8E3DD] text-[11px] font-bold text-[#8C8275] uppercase tracking-wider">
+                  <th class="py-3 px-2">Pieza</th>
+                  <th class="py-3 px-2">Categoría</th>
+                  <th class="py-3 px-2">Precio</th>
+                  <th class="py-3 px-2">Estado Stock</th>
+                  <th class="py-3 px-2 text-right">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="inventoryTableBody" class="divide-y divide-[#E8E3DD] text-xs">
+                <!-- JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- PESTAÑA 3: CONFIGURACIÓN Y SEGURIDAD -->
+      <div id="adminTabSettings" class="hidden space-y-6 max-w-2xl">
+        <div class="bg-white rounded-2xl p-6 shadow-xs border border-[#E8E3DD] space-y-5">
+          <div>
+            <h3 class="font-serif text-lg font-bold text-[#1F1F1F] flex items-center gap-2">
+              <i data-lucide="shield-alert" class="w-5 h-5 text-[#C5A059]"></i>
+              Credenciales de Acceso al Administrador
+            </h3>
+            <p class="text-xs text-[#8C8275] mt-0.5">Modifica tu usuario y contraseña de administrador. Estos cambios se guardan de forma segura en tu navegador.</p>
+          </div>
+
+          <form onsubmit="handleUpdateAdminCredentials(event)" class="space-y-4 pt-2">
+            <div>
+              <label class="block text-xs font-semibold text-[#1F1F1F] mb-1">Nombre de Usuario Administrador</label>
+              <input id="adminNewUsername" type="text" required class="w-full bg-[#FAF8F5] border border-[#E8E3DD] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm outline-none focus:border-[#C5A059]" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-[#1F1F1F] mb-1">Nueva Contraseña</label>
+              <input id="adminNewPassword" type="password" placeholder="Dejar en blanco para mantener la actual" class="w-full bg-[#FAF8F5] border border-[#E8E3DD] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm outline-none focus:border-[#C5A059]" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-[#1F1F1F] mb-1">Confirmar Contraseña Actual (o nueva)</label>
+              <input id="adminCurrentPassword" type="password" required placeholder="Contraseña actual para verificar" class="w-full bg-[#FAF8F5] border border-[#E8E3DD] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm outline-none focus:border-[#C5A059]" />
+            </div>
+            <div class="pt-2">
+              <button type="submit" class="px-6 py-2.5 rounded-full bg-[#1A1A1A] hover:bg-[#333] text-white text-xs font-semibold tracking-wider uppercase shadow-xs">
+                Actualizar Credenciales
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 shadow-xs border border-[#E8E3DD] space-y-4">
+          <h3 class="font-serif text-lg font-bold text-[#1F1F1F]">Restaurar Catálogo Original</h3>
+          <p class="text-xs text-[#8C8275]">Si deseas volver a cargar los artículos de demostración iniciales de la boutique ANYER, haz clic abajo.</p>
+          <button onclick="confirmRestoreSamples()" class="px-5 py-2.5 rounded-full border border-red-300 text-red-600 hover:bg-red-50 text-xs font-semibold transition-colors">
+            Restaurar Muestras de Fábrica
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Boutique -->
+  <footer class="bg-[#1A1A1A] text-gray-300 border-t border-[#333] mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center text-center md:text-left">
+        <div>
+          <span class="font-serif text-2xl font-bold tracking-widest text-white">ANYER</span>
+          <p class="text-xs text-gray-400 mt-1">Boutique exclusiva de accesorios y joyería fina.</p>
+        </div>
+        <div class="flex flex-wrap justify-center gap-6 text-xs font-medium text-gray-300">
+          <a href="#" onclick="switchView('shop'); return false;" class="hover:text-[#C5A059] transition-colors">Catálogo</a>
+          <a href="#" onclick="openCartDrawer(); return false;" class="hover:text-[#C5A059] transition-colors">Mi Bolsa</a>
+          <a href="https://wa.me/584120000000" target="_blank" rel="noopener" class="hover:text-[#C5A059] transition-colors">Atención por WhatsApp</a>
+        </div>
+        <div class="text-xs text-gray-500 text-center md:text-right">
+          © 2026 ANYER Boutique. Todos los derechos reservados.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL: LOGIN ADMIN ==================== -->
+  <div id="adminLoginModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4 animate-fade">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-[#E8E3DD] space-y-4 relative animate-slide-up">
+      <button onclick="closeAdminLoginModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-700">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="text-center space-y-1.5">
+        <div class="w-12 h-12 mx-auto rounded-full bg-[#1A1A1A] text-[#C5A059] flex items-center justify-center border border-[#C5A059]/30">
+          <i data-lucide="lock" class="w-6 h-6"></i>
+        </div>
+        <h3 class="font-serif text-xl font-bold text-[#1F1F1F]">Acceso Administrador</h3>
+        <p class="text-xs text-[#8C8275]">Introduce tus credenciales para gestionar la boutique ANYER.</p>
+      </div>
+
+      <form onsubmit="handleAdminLogin(event)" class="space-y-3.5 pt-2">
+        <div>
+          <label class="block text-xs font-semibold text-[#1F1F1F] mb-1">Usuario</label>
+          <input id="loginUser" type="text" required placeholder="admin" class="w-full bg-[#FAF8F5] border border-[#E8E3DD] rounded-xl px-3.5 py-2.5 text-xs outline-none focus:border-[#C5A059]" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-[#1F1F1F] mb-1">Contraseña</label>
+          <input id="loginPass" type="password" required placeholder="••••••••" class="w-full bg-[#FAF8F5] border border-[#E8E3DD] rounded-xl px-3.5 py-2.5 text-xs outline-none focus:border-[#C5A059]" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-full bg-[#1A1A1A] hover:bg-[#333] text-white text-xs font-semibold tracking-wider uppercase transition-all shadow-xs">
+          Iniciar Sesión
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== DRAWER: CARRITO / BOLSA ==================== -->
+  <div id="cartDrawerOverlay" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex justify-end animate-fade">
+    <div class="bg-white w-full max-w-md h-full flex flex-col shadow-2xl animate-slide-up">
+      <!-- Cabecera bolsa -->
+      <div class="p-4 sm:p-5 border-b border-[#E8E3DD] flex items-center justify-between bg-[#FAF8F5]">
+        <h3 class="font-serif text-lg font-bold text-[#1F1F1F] flex items-center gap-2">
+          <i data-lucide="shopping-bag" class="w-5 h-5 text-[#C5A059]"></i>
+          Tu Bolsa de Compras (<span id="drawerCartCount">0</span>)
+        </h3>
+        <button onclick="closeCartDrawer()" class="p-1.5 rounded-full hover:bg-gray-200 text-gray-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Barra progreso envío -->
+      <div class="bg-[#FBF8F2] px-5 py-3 border-b border-[#E8E3DD] space-y-1.5">
+        <div class="flex justify-between text-xs font-medium">
+          <span id="freeShippingMsg" class="text-[#1F1F1F]">Agrega más piezas para envío de cortesía</span>
+        </div>
+        <div class="w-full bg-gray-200 h-1.5 rounded-full overflow-hidden">
+          <div id="freeShippingBar" class="bg-[#C5A059] h-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Lista de ítems -->
+      <div id="cartItemsList" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3">
+        <!-- JS -->
+      </div>
+
+      <!-- Footer Bolsa & Checkout WhatsApp -->
+      <div id="cartFooter" class="p-4 sm:p-5 border-t border-[#E8E3DD] bg-[#FAF8F5] space-y-3">
+        <div class="space-y-1.5 text-xs">
+          <div class="flex justify-between text-gray-600">
+            <span>Subtotal</span>
+            <span id="cartSubtotal" class="font-bold text-[#1F1F1F]">$0.00</span>
+          </div>
+          <div class="flex justify-between text-gray-600">
+            <span>Envío</span>
+            <span id="cartShippingCost" class="font-bold text-[#1F1F1F]">$3.50</span>
+          </div>
+          <div class="flex justify-between text-sm font-bold text-[#1F1F1F] pt-2 border-t border-[#E8E3DD]">
+            <span>Total Estimado</span>
+            <span id="cartTotal" class="text-base text-[#1F1F1F]">$0.00</span>
+          </div>
+        </div>
+
+        <!-- Formulario datos cliente para WhatsApp -->
+        <div class="space-y-2 pt-2 border-t border-[#E8E3DD]">
+          <span class="block text-[11px] font-bold uppercase tracking-wider text-[#8C8275]">Datos para el pedido por WhatsApp</span>
+          <div class="grid grid-cols-2 gap-2">
+            <input id="custName" type="text" placeholder="Tu nombre *" class="bg-white border border-[#E8E3DD] rounded-xl px-3 py-2 text-xs outline-none focus:border-[#C5A059]" />
+            <input id="custPhone" type="tel" placeholder="Tu teléfono *" class="bg-white border border-[#E8E3DD] rounded-xl px-3 py-2 text-xs outline-none focus:border-[#C5A059]" />
+          </div>
+          <input id="custAddress" type="text" placeholder="Dirección de entrega / Ciudad *" class="w-full bg-white border border-[#E8E3DD] rounded-xl px-3 py-2 text-xs outline-none focus:border-[#C5A059]" />
+          <select id="custPayment" class="w-full bg-white border border-[#E8E3DD] rounded-xl px-3 py-2 text-xs outline-none focus:border-[#C5A059]">
+            <option value="Pago Móvil / Transferencia">Pago Móvil / Transferencia</option>
+            <option value="Zelle">Zelle</option>
+            <option value="Efectivo Divisas">Efectivo Divisas</option>
+            <option value="Binance Pay">Binance Pay</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button
+            onclick="copyOrderSummary()"
+            class="py-3 rounded-full border border-[#E8E3DD] bg-white hover:bg-gray-50 text-xs font-semibold text-[#1F1F1F] flex items-center justify-center gap-1.5 transition-colors"
+          >
+            <i data-lucide="copy" class="w-4 h-4"><span>Copiar</span></i>
+          </button>
+          <button
+            onclick="sendOrderWhatsApp()"
+            class="py-3 rounded-full bg-[#25D366] hover:bg-[#20ba59] text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm transition-all"
+          >
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span>Pedir por WhatsApp</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: DETALLE DE PRODUCTO ==================== -->
+  <div id="productModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 animate-fade">
+    <div id="productModalContent" class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-[#E8E3DD] relative animate-slide-up">
+      <!-- Contenido inyectado por JS -->
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CONFIRMACIÓN ==================== -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4 animate-fade">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-[#E8E3DD] space-y-4 text-center animate-slide-up">
+      <div class="w-12 h-12 mx-auto rounded-full bg-red-50 text-red-600 flex items-center justify-center">
+        <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+      </div>
+      <div>
+        <h3 id="confirmTitle" class="font-serif text-lg font-bold text-[#1F1F1F]">¿Estás seguro?</h3>
+        <p id="confirmMessage" class="text-xs text-[#8C8275] mt-1">Esta acción no se puede deshacer.</p>
+      </div>
+      <div class="flex gap-2 pt-2">
+        <button onclick="closeConfirmModal()" class="flex-1 py-2.5 rounded-full border border-[#E8E3DD] text-xs font-semibold text-[#1F1F1F] hover:bg-gray-50">Cancelar</button>
+        <button id="confirmActionBtn" class="flex-1 py-2.5 rounded-full bg-red-600 hover:bg-red-700 text-white text-xs font-bold">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notificaciones Flotantes -->
+  <div id="toastContainer" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== LÓGICA JAVASCRIPT ==================== -->
+  <script>
+    // Configuración inicial de la Boutique
+    const storeWhatsapp = "584120000000"; // Número de WhatsApp de la tienda
+    const FREE_SHIPPING_THRESHOLD = 35.00;
+    const SHIPPING_FLAT_COST = 3.50;
+    const FALLBACK_IMG = "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=600&q=80";
+
+    // Catálogo de muestra inicial (Boutique de Accesorios y Joyería Fina)
+    const SAMPLE_PRODUCTS = [
+      {
+        id: 'p-1',
+        title: 'Zarcillos Gota de Oro de 18k con Circonias',
+        category: 'Zarcillos',
+        price: 28.50,
+        oldPrice: 38.00,
+        stock: 12,
+        sold: 45,
+        badge: 'Exclusivo',
+        variants: ['Oro Amarillo', 'Oro Blanco', 'Oro Rosa'],
+        description: 'Elegantes zarcillos colgantes enchapados en oro de 18k con incrustaciones de circonitas cúbicas de alta brillantez. Hipoalergénicos y perfectos para ocasiones especiales.',
+        images: [
+          'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80',
+          'https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=600&q=80'
+        ],
+        createdAt: Date.now() - 100000
+      },
+      {
+        id: 'p-2',
+        title: 'Reloj Minimalista Rose Gold con Correa de Malla',
+        category: 'Relojes',
+        price: 45.00,
+        oldPrice: 58.00,
+        stock: 8,
+        sold: 32,
+        badge: 'Bestseller',
+        variants: ['Oro Rosa', 'Plateado', 'Negro Obsidiana'],
+        description: 'Reloj de cuarzo de diseño minimalista con esfera limpia y correa de malla milanesa ajustable. Resistente al agua para uso diario.',
+        images: [
+          'https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=600&q=80',
+          'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=600&q=80'
+        ],
+        createdAt: Date.now() - 200000
+      },
+      {
+        id: 'p-3',
+        title: 'Cartera de Cuero Genuino Estilo Parisino',
+        category: 'Carteras',
+        price: 52.00,
+        oldPrice: 65.00,
+        stock: 5,
+        sold: 19,
+        badge: 'Edición Limitada',
+        variants: ['Beige Arena', 'Negro Clásico', 'Vino Tinto'],
+        description: 'Cartera de mano confeccionada en cuero sintético premium de textura suave. Herrajes metálicos en acabado dorado y correa ajustable incluida.',
+        images: [
+          'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=600&q=80',
+          'https://images.unsplash.com/photo-1591561954557-26941169b49e?auto=format&fit=crop&w=600&q=80'
+        ],
+        createdAt: Date.now() - 300000
+      },
+      {
+        id: 'p-4',
+        title: 'Collar Gargantilla en Cascada de Plata',
+        category: 'Collares',
+        price: 24.00,
+        oldPrice: 32.00,
+        stock: 15,
+        sold: 61,
+        badge: 'Nuevo',
+        variants: ['Plateado Brillante', 'Dorado Brillante'],
+        description: 'Collar multicapa con delicados dijes geométricos. Aporta un toque moderno y sofisticado a cualquier escote.',
+        images: [
+          'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=600&q=80',
+          'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=600&q=80'
+        ],
+        createdAt: Date.now() - 400000
+      },
+      {
+        id: 'p-5',
+        title: 'Pulsera Eslabones con Dijes de Cristal',
+        category: 'Pulseras',
+        price: 18.00,
+        oldPrice: 24.00,
+        stock: 20,
+        sold: 28,
+        badge: 'Exclusivo',
+        variants: ['Dorado', 'Plateado'],
+        description: 'Pulsera de eslabones gruesos pulidos a mano con colgantes de cristal facetado. Cierre de seguridad reforzado.',
+        images: [
+          'https://images.unsplash.com/photo-1611591475475-5353dc4694fb?auto=format&fit=crop&w=600&q=80'
+        ],
+        createdAt: Date.now() - 500000
+      },
+      {
+        id: 'p-6',
+        title: 'Billetera Compacta con Tarjetero Antirrobo',
+        category: 'Billeteras',
+        price: 22.00,
+        oldPrice: 29.00,
+        stock: 14,
+        sold: 40,
+        badge: '',
+        variants: ['Rosa Pastel', 'Negro', 'Gafas Gris'],
+        description: 'Billetera compacta de alta capacidad con protección RFID para tarjetas. Múltiples compartimentos para billetes y monedas.',
+        images: [
+          'https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=600&q=80'
+        ],
+        createdAt: Date.now() - 600000
+      }
+    ];
+
+    const DEFAULT_CATEGORIES = [
+      { id: 'Todos', name: 'Todas las Piezas' },
+      { id: 'Zarcillos', name: 'Zarcillos' },
+      { id: 'Collares', name: 'Collares' },
+      { id: 'Pulseras', name: 'Pulseras' },
+      { id: 'Relojes', name: 'Relojes' },
+      { id: 'Carteras', name: 'Carteras' },
+      { id: 'Billeteras', name: 'Billeteras' }
+    ];
+
+    // Estado global
+    let products = [];
+    let customCategories = [];
+    let cart = [];
+    let favorites = [];
+    let currentCategory = 'Todos';
+    let currentSearch = '';
+    let currentSort = 'featured';
+    let onlyFavorites = false;
+    let editingProductId = null;
+    let uploadedImages = [];
+    let logoClickCount = 0;
+    let logoClickTimer = null;
+
+    // Inicialización al cargar la página
+    document.addEventListener('DOMContentLoaded', () => {
+      loadLocalStorage();
+      renderCategories();
+      renderShop();
+      updateCartBadges();
+      updateFavBadges();
+      populateCategorySelect();
+      setupDropzone();
+      lucide.createIcons();
+    });
+
+    // =========================================================================
+    // LOCAL STORAGE & PERSISTENCIA
+    // =========================================================================
+    function loadLocalStorage() {
+      try {
+        const savedProd = localStorage.getItem('anyer_boutique_products_v2');
+        products = savedProd ? JSON.parse(savedProd) : [...SAMPLE_PRODUCTS];
+
+        const savedCats = localStorage.getItem('anyer_boutique_cats_v2');
+        customCategories = savedCats ? JSON.parse(savedCats) : [];
+
+        const savedCart = localStorage.getItem('anyer_boutique_cart_v2');
+        cart = savedCart ? JSON.parse(savedCart) : [];
+
+        const savedFav = localStorage.getItem('anyer_boutique_fav_v2');
+        favorites = savedFav ? JSON.parse(savedFav) : [];
+      } catch {
+        products = [...SAMPLE_PRODUCTS];
+        cart = [];
+        favorites = [];
+      }
+    }
+
+    function saveProducts() {
+      localStorage.setItem('anyer_boutique_products_v2', JSON.stringify(products));
+    }
+
+    function saveCategories() {
+      localStorage.setItem('anyer_boutique_cats_v2', JSON.stringify(customCategories));
+    }
+
+    function saveCart() {
+      localStorage.setItem('anyer_boutique_cart_v2', JSON.stringify(cart));
+    }
+
+    function saveFavorites() {
+      localStorage.setItem('anyer_boutique_fav_v2', JSON.stringify(favorites));
+    }
+
+    function getStorageUsageKB() {
+      try {
+        const total = (localStorage.getItem('anyer_boutique_products_v2') || '').length +
+                      (localStorage.getItem('anyer_boutique_cart_v2') || '').length;
+        return Math.round(total / 1024);
+      } catch {
+        return 0;
+      }
+    }
+
+    // =========================================================================
+    // NAVEGACIÓN Y VISTAS
+    // =========================================================================
+    function switchView(view) {
+      const shopView = document.getElementById('shopView');
+      const adminView = document.getElementById('adminView');
+      const shopBtn = document.getElementById('navShopBtn');
+
+      if (view === 'shop') {
+        adminView.classList.add('hidden');
+        shopView.classList.remove('hidden');
+        if (shopBtn) shopBtn.classList.add('bg-[#FBF8F2]', 'text-[#9A7B38]');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (view === 'admin') {
+        if (!checkAdminAuth()) {
+          openAdminLoginModal();
+          return;
+        }
+        shopView.classList.add('hidden');
+        adminView.classList.remove('hidden');
+        updateAdminStats();
+        renderInventoryTable();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      lucide.createIcons();
+    }
+
+    function switchAdminTab(tab) {
+      const uploadTab = document.getElementById('adminTabUpload');
+      const invTab = document.getElementById('adminTabInventory');
+      const setTab = document.getElementById('adminTabSettings');
+      
+      const btnUp = document.getElementById('tabUploadBtn');
+      const btnInv = document.getElementById('tabInventoryBtn');
+      const btnSet = document.getElementById('tabSettingsBtn');
+
+      // Reset
+      [uploadTab, invTab, setTab].forEach(el => el.classList.add('hidden'));
+      [btnUp, btnInv, btnSet].forEach(el => {
+        el.classList.remove('border-[#C5A059]', 'text-[#1F1F1F]');
+        el.classList.add('border-transparent', 'text-[#8C8275]');
+      });
+
+      if (tab === 'upload') {
+        uploadTab.classList.remove('hidden');
+        btnUp.classList.remove('border-transparent', 'text-[#8C8275]');
+        btnUp.classList.add('border-[#C5A059]', 'text-[#1F1F1F]');
+      } else if (tab === 'inventory') {
+        invTab.classList.remove('hidden');
+        btnInv.classList.remove('border-transparent', 'text-[#8C8275]');
+        btnInv.classList.add('border-[#C5A059]', 'text-[#1F1F1F]');
+        renderInventoryTable();
+      } else if (tab === 'settings') {
+        setTab.classList.remove('hidden');
+        btnSet.classList.remove('border-transparent', 'text-[#8C8275]');
+        btnSet.classList.add('border-[#C5A059]', 'text-[#1F1F1F]');
+        loadAdminSettingsForm();
+      }
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // AUTENTICACIÓN ADMIN Y GESTIÓN DE CLAVES
+    // =========================================================================
+    function handleLogoClick() {
+      logoClickCount++;
+      if (logoClickTimer) clearTimeout(logoClickTimer);
+      logoClickTimer = setTimeout(() => {
+        logoClickCount = 0;
+      }, 1000);
+
+      if (logoClickCount >= 5) {
+        logoClickCount = 0;
+        if (checkAdminAuth()) {
+          switchView('admin');
+          showToast('Panel de Administración abierto 🔓', 'info');
+        } else {
+          openAdminLoginModal();
+        }
+      }
+    }
+
+    function checkAdminAuth() {
+      return sessionStorage.getItem('anyer_boutique_logged') === 'true';
+    }
+
+    function openAdminLoginModal() {
+      document.getElementById('adminLoginModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      lucide.createIcons();
+    }
+
+    function closeAdminLoginModal() {
+      document.getElementById('adminLoginModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const u = document.getElementById('loginUser').value.trim();
+      const p = document.getElementById('loginPass').value.trim();
+
+      const savedCreds = getAdminCredentials();
+
+      if (u === savedCreds.user && p === savedCreds.pass) {
+        sessionStorage.setItem('anyer_boutique_logged', 'true');
+        closeAdminLoginModal();
+        switchView('admin');
+        showToast('Bienvenido al panel de administración ✨', 'success');
+      } else {
+        showToast('Usuario o contraseña incorrectos', 'error');
+      }
+    }
+
+    function adminLogout() {
+      sessionStorage.removeItem('anyer_boutique_logged');
+      switchView('shop');
+      showToast('Sesión de administrador cerrada', 'info');
+    }
+
+    function getAdminCredentials() {
+      try {
+        const c = localStorage.getItem('anyer_boutique_creds_v2');
+        if (c) return JSON.parse(c);
+      } catch {}
+      return { user: 'admin', pass: 'admin123' };
+    }
+
+    function loadAdminSettingsForm() {
+      const creds = getAdminCredentials();
+      document.getElementById('adminNewUsername').value = creds.user;
+      document.getElementById('adminNewPassword').value = '';
+      document.getElementById('adminCurrentPassword').value = '';
+    }
+
+    function handleUpdateAdminCredentials(e) {
+      e.preventDefault();
+      const newUsr = document.getElementById('adminNewUsername').value.trim();
+      const newPwd = document.getElementById('adminNewPassword').value.trim();
+      const curPwd = document.getElementById('adminCurrentPassword').value.trim();
+
+      const creds = getAdminCredentials();
+
+      if (curPwd !== creds.pass && curPwd !== newPwd) {
+        showToast('La contraseña actual es incorrecta', 'error');
+        return;
+      }
+
+      const updated = {
+        user: newUsr || creds.user,
+        pass: newPwd ? newPwd : creds.pass
+      };
+
+      localStorage.setItem('anyer_boutique_creds_v2', JSON.stringify(updated));
+      showToast('Credenciales actualizadas correctamente 🔐', 'success');
+      document.getElementById('adminCurrentPassword').value = '';
+      document.getElementById('adminNewPassword').value = '';
+    }
+
+    // =========================================================================
+    // CATEGORÍAS Y BÚSQUEDA
+    // =========================================================================
+    function getAllCategories() {
+      const custom = customCategories.map(c => ({ id: c, name: c }));
+      return [...DEFAULT_CATEGORIES, ...custom];
+    }
+
+    function renderCategories() {
+      const cats = getAllCategories();
+      const container = document.getElementById('categoryChips');
+      container.innerHTML = cats.map(c => {
+        const isActive = (currentCategory === c.id && !onlyFavorites);
+        return `
+          <button
+            onclick="selectCategory('${escapeHtml(c.id)}')"
+            class="px-4 py-2 rounded-full text-xs font-medium whitespace-nowrap transition-all ${
+              isActive
+                ? 'bg-[#1A1A1A] text-white shadow-xs'
+                : 'bg-[#FAF8F5] text-[#1F1F1F] hover:bg-[#E8E3DD]/60 border border-[#E8E3DD]'
+            }"
+          >
+            ${escapeHtml(c.name)}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(catId) {
+      currentCategory = catId;
+      onlyFavorites = false;
+      updateFavFilterUI();
+      renderCategories();
+      renderShop();
+    }
+
+    function handleSearch(val) {
+      currentSearch = val.toLowerCase().trim();
+      const clearBtn = document.getElementById('clearSearchBtn');
+      if (currentSearch) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+      renderShop();
+    }
+
+    function clearSearch() {
+      document.getElementById('searchInput').value = '';
+      if (document.getElementById('searchInputMobile')) {
+        document.getElementById('searchInputMobile').value = '';
+      }
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      currentSearch = '';
+      renderShop();
+    }
+
+    function handleSort(sortVal) {
+      currentSort = sortVal;
+      renderShop();
+    }
+
+    function toggleFavoritesFilter() {
+      onlyFavorites = !onlyFavorites;
+      updateFavFilterUI();
+      renderShop();
+      if (onlyFavorites) {
+        document.getElementById('productsGrid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function updateFavFilterUI() {
+      const btn = document.getElementById('favFilterBtn');
+      if (onlyFavorites) {
+        btn.classList.add('text-red-600', 'bg-red-50', 'border-red-200');
+      } else {
+        btn.classList.remove('text-red-600', 'bg-red-50', 'border-red-200');
+      }
+    }
+
+    function resetAllFilters() {
+      currentCategory = 'Todos';
+      currentSearch = '';
+      onlyFavorites = false;
+      document.getElementById('searchInput').value = '';
+      if (document.getElementById('searchInputMobile')) {
+        document.getElementById('searchInputMobile').value = '';
+      }
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      updateFavFilterUI();
+      renderCategories();
+      renderShop();
+    }
+
+    // =========================================================================
+    // RENDERIZADO DE TIENDA Y PRODUCTOS
+    // =========================================================================
+    function calcDiscount(price, oldPrice) {
+      const p = Number(price) || 0;
+      const op = Number(oldPrice) || 0;
+      if (op > p && p > 0) {
+        return Math.round(((op - p) / op) * 100);
+      }
+      return 0;
+    }
+
+    function renderShop() {
+      let filtered = products.filter(p => {
+        if (currentCategory !== 'Todos' && p.category !== currentCategory) return false;
+        if (onlyFavorites && !favorites.includes(p.id)) return false;
+        if (currentSearch) {
+          const hay = `${p.title} ${p.category} ${p.description} ${p.badge || ''}`.toLowerCase();
+          if (!hay.includes(currentSearch)) return false;
+        }
+        return true;
+      });
+
+      switch (currentSort) {
+        case 'bestsellers':
+          filtered.sort((a, b) => (b.sold || 0) - (a.sold || 0));
+          break;
+        case 'price_asc':
+          filtered.sort((a, b) => a.price - b.price);
+          break;
+        case 'price_desc':
+          filtered.sort((a, b) => b.price - a.price);
+          break;
+        default:
+          filtered.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          break;
+      }
+
+      document.getElementById('resultsCount').textContent = `${filtered.length} ${filtered.length === 1 ? 'pieza' : 'piezas'}`;
+      const pill = document.getElementById('activeFilterPill');
+      const pillText = document.getElementById('activeFilterText');
+      if (onlyFavorites) {
+        pill.classList.remove('hidden');
+        pillText.textContent = 'Mis Favoritos';
+      } else if (currentCategory !== 'Todos') {
+        pill.classList.remove('hidden');
+        pillText.textContent = currentCategory;
+      } else {
+        pill.classList.add('hidden');
+      }
+
+      const grid = document.getElementById('productsGrid');
+      const empty = document.getElementById('emptyShopState');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+      } else {
+        empty.classList.add('hidden');
+        grid.innerHTML = filtered.map(p => buildProductCardHTML(p, false)).join('');
+      }
+      lucide.createIcons();
+    }
+
+    function buildProductCardHTML(p, isPreview = false) {
+      const isFav = favorites.includes(p.id);
+      const img = (p.images && p.images[0]) ? p.images[0] : FALLBACK_IMG;
+      const outOfStock = Number(p.stock) <= 0;
+
+      let badgeHTML = '';
+      if (p.badge) {
+        badgeHTML = `<span class="absolute top-2.5 left-2.5 bg-[#1A1A1A] text-[#C5A059] border border-[#C5A059]/40 text-[10px] font-semibold px-2 py-0.5 rounded tracking-wider shadow-xs">${p.badge}</span>`;
+      }
+
+      const clickAttr = isPreview ? '' : `onclick="openProductModal('${p.id}')"`;
+      const favAttr = isPreview ? '' : `onclick="event.stopPropagation(); toggleFavorite('${p.id}')"`;
+      const addAttr = isPreview ? '' : `onclick="event.stopPropagation(); quickAddToCart('${p.id}')"`;
+
+      return `
+        <article ${clickAttr} class="group bg-white rounded-2xl overflow-hidden border border-[#E8E3DD] hover:border-[#C5A059] hover:shadow-md transition-all duration-300 flex flex-col ${isPreview ? '' : 'cursor-pointer'}">
+          <div class="relative aspect-square bg-[#FAF8F5] overflow-hidden">
+            <img
+              src="${img}"
+              alt="${escapeHtml(p.title)}"
+              onerror="this.onerror=null; this.src='${FALLBACK_IMG}';"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ${outOfStock ? 'opacity-50 grayscale' : ''}"
+            />
+            ${badgeHTML}
+            ${outOfStock ? '<div class="absolute inset-0 bg-black/40 flex items-center justify-center"><span class="bg-white text-gray-900 text-[11px] font-bold px-3 py-1 rounded-full shadow">Agotado</span></div>' : ''}
+            <button
+              ${favAttr}
+              class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-white/90 hover:bg-white shadow-sm flex items-center justify-center transition-transform active:scale-90 ${isFav ? 'text-red-600' : 'text-gray-400 hover:text-red-600'}"
+              title="Guardar en favoritos"
+            >
+              <i data-lucide="heart" class="w-4 h-4 ${isFav ? 'fill-red-600 text-red-600' : ''}"></i>
+            </button>
+          </div>
+
+          <div class="p-3.5 flex-1 flex flex-col justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-medium uppercase tracking-wider text-[#8C8275] block mb-0.5">${escapeHtml(p.category)}</span>
+              <h3 class="font-serif text-xs sm:text-sm font-semibold text-[#1F1F1F] line-clamp-2 leading-snug min-h-[2.25rem]">
+                ${escapeHtml(p.title || 'Pieza exclusiva')}
+              </h3>
+            </div>
+
+            <div class="space-y-2 pt-1 border-t border-gray-100">
+              <div class="flex items-baseline gap-2 flex-wrap">
+                <span class="font-serif text-base sm:text-lg font-bold text-[#1F1F1F]">$${Number(p.price || 0).toFixed(2)}</span>
+                ${Number(p.oldPrice) > Number(p.price) ? `<span class="text-[11px] text-gray-400 line-through">$${Number(p.oldPrice).toFixed(2)}</span>` : ''}
+              </div>
+
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-[10px] font-medium text-[#8C8275] truncate">
+                  ${p.stock > 0 ? `Stock: ${p.stock}` : 'Agotado'}
+                </span>
+                <button
+                  ${addAttr}
+                  ${outOfStock ? 'disabled' : ''}
+                  class="px-3 py-1.5 rounded-full text-[11px] font-semibold transition-all shrink-0 ${
+                    outOfStock
+                      ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
+                      : 'bg-[#FAF8F5] hover:bg-[#1A1A1A] text-[#1F1F1F] hover:text-white border border-[#C5A059]/30'
+                  }"
+                >
+                  + Agregar
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    // =========================================================================
+    // FAVORITOS
+    // =========================================================================
+    function toggleFavorite(id) {
+      if (favorites.includes(id)) {
+        favorites = favorites.filter(f => f !== id);
+        showToast('Eliminado de favoritos', 'info');
+      } else {
+        favorites.push(id);
+        showToast('Guardado en favoritos ❤️', 'success');
+      }
+      saveFavorites();
+      updateFavBadges();
+      renderShop();
+    }
+
+    function updateFavBadges() {
+      const badge = document.getElementById('favCountBadge');
+      if (favorites.length > 0) {
+        badge.textContent = favorites.length;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    // =========================================================================
+    // MODAL DETALLE DE PRODUCTO
+    // =========================================================================
+    let modalSelectedImage = 0;
+    let modalSelectedVariant = '';
+    let modalQty = 1;
+
+    function openProductModal(id) {
+      const p = products.find(item => item.id === id);
+      if (!p) return;
+      modalSelectedImage = 0;
+      modalSelectedVariant = (p.variants && p.variants.length > 0) ? p.variants[0] : '';
+      modalQty = 1;
+      renderProductModalContent(p);
+      document.getElementById('productModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      lucide.createIcons();
+    }
+
+    function closeProductModal() {
+      document.getElementById('productModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function renderProductModalContent(p) {
+      const imgs = (p.images && p.images.length > 0) ? p.images : [FALLBACK_IMG];
+      const outOfStock = Number(p.stock) <= 0;
+      const waText = encodeURIComponent(`Hola ANYER Boutique, me interesa esta pieza: *${p.title}*${modalSelectedVariant ? ` (${modalSelectedVariant})` : ''} - $${Number(p.price).toFixed(2)}. ¿Está disponible?`);
+
+      const content = document.getElementById('productModalContent');
+      content.innerHTML = `
+        <div class="relative grid grid-cols-1 md:grid-cols-2 gap-0 md:gap-6 p-6">
+          <button onclick="closeProductModal()" class="absolute top-4 right-4 z-10 w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-700">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+
+          <!-- Galería -->
+          <div class="space-y-3">
+            <div class="relative aspect-square rounded-2xl overflow-hidden bg-[#FAF8F5] border border-[#E8E3DD]">
+              <img
+                src="${imgs[modalSelectedImage]}"
+                onerror="this.onerror=null; this.src='${FALLBACK_IMG}';"
+                class="w-full h-full object-cover"
+              />
+              ${p.badge ? `<span class="absolute top-3 left-3 bg-[#1A1A1A] text-[#C5A059] border border-[#C5A059]/40 text-xs font-semibold px-2.5 py-1 rounded tracking-wider shadow-xs">${p.badge}</span>` : ''}
+            </div>
+            ${imgs.length > 1 ? `
+              <div class="flex gap-2 overflow-x-auto pb-1">
+                ${imgs.map((src, idx) => `
+                  <button onclick="switchModalImage('${p.id}', ${idx})" class="w-16 h-16 rounded-xl overflow-hidden border-2 shrink-0 ${idx === modalSelectedImage ? 'border-[#C5A059]' : 'border-transparent opacity-70'}">
+                    <img src="${src}" onerror="this.onerror=null; this.src='${FALLBACK_IMG}';" class="w-full h-full object-cover" />
+                  </button>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+
+          <!-- Info -->
+          <div class="flex flex-col justify-between pt-4 md:pt-0 space-y-5">
+            <div class="space-y-3">
+              <div class="flex items-center gap-2">
+                <span class="px-3 py-1 rounded-full bg-[#FAF8F5] text-[#1F1F1F] border border-[#E8E3DD] text-xs font-medium">${p.category}</span>
+              </div>
+
+              <h2 class="font-serif text-xl sm:text-2xl font-bold text-[#1F1F1F] leading-snug pr-6">${escapeHtml(p.title)}</h2>
+
+              <div class="flex items-center gap-2 text-xs text-[#8C8275]">
+                <span class="${outOfStock ? 'text-red-600' : 'text-green-700'} font-semibold">${outOfStock ? 'Agotado' : `${p.stock} unidades disponibles`}</span>
+              </div>
+
+              <div class="flex items-baseline gap-3 bg-[#FAF8F5] p-3.5 rounded-2xl border border-[#E8E3DD]">
+                <span class="font-serif text-3xl font-bold text-[#1F1F1F]">$${Number(p.price).toFixed(2)}</span>
+                ${Number(p.oldPrice) > Number(p.price) ? `<span class="text-sm text-gray-400 line-through">$${Number(p.oldPrice).toFixed(2)}</span>` : ''}
+              </div>
+
+              ${p.variants && p.variants.length > 0 ? `
+                <div>
+                  <span class="block text-xs font-semibold text-[#1F1F1F] mb-2">Selecciona Acabado / Variante:</span>
+                  <div class="flex flex-wrap gap-2">
+                    ${p.variants.map(v => `
+                      <button
+                        onclick="selectModalVariant('${p.id}', '${escapeHtml(v)}')"
+                        class="px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all ${
+                          modalSelectedVariant === v
+                            ? 'border-[#C5A059] bg-[#FBF8F2] text-[#1F1F1F]'
+                            : 'border-[#E8E3DD] text-[#8C8275] hover:border-gray-400'
+                        }"
+                      >${escapeHtml(v)}</button>
+                    `).join('')}
+                  </div>
+                </div>
+              ` : ''}
+
+              <div>
+                <span class="block text-xs font-semibold text-[#1F1F1F] mb-1">Descripción:</span>
+                <p class="text-xs sm:text-sm text-[#555] leading-relaxed whitespace-pre-line">${escapeHtml(p.description || 'Pieza exclusiva de alta calidad.')}</p>
+              </div>
+            </div>
+
+            <!-- Acciones -->
+            <div class="space-y-3 pt-3 border-t border-[#E8E3DD]">
+              <div class="flex items-center gap-3">
+                <div class="flex items-center border border-[#E8E3DD] rounded-full overflow-hidden bg-[#FAF8F5]">
+                  <button onclick="changeModalQty('${p.id}', -1)" class="w-10 h-10 flex items-center justify-center hover:bg-gray-200 font-bold">−</button>
+                  <span id="modalQtyDisplay" class="w-8 text-center text-xs font-bold">${modalQty}</span>
+                  <button onclick="changeModalQty('${p.id}', 1)" class="w-10 h-10 flex items-center justify-center hover:bg-gray-200 font-bold">+</button>
+                </div>
+
+                <button
+                  onclick="addToCart('${p.id}', modalQty, modalSelectedVariant); closeProductModal();"
+                  ${outOfStock ? 'disabled' : ''}
+                  class="flex-1 py-3 px-5 rounded-full font-semibold text-xs tracking-wider uppercase transition-all flex items-center justify-center gap-2 ${
+                    outOfStock
+                      ? 'bg-gray-200 text-gray-500 cursor-not-allowed'
+                      : 'bg-[#1A1A1A] hover:bg-[#333] text-white shadow-sm'
+                  }"
+                >
+                  <i data-lucide="shopping-bag" class="w-4 h-4 text-[#C5A059]"></i>
+                  <span>${outOfStock ? 'Agotado' : 'Añadir a la bolsa'}</span>
+                </button>
+              </div>
+
+              <a
+                href="https://wa.me/${storeWhatsapp}?text=${waText}"
+                target="_blank"
+                rel="noopener"
+                class="w-full py-3 rounded-full bg-[#25D366]/10 hover:bg-[#25D366]/20 text-[#128C7E] text-xs font-semibold flex items-center justify-center gap-2 transition-colors"
+              >
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                Consultar detalles por WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    function switchModalImage(id, idx) {
+      const p = products.find(i => i.id === id);
+      if (!p) return;
+      modalSelectedImage = idx;
+      renderProductModalContent(p);
+    }
+
+    function selectModalVariant(id, variant) {
+      const p = products.find(i => i.id === id);
+      if (!p) return;
+      modalSelectedVariant = variant;
+      renderProductModalContent(p);
+    }
+
+    function changeModalQty(id, delta) {
+      const p = products.find(i => i.id === id);
+      if (!p) return;
+      modalQty = Math.max(1, Math.min(p.stock || 99, modalQty + delta));
+      document.getElementById('modalQtyDisplay').textContent = modalQty;
+    }
+
+    // =========================================================================
+    // CARRITO DE COMPRAS / BOLSA
+    // =========================================================================
+    function quickAddToCart(id) {
+      const p = products.find(item => item.id === id);
+      if (!p) return;
+      const defaultVar = (p.variants && p.variants.length > 0) ? p.variants[0] : '';
+      addToCart(id, 1, defaultVar);
+    }
+
+    function addToCart(productId, qty = 1, variant = '') {
+      const p = products.find(item => item.id === productId);
+      if (!p || Number(p.stock) <= 0) {
+        showToast('Esta pieza se encuentra agotada', 'error');
+        return;
+      }
+      const existing = cart.find(c => c.productId === productId && c.variant === variant);
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        cart.push({
+          productId,
+          title: p.title,
+          price: Number(p.price),
+          image: (p.images && p.images[0]) ? p.images[0] : FALLBACK_IMG,
+          variant,
+          qty,
+        });
+      }
+      saveCart();
+      updateCartBadges();
+      showToast('Añadido a tu bolsa ANYER 🛍️', 'success');
+    }
+
+    function updateCartBadges() {
+      const total = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('cartCountBadge').textContent = total;
+      document.getElementById('drawerCartCount').textContent = total;
+    }
+
+    function openCartDrawer() {
+      renderCartDrawer();
+      document.getElementById('cartDrawerOverlay').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      lucide.createIcons();
+    }
+
+    function closeCartDrawer() {
+      document.getElementById('cartDrawerOverlay').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function renderCartDrawer() {
+      const list = document.getElementById('cartItemsList');
+      const footer = document.getElementById('cartFooter');
+      const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const isFree = subtotal >= FREE_SHIPPING_THRESHOLD;
+      const shipping = isFree ? 0 : SHIPPING_FLAT_COST;
+      const total = subtotal + shipping;
+
+      const progress = Math.min(100, (subtotal / FREE_SHIPPING_THRESHOLD) * 100);
+      document.getElementById('freeShippingBar').style.width = `${progress}%`;
+      const msgEl = document.getElementById('freeShippingMsg');
+
+      if (isFree) {
+        msgEl.innerHTML = '✨ ¡Has obtenido <span class="text-green-700 font-bold">Envío de Cortesía</span>!';
+      } else {
+        const diff = (FREE_SHIPPING_THRESHOLD - subtotal).toFixed(2);
+        msgEl.innerHTML = `Agrega <span class="text-[#C5A059] font-bold">$${diff}</span> más para envío de cortesía`;
+      }
+
+      document.getElementById('cartSubtotal').textContent = `$${subtotal.toFixed(2)}`;
+      document.getElementById('cartShippingCost').textContent = isFree ? 'GRATIS' : `$${SHIPPING_FLAT_COST.toFixed(2)}`;
+      document.getElementById('cartTotal').textContent = `$${total.toFixed(2)}`;
+
+      if (cart.length === 0) {
+        footer.classList.add('hidden');
+        list.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-16">
+            <div class="w-16 h-16 rounded-full bg-[#FAF8F5] text-[#C5A059] flex items-center justify-center mb-3 border border-[#E8E3DD]">
+              <i data-lucide="shopping-bag" class="w-7 h-7"></i>
+            </div>
+            <h4 class="font-serif font-bold text-[#1F1F1F]">Tu bolsa está vacía</h4>
+            <p class="text-xs text-[#8C8275] mt-1 mb-5">Explora nuestra colección y añade tus piezas favoritas.</p>
+            <button onclick="closeCartDrawer()" class="px-6 py-2.5 rounded-full bg-[#1A1A1A] text-white text-xs font-semibold tracking-wider uppercase">Seguir explorando</button>
+          </div>
+        `;
+      } else {
+        footer.classList.remove('hidden');
+        list.innerHTML = cart.map((item, idx) => `
+          <div class="flex gap-3 bg-white p-3 rounded-2xl border border-[#E8E3DD] shadow-xs">
+            <img src="${item.image}" onerror="this.onerror=null; this.src='${FALLBACK_IMG}';" class="w-16 h-16 rounded-xl object-cover shrink-0 bg-[#FAF8F5]" />
+            <div class="flex-1 min-w-0">
+              <h4 class="font-serif text-xs font-bold text-[#1F1F1F] line-clamp-2">${escapeHtml(item.title)}</h4>
+              ${item.variant ? `<span class="text-[10px] text-[#8C8275] block mt-0.5">Variante: ${escapeHtml(item.variant)}</span>` : ''}
+              <div class="flex items-center justify-between mt-2">
+                <span class="text-sm font-bold text-[#1F1F1F]">$${(item.price * item.qty).toFixed(2)}</span>
+                <div class="flex items-center gap-1.5">
+                  <button onclick="changeCartQty(${idx}, -1)" class="w-6 h-6 rounded-full bg-gray-100 hover:bg-gray-200 text-xs font-bold">−</button>
+                  <span class="text-xs font-bold w-5 text-center">${item.qty}</span>
+                  <button onclick="changeCartQty(${idx}, 1)" class="w-6 h-6 rounded-full bg-gray-100 hover:bg-gray-200 text-xs font-bold">+</button>
+                  <button onclick="removeCartItem(${idx})" class="ml-1 text-gray-400 hover:text-red-600" title="Eliminar">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+      lucide.createIcons();
+    }
+
+    function changeCartQty(idx, delta) {
+      if (!cart[idx]) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      saveCart();
+      updateCartBadges();
+      renderCartDrawer();
+    }
+
+    function removeCartItem(idx) {
+      cart.splice(idx, 1);
+      saveCart();
+      updateCartBadges();
+      renderCartDrawer();
+    }
+
+    function buildOrderSummaryText() {
+      const name = document.getElementById('custName').value.trim() || 'No especificado';
+      const phone = document.getElementById('custPhone').value.trim() || 'No especificado';
+      const addr = document.getElementById('custAddress').value.trim() || 'No especificada';
+      const payment = document.getElementById('custPayment').value;
+      const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const shipping = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FLAT_COST;
+      const total = subtotal + shipping;
+
+      let msg = `Hola ANYER Boutique, deseo formalizar el siguiente pedido:\n\n`;
+      msg += `*Piezas solicitadas:*\n`;
+      cart.forEach(i => {
+        msg += `• ${i.qty}x ${i.title}${i.variant ? ` (${i.variant})` : ''} — $${(i.price * i.qty).toFixed(2)}\n`;
+      });
+      msg += `\n*Subtotal:* $${subtotal.toFixed(2)}`;
+      msg += `\n*Envío:* ${shipping === 0 ? 'GRATIS' : `$${shipping.toFixed(2)}`}`;
+      msg += `\n*Total a cancelar:* $${total.toFixed(2)}\n`;
+      msg += `\n*Datos de envío / Cliente:*`;
+      msg += `\n• Nombre: ${name}`;
+      msg += `\n• Teléfono: ${phone}`;
+      msg += `\n• Dirección: ${addr}`;
+      msg += `\n• Método de pago: ${payment}`;
+      return msg;
+    }
+
+    function sendOrderWhatsApp() {
+      if (cart.length === 0) return;
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      if (!name || !phone) {
+        showToast('Por favor completa tu nombre y teléfono', 'error');
+        return;
+      }
+      const msg = buildOrderSummaryText();
+      window.open(`https://wa.me/${storeWhatsapp}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function copyOrderSummary() {
+      if (cart.length === 0) return;
+      const text = buildOrderSummaryText();
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Resumen copiado al portapapeles 📋', 'success');
+      } catch {
+        showToast('No se pudo copiar', 'error');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // MÓDULO ADMIN: FOTOS Y GESTIÓN DE INVENTARIO
+    // =========================================================================
+    function setupDropzone() {
+      const dz = document.getElementById('photoDropzone');
+      if (!dz) return;
+      ['dragenter', 'dragover'].forEach(evt => {
+        dz.addEventListener(evt, e => {
+          e.preventDefault();
+          dz.classList.add('dropzone-active');
+        });
+      });
+      ['dragleave', 'drop'].forEach(evt => {
+        dz.addEventListener(evt, e => {
+          e.preventDefault();
+          dz.classList.remove('dropzone-active');
+        });
+      });
+      dz.addEventListener('drop', e => {
+        const files = Array.from(e.dataTransfer.files).filter(f => f.type.startsWith('image/'));
+        processImageFiles(files);
+      });
+    }
+
+    function handleFileSelect(e) {
+      const files = Array.from(e.target.files || []);
+      processImageFiles(files);
+      e.target.value = '';
+    }
+
+    function processImageFiles(files) {
+      const remaining = 5 - uploadedImages.length;
+      if (remaining <= 0) {
+        showToast('Máximo 5 fotos por pieza', 'error');
+        return;
+      }
+      const slice = files.slice(0, remaining);
+      slice.forEach(file => {
+        compressImage(file, 900, 0.8).then(dataUrl => {
+          uploadedImages.push(dataUrl);
+          renderUploadedThumbnails();
+          updateLivePreview();
+        }).catch(() => {
+          showToast('Error al procesar la imagen', 'error');
+        });
+      });
+    }
+
+    function compressImage(file, maxSize = 900, quality = 0.8) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxSize || height > maxSize) {
+              if (width > height) {
+                height = Math.round((height * maxSize) / width);
+                width = maxSize;
+              } else {
+                width = Math.round((width * maxSize) / height);
+                height = maxSize;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function addImageFromUrl() {
+      const input = document.getElementById('imageUrlInput');
+      const url = input.value.trim();
+      if (!url) return;
+      if (uploadedImages.length >= 5) {
+        showToast('Máximo 5 fotos por pieza', 'error');
+        return;
+      }
+      uploadedImages.push(url);
+      input.value = '';
+      renderUploadedThumbnails();
+      updateLivePreview();
+    }
+
+    function renderUploadedThumbnails() {
+      const cont = document.getElementById('uploadedPhotosPreview');
+      if (!cont) return;
+      cont.innerHTML = uploadedImages.map((src, idx) => `
+        <div class="relative group aspect-square rounded-xl overflow-hidden border-2 ${idx === 0 ? 'border-[#C5A059]' : 'border-[#E8E3DD]'} bg-[#FAF8F5]">
+          <img src="${src}" onerror="this.onerror=null; this.src='${FALLBACK_IMG}';" class="w-full h-full object-cover" />
+          ${idx === 0 ? '<span class="absolute bottom-1 left-1 bg-[#1A1A1A] text-[#C5A059] text-[9px] font-bold px-1.5 py-0.5 rounded">Portada</span>' : `
+            <button type="button" onclick="setMainImage(${idx})" class="absolute bottom-1 left-1 bg-black/70 text-white text-[9px] font-bold px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">Portada</button>
+          `}
+          <button type="button" onclick="removeUploadedImage(${idx})" class="absolute top-1 right-1 w-5 h-5 rounded-full bg-red-600 text-white flex items-center justify-center text-xs shadow">×</button>
+        </div>
+      `).join('');
+    }
+
+    function setMainImage(idx) {
+      const [img] = uploadedImages.splice(idx, 1);
+      uploadedImages.unshift(img);
+      renderUploadedThumbnails();
+      updateLivePreview();
+    }
+
+    function removeUploadedImage(idx) {
+      uploadedImages.splice(idx, 1);
+      renderUploadedThumbnails();
+      updateLivePreview();
+    }
+
+    function populateCategorySelect() {
+      const sel = document.getElementById('prodCategory');
+      if (!sel) return;
+      const cats = getAllCategories().filter(c => c.id !== 'Todos');
+      sel.innerHTML = cats.map(c => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)}</option>`).join('');
+    }
+
+    function handleCategorySelectChange() {
+      updateLivePreview();
+    }
+
+    function toggleNewCategoryBox() {
+      document.getElementById('newCategoryBox').classList.toggle('hidden');
+    }
+
+    function createCustomCategory() {
+      const input = document.getElementById('newCategoryInput');
+      const name = input.value.trim();
+      if (!name) return;
+      if (getAllCategories().some(c => c.id.toLowerCase() === name.toLowerCase())) {
+        showToast('Esa categoría ya existe', 'error');
+        return;
+      }
+      customCategories.push(name);
+      saveCategories();
+      populateCategorySelect();
+      renderCategories();
+      document.getElementById('prodCategory').value = name;
+      input.value = '';
+      document.getElementById('newCategoryBox').classList.add('hidden');
+      showToast(`Categoría "${name}" creada`, 'success');
+    }
+
+    function updateLivePreview() {
+      const title = document.getElementById('prodTitle').value.trim() || 'Nombre de la pieza';
+      const price = parseFloat(document.getElementById('prodPrice').value) || 0;
+      const oldPrice = parseFloat(document.getElementById('prodOldPrice').value) || 0;
+      const stock = parseInt(document.getElementById('prodStock').value, 10) || 0;
+      const badge = document.getElementById('prodBadge').value;
+
+      const mockProduct = {
+        id: 'preview',
+        title,
+        price,
+        oldPrice,
+        stock,
+        badge,
+        images: uploadedImages.length > 0 ? uploadedImages : [FALLBACK_IMG],
+      };
+
+      document.getElementById('liveCardPreview').innerHTML = buildProductCardHTML(mockProduct, true);
+      lucide.createIcons();
+    }
+
+    function handleSaveProduct(e) {
+      e.preventDefault();
+      const title = document.getElementById('prodTitle').value.trim();
+      const category = document.getElementById('prodCategory').value;
+      const price = parseFloat(document.getElementById('prodPrice').value);
+      const oldPrice = parseFloat(document.getElementById('prodOldPrice').value) || 0;
+      const stock = parseInt(document.getElementById('prodStock').value, 10) || 0;
+      const sold = parseInt(document.getElementById('prodSold').value, 10) || 0;
+      const badge = document.getElementById('prodBadge').value;
+      const description = document.getElementById('prodDescription').value.trim();
+      const variantsRaw = document.getElementById('prodVariants').value.trim();
+      const variants = variantsRaw ? variantsRaw.split(',').map(v => v.trim()).filter(Boolean) : [];
+
+      if (!title || isNaN(price) || price <= 0) {
+        showToast('Completa el título y un precio válido', 'error');
+        return;
+      }
+
+      const images = uploadedImages.length > 0 ? [...uploadedImages] : [FALLBACK_IMG];
+
+      if (editingProductId) {
+        const idx = products.findIndex(p => p.id === editingProductId);
+        if (idx !== -1) {
+          products[idx] = {
+            ...products[idx],
+            title, category, price, oldPrice, stock, sold, badge, description, variants, images,
+          };
+          showToast('Pieza actualizada en ANYER ✅', 'success');
+        }
+      } else {
+        const newProd = {
+          id: 'p-' + Date.now(),
+          title, category, price, oldPrice, stock, sold, badge, description, variants, images,
+          createdAt: Date.now(),
+        };
+        products.unshift(newProd);
+        showToast('¡Pieza publicada en la boutique! ✨', 'success');
+      }
+
+      saveProducts();
+      resetProductForm();
+      updateAdminStats();
+      renderInventoryTable();
+      renderShop();
+    }
+
+    function resetProductForm() {
+      editingProductId = null;
+      document.getElementById('productForm').reset();
+      uploadedImages = [];
+      renderUploadedThumbnails();
+      document.getElementById('descCharCount').textContent = '0 / 600';
+      document.getElementById('formHeading').textContent = 'Publicar Nueva Pieza';
+      document.getElementById('tabUploadLabel').textContent = 'Nuevo Artículo';
+      document.getElementById('submitProductBtn').innerHTML = '<i data-lucide="check" class="w-4 h-4 text-[#C5A059]"></i><span>Publicar en ANYER</span>';
+      document.getElementById('cancelEditBtn').classList.add('hidden');
+      updateLivePreview();
+      lucide.createIcons();
+    }
+
+    function updateAdminStats() {
+      const total = products.length;
+      const invValue = products.reduce((sum, p) => sum + (Number(p.price) * Number(p.stock || 0)), 0);
+
+      document.getElementById('statTotalProducts') && (document.getElementById('statTotalProducts').textContent = total);
+      document.getElementById('statInventoryValue') && (document.getElementById('statInventoryValue').textContent = '$' + invValue.toLocaleString('en-US', { maximumFractionDigits: 0 }));
+      document.getElementById('invTabCount').textContent = total;
+    }
+
+    function renderInventoryTable() {
+      const q = (document.getElementById('invSearchInput').value || '').trim().toLowerCase();
+      const filtered = products.filter(p =>
+        !q || p.title.toLowerCase().includes(q) || p.category.toLowerCase().includes(q)
+      );
+
+      const tbody = document.getElementById('inventoryTableBody');
+      if (!tbody) return;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="text-center py-8 text-xs text-[#8C8275]">No hay piezas para mostrar.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(p => {
+        const img = (p.images && p.images[0]) ? p.images[0] : FALLBACK_IMG;
+        const agotado = Number(p.stock) <= 0;
+        return `
+          <tr class="hover:bg-[#FAF8F5] transition-colors">
+            <td class="py-3 px-2">
+              <div class="flex items-center gap-2.5">
+                <img src="${img}" onerror="this.onerror=null; this.src='${FALLBACK_IMG}';" class="w-10 h-10 rounded-xl object-cover bg-[#FAF8F5] shrink-0 border border-[#E8E3DD]" />
+                <div class="min-w-0 max-w-[220px]">
+                  <p class="font-bold text-[#1F1F1F] text-xs truncate">${escapeHtml(p.title)}</p>
+                  <p class="text-[10px] text-[#8C8275]">${p.images ? p.images.length : 1} foto(s)</p>
+                </div>
+              </div>
+            </td>
+            <td class="py-3 px-2"><span class="px-2.5 py-0.5 rounded-full bg-[#FAF8F5] text-[#1F1F1F] border border-[#E8E3DD] text-[11px] font-medium">${escapeHtml(p.category)}</span></td>
+            <td class="py-3 px-2 font-bold text-[#1F1F1F] text-xs">$${Number(p.price).toFixed(2)}</td>
+            <td class="py-3 px-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${agotado ? 'bg-red-50 text-red-600' : 'bg-green-50 text-green-700'}">
+                ${agotado ? 'Agotado' : `Stock (${p.stock})`}
+              </span>
+            </td>
+            <td class="py-3 px-2 text-right whitespace-nowrap">
+              <button onclick="editProduct('${p.id}')" class="p-1.5 rounded-lg hover:bg-gray-100 text-gray-700" title="Editar"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+              <button onclick="duplicateProduct('${p.id}')" class="p-1.5 rounded-lg hover:bg-gray-100 text-gray-700" title="Duplicar"><i data-lucide="copy" class="w-4 h-4"></i></button>
+              <button onclick="toggleStockProduct('${p.id}')" class="p-1.5 rounded-lg hover:bg-gray-100 text-[#C5A059]" title="Alternar Stock"><i data-lucide="refresh-cw" class="w-4 h-4"></i></button>
+              <button onclick="askDeleteProduct('${p.id}')" class="p-1.5 rounded-lg hover:bg-red-50 text-red-600" title="Eliminar"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function editProduct(id) {
+      const p = products.find(i => i.id === id);
+      if (!p) return;
+      editingProductId = id;
+      document.getElementById('prodTitle').value = p.title;
+      document.getElementById('prodCategory').value = p.category;
+      document.getElementById('prodPrice').value = p.price;
+      document.getElementById('prodOldPrice').value = p.oldPrice || '';
+      document.getElementById('prodStock').value = p.stock;
+      document.getElementById('prodSold').value = p.sold || 0;
+      document.getElementById('prodBadge').value = p.badge || '';
+      document.getElementById('prodVariants').value = (p.variants || []).join(', ');
+      document.getElementById('prodDescription').value = p.description || '';
+      document.getElementById('descCharCount').textContent = (p.description || '').length + ' / 600';
+      uploadedImages = p.images ? [...p.images] : [];
+      renderUploadedThumbnails();
+
+      document.getElementById('formHeading').textContent = 'Editando Pieza de ANYER';
+      document.getElementById('tabUploadLabel').textContent = 'Editar Pieza';
+      document.getElementById('submitProductBtn').innerHTML = '<i data-lucide="save" class="w-4 h-4 text-[#C5A059]"></i><span>Guardar cambios</span>';
+      document.getElementById('cancelEditBtn').classList.remove('hidden');
+
+      switchAdminTab('upload');
+      updateLivePreview();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function duplicateProduct(id) {
+      const p = products.find(i => i.id === id);
+      if (!p) return;
+      const copy = {
+        ...p,
+        id: 'p-' + Date.now(),
+        title: p.title + ' (Copia)',
+        createdAt: Date.now(),
+      };
+      products.unshift(copy);
+      saveProducts();
+      updateAdminStats();
+      renderInventoryTable();
+      showToast('Pieza duplicada', 'success');
+    }
+
+    function toggleStockProduct(id) {
+      const p = products.find(i => i.id === id);
+      if (!p) return;
+      p.stock = Number(p.stock) > 0 ? 0 : 10;
+      saveProducts();
+      updateAdminStats();
+      renderInventoryTable();
+      showToast(p.stock > 0 ? 'Marcado como Disponible' : 'Marcado como Agotado', 'info');
+    }
+
+    function askDeleteProduct(id) {
+      openConfirmModal(
+        '¿Eliminar pieza de ANYER?',
+        'Esta acción quitará permanentemente la pieza de la boutique.',
+        () => {
+          products = products.filter(p => p.id !== id);
+          saveProducts();
+          updateAdminStats();
+          renderInventoryTable();
+          renderShop();
+          showToast('Pieza eliminada', 'info');
+        }
+      );
+    }
+
+    function exportCatalogJSON() {
+      const blob = new Blob([JSON.stringify({ store: 'ANYER Boutique', products, customCategories }, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'anyer-boutique-inventario.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Inventario exportado correctamente', 'success');
+    }
+
+    function importCatalogJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const data = JSON.parse(ev.target.result);
+          if (Array.isArray(data.products)) {
+            products = data.products;
+            saveProducts();
+          }
+          if (Array.isArray(data.customCategories)) {
+            customCategories = data.customCategories;
+            saveCategories();
+            populateCategorySelect();
+            renderCategories();
+          }
+          updateAdminStats();
+          renderInventoryTable();
+          renderShop();
+          showToast('Inventario importado con éxito', 'success');
+        } catch {
+          showToast('El archivo JSON no es válido', 'error');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    }
+
+    function confirmRestoreSamples() {
+      openConfirmModal(
+        '¿Restaurar catálogo original de la boutique?',
+        'Se reemplazarán las piezas actuales por las muestras de diseño de ANYER.',
+        () => {
+          products = [...SAMPLE_PRODUCTS];
+          saveProducts();
+          updateAdminStats();
+          renderInventoryTable();
+          renderShop();
+          showToast('Catálogo original restaurado', 'success');
+        }
+      );
+    }
+
+    // =========================================================================
+    // UTILIDADES
+    // =========================================================================
+    let confirmCallback = null;
+    function openConfirmModal(title, msg, onConfirm) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = msg;
+      confirmCallback = onConfirm;
+      document.getElementById('confirmActionBtn').onclick = () => {
+        if (confirmCallback) confirmCallback();
+        closeConfirmModal();
+      };
+      document.getElementById('confirmModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirmModal').classList.add('hidden');
+      confirmCallback = null;
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+      const colors = {
+        success: 'bg-[#1A1A1A] text-white border-l-4 border-[#C5A059]',
+        error: 'bg-[#1A1A1A] text-white border-l-4 border-red-600',
+        info: 'bg-[#1A1A1A] text-white border-l-4 border-[#C5A059]',
+      };
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-xl text-xs font-medium flex items-center gap-2 animate-slide-up border border-[#333] ${colors[type] || colors.info}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s';
+        setTimeout(() => toast.remove(), 300);
+      }, 2600);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(0, '0');
+    }
+  </script>
+</body>
+</html>

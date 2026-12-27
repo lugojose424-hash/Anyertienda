@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ANYER BOUTIQUE — Joyería y Accesorios Finos</title>
-  <meta name="description" content="Boutique exclusiva de accesorios, joyería fina, carteras, relojes y detalles con estilo, con panel de administración y pedidos personalizados por WhatsApp." />
+  <meta name="description" content="Boutique exclusiva de accesorios, joyería fina, carteras, relojes y detalles con estilo, con panel de administración, tasa BCV en tiempo real y pedidos por WhatsApp." />
   <meta property="og:title" content="ANYER BOUTIQUE — Joyería y Accesorios Finos" />
   <meta property="og:description" content="Boutique exclusiva de accesorios, joyería fina, carteras, relojes y detalles con estilo." />
   <meta property="og:type" content="website" />
@@ -28,7 +28,7 @@
           },
           colors: {
             brand: {
-              DEFAULT: '#C5A059', // Gold luxury
+              DEFAULT: '#C5A059',
               dark: '#9A7B38',
               light: '#FBF8F2',
               accent: '#1A1A1A',
@@ -58,7 +58,6 @@
       font-family: 'Playfair Display', Georgia, serif;
     }
 
-    /* Ocultar scrollbar en barra de categorías */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -67,7 +66,6 @@
       scrollbar-width: none;
     }
 
-    /* Animaciones suaves */
     @keyframes fadeIn {
       from { opacity: 0; }
       to { opacity: 1; }
@@ -83,7 +81,6 @@
       animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    /* Limitador de 2 líneas */
     .line-clamp-2 {
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -99,14 +96,17 @@
 </head>
 <body class="pb-24 md:pb-0 flex flex-col min-h-screen selection:bg-[#C5A059] selection:text-white">
 
-  <!-- Barra superior elegante -->
+  <!-- Barra superior elegante con Tasa BCV en tiempo real -->
   <div class="bg-[#1A1A1A] text-[#FAF8F5] text-[11px] sm:text-xs tracking-wider py-2 px-3 text-center border-b border-[#333]">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-6 gap-y-1 font-light">
-      <span class="flex items-center gap-1.5"><i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#C5A059]"></i> Envío cortesía en pedidos superiores a $35.00</span>
+      <span class="flex items-center gap-1.5"><i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#C5A059]"></i> Envío cortesía en pedidos > $35.00</span>
       <span class="hidden sm:inline opacity-40">|</span>
-      <span class="flex items-center gap-1.5"><i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#C5A059]"></i> Garantía de Autenticidad y Calidad ANYER</span>
+      <span class="flex items-center gap-1.5 font-semibold text-[#C5A059] bg-[#333]/50 px-2.5 py-0.5 rounded-full border border-[#C5A059]/30">
+        <i data-lucide="trending-up" class="w-3.5 h-3.5"></i>
+        Tasa BCV Oficial: <span id="bcvRateDisplay">36.50</span> Bs/$
+      </span>
       <span class="hidden md:inline opacity-40">|</span>
-      <span class="hidden md:flex items-center gap-1.5"><i data-lucide="gem" class="w-3.5 h-3.5 text-[#C5A059]"></i> Colección Exclusiva</span>
+      <span class="hidden md:flex items-center gap-1.5"><i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#C5A059]"></i> Garantía ANYER</span>
     </div>
   </div>
 
@@ -115,7 +115,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5">
       <div class="flex items-center justify-between gap-3 sm:gap-6">
         
-        <!-- Logo ANYER (Click 5 veces rápido para abrir admin) -->
+        <!-- Logo ANYER (Click 5 veces rápido para admin) -->
         <button onclick="handleLogoClick()" class="flex items-center gap-2.5 shrink-0 group focus:outline-none text-left" title="ANYER Boutique">
           <div class="w-10 h-10 rounded-full bg-[#1A1A1A] flex items-center justify-center text-[#C5A059] shadow-sm group-hover:scale-105 transition-transform border border-[#C5A059]/30">
             <i data-lucide="gem" class="w-5 h-5"></i>
@@ -146,7 +146,7 @@
           </button>
         </div>
 
-        <!-- Botones de navegación (Tienda, Favoritos, Carrito) -->
+        <!-- Botones de navegación -->
         <div class="flex items-center gap-2 shrink-0">
           <button
             id="navShopBtn"
@@ -172,7 +172,7 @@
           <button
             onclick="openCartDrawer()"
             class="relative flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#1A1A1A] hover:bg-[#2D2D2D] text-white transition-all shadow-sm"
-            title="Ver Carrito"
+            title="Ver Bolsa"
           >
             <i data-lucide="shopping-bag" class="w-4 h-4 text-[#C5A059]"></i>
             <span class="hidden sm:inline text-xs font-medium tracking-wide">Bolsa</span>
@@ -194,7 +194,7 @@
       </div>
     </div>
 
-    <!-- Barra horizontal desplazable de categorías estilo boutique -->
+    <!-- Barra horizontal de categorías -->
     <div class="border-t border-[#E8E3DD] bg-white">
       <div class="max-w-7xl mx-auto px-4">
         <div id="categoryChips" class="flex items-center gap-3 overflow-x-auto no-scrollbar py-2.5">
@@ -210,7 +210,7 @@
     <!-- ==================== VISTA 1: TIENDA / BOUTIQUE ==================== -->
     <section id="shopView" class="space-y-6 animate-fade">
 
-      <!-- Hero Banner Editorial Boutique -->
+      <!-- Hero Banner Editorial -->
       <div class="relative overflow-hidden rounded-2xl bg-[#1A1A1A] text-white p-6 sm:p-10 shadow-lg border border-[#333]">
         <div class="relative z-10 max-w-xl space-y-3">
           <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#C5A059]/20 text-[#C5A059] border border-[#C5A059]/40 text-[11px] font-semibold tracking-widest uppercase">
@@ -221,7 +221,7 @@
             Elegancia y distinción en cada <span class="italic text-[#C5A059]">detalle</span>
           </h1>
           <p class="text-xs sm:text-sm text-gray-300 font-light leading-relaxed">
-            Descubre nuestra selección curada de joyería fina, zarcillos sofisticados, carteras de diseño y accesorios que realzan tu estilo único.
+            Descubre nuestra selección curada de joyería fina, zarcillos sofisticados, carteras de diseño y accesorios que realzan tu estilo único. Precios reflejados en USD y tasa BCV en tiempo real.
           </p>
           <div class="pt-2 flex items-center gap-3">
             <button
@@ -290,7 +290,7 @@
             </span>
             Panel de Administración · ANYER Boutique
           </h2>
-          <p class="text-xs text-[#8C8275] mt-0.5">Gestión de inventario, colecciones, fotos y seguridad de la boutique.</p>
+          <p class="text-xs text-[#8C8275] mt-0.5">Gestión de inventario, tasa BCV, datos de pago y seguridad.</p>
         </div>
         <div class="flex items-center gap-2 flex-wrap">
           <button
@@ -311,18 +311,22 @@
       </div>
 
       <!-- Pestañas del Admin -->
-      <div class="flex border-b border-[#E8E3DD] gap-6 text-xs sm:text-sm font-semibold">
-        <button onclick="switchAdminTab('upload')" id="tabUploadBtn" class="pb-3 border-b-2 border-[#C5A059] text-[#1F1F1F] flex items-center gap-2">
+      <div class="flex border-b border-[#E8E3DD] gap-6 text-xs sm:text-sm font-semibold overflow-x-auto no-scrollbar">
+        <button onclick="switchAdminTab('upload')" id="tabUploadBtn" class="pb-3 border-b-2 border-[#C5A059] text-[#1F1F1F] flex items-center gap-2 shrink-0">
           <i data-lucide="plus-circle" class="w-4 h-4 text-[#C5A059]"></i>
           <span id="tabUploadLabel">Nuevo Artículo</span>
         </button>
-        <button onclick="switchAdminTab('inventory')" id="tabInventoryBtn" class="pb-3 border-b-2 border-transparent text-[#8C8275] hover:text-[#1F1F1F] flex items-center gap-2">
+        <button onclick="switchAdminTab('inventory')" id="tabInventoryBtn" class="pb-3 border-b-2 border-transparent text-[#8C8275] hover:text-[#1F1F1F] flex items-center gap-2 shrink-0">
           <i data-lucide="package" class="w-4 h-4"></i>
           Inventario (<span id="invTabCount">0</span>)
         </button>
-        <button onclick="switchAdminTab('settings')" id="tabSettingsBtn" class="pb-3 border-b-2 border-transparent text-[#8C8275] hover:text-[#1F1F1F] flex items-center gap-2">
+        <button onclick="switchAdminTab('payment')" id="tabPaymentBtn" class="pb-3 border-b-2 border-transparent text-[#8C8275] hover:text-[#1F1F1F] flex items-center gap-2 shrink-0">
+          <i data-lucide="credit-card" class="w-4 h-4"></i>
+          Datos de Pago y Tasa BCV
+        </button>
+        <button onclick="switchAdminTab('settings')" id="tabSettingsBtn" class="pb-3 border-b-2 border-transparent text-[#8C8275] hover:text-[#1F1F1F] flex items-center gap-2 shrink-0">
           <i data-lucide="settings" class="w-4 h-4"></i>
-          Configuración y Seguridad
+          Seguridad
         </button>
       </div>
 
@@ -373,7 +377,7 @@
 
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <div>
-                <label class="block text-xs font-semibold text-[#1F1F1F] mb-1">Precio ($) *</label>
+                <label class="block text-xs font-semibold text-[#1F1F1F] mb-1">Precio ($ USD) *</label>
                 <input
                   id="prodPrice"
                   type="number"
@@ -455,7 +459,7 @@
               ></textarea>
             </div>
 
-            <!-- Carga y compresión de fotos -->
+            <!-- Carga de fotos -->
             <div class="space-y-2">
               <label class="block text-xs font-semibold text-[#1F1F1F]">Fotografías de la pieza (Máx. 5)</label>
               <div
@@ -468,16 +472,14 @@
                   <i data-lucide="camera" class="w-5 h-5"></i>
                 </div>
                 <p class="text-xs font-medium text-[#1F1F1F]">Arrastra fotos aquí o <span class="text-[#C5A059] underline">examina tus archivos</span></p>
-                <p class="text-[10px] text-[#8C8275] mt-0.5">Compresión automática inteligente para máxima velocidad</p>
+                <p class="text-[10px] text-[#8C8275] mt-0.5">Compresión automática inteligente</p>
               </div>
 
-              <!-- URL externa opcional -->
               <div class="flex gap-2 pt-1">
                 <input id="imageUrlInput" type="url" placeholder="O pega URL de imagen directa..." class="flex-1 bg-[#FAF8F5] border border-[#E8E3DD] rounded-xl px-3 py-2 text-xs outline-none focus:border-[#C5A059]" />
                 <button type="button" onclick="addImageFromUrl()" class="px-4 py-2 bg-gray-900 hover:bg-[#333] text-white text-xs font-semibold rounded-xl">Agregar URL</button>
               </div>
 
-              <!-- Miniaturas cargadas -->
               <div id="uploadedPhotosPreview" class="grid grid-cols-5 gap-2.5 pt-2">
                 <!-- JS -->
               </div>
@@ -496,7 +498,7 @@
           </form>
         </div>
 
-        <!-- Vista previa en tiempo real (4 cols) -->
+        <!-- Vista previa (4 cols) -->
         <div class="lg:col-span-4 space-y-4">
           <div class="bg-white rounded-2xl p-5 shadow-xs border border-[#E8E3DD] sticky top-20">
             <h4 class="font-serif text-sm font-bold text-[#1F1F1F] mb-3 flex items-center gap-1.5">
@@ -543,7 +545,7 @@
                 <tr class="border-b border-[#E8E3DD] text-[11px] font-bold text-[#8C8275] uppercase tracking-wider">
                   <th class="py-3 px-2">Pieza</th>
                   <th class="py-3 px-2">Categoría</th>
-                  <th class="py-3 px-2">Precio</th>
+                  <th class="py-3 px-2">Precio ($ / Bs.)</th>
                   <th class="py-3 px-2">Estado Stock</th>
                   <th class="py-3 px-2 text-right">Acciones</th>
                 </tr>
@@ -556,7 +558,72 @@
         </div>
       </div>
 
-      <!-- PESTAÑA 3: CONFIGURACIÓN Y SEGURIDAD -->
+      <!-- PESTAÑA 3: DATOS DE PAGO Y TASA BCV -->
+      <div id="adminTabPayment" class="hidden space-y-6 max-w-2xl">
+        <!-- Tasa BCV Config -->
+        <div class="bg-white rounded-2xl p-6 shadow-xs border border-[#E8E3DD] space-y-4">
+          <div>
+            <h3 class="font-serif text-lg font-bold text-[#1F1F1F] flex items-center gap-2">
+              <i data-lucide="trending-up" class="w-5 h-5 text-[#C5A059]"></i>
+              Tasa del Banco Central de Venezuela (BCV)
+            </h3>
+            <p class="text-xs text-[#8C8275] mt-0.5">Actualiza la tasa oficial en tiempo real para que los clientes vean la conversión exacta en Bolívares (Bs.).</p>
+          </div>
+
+          <div class="flex items-center gap-3 pt-2">
+            <div class="flex-1">
+              <label class="block text-xs font-semibold text-[#1F1F1F] mb-1">Tasa actual (1 USD = X Bs.)</label>
+              <input id="adminBcvInput" type="number" step="0.01" required class="w-full bg-[#FAF8F5] border border-[#E8E3DD] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm outline-none focus:border-[#C5A059]" />
+            </div>
+            <button type="button" onclick="fetchLiveBcvRate()" class="mt-5 px-4 py-2.5 bg-gray-100 hover:bg-gray-200 text-xs font-bold text-gray-800 rounded-xl flex items-center gap-1.5 shrink-0">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+              Consultar BCV
+            </button>
+            <button type="button" onclick="saveBcvRate()" class="mt-5 px-6 py-2.5 bg-[#1A1A1A] hover:bg-[#333] text-white text-xs font-semibold rounded-xl shrink-0">
+              Guardar Tasa
+            </button>
+          </div>
+        </div>
+
+        <!-- Datos de Pago Móvil / Transferencia Config -->
+        <div class="bg-white rounded-2xl p-6 shadow-xs border border-[#E8E3DD] space-y-5">
+          <div>
+            <h3 class="font-serif text-lg font-bold text-[#1F1F1F] flex items-center gap-2">
+              <i data-lucide="credit-card" class="w-5 h-5 text-[#C5A059]"></i>
+              Datos para Pago Móvil y Transferencia
+            </h3>
+            <p class="text-xs text-[#8C8275] mt-0.5">Esta información se mostrará automáticamente al cliente en el carrito cuando seleccione Pago Móvil.</p>
+          </div>
+
+          <form onsubmit="handleSavePaymentConfig(event)" class="space-y-4 pt-2">
+            <div>
+              <label class="block text-xs font-semibold text-[#1F1F1F] mb-1">Nombre del Banco</label>
+              <input id="payBank" type="text" placeholder="Ej. Banco Banesco (0134)" class="w-full bg-[#FAF8F5] border border-[#E8E3DD] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm outline-none focus:border-[#C5A059]" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-[#1F1F1F] mb-1">Número de Teléfono (Pago Móvil)</label>
+                <input id="payPhone" type="text" placeholder="0412-0000000" class="w-full bg-[#FAF8F5] border border-[#E8E3DD] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm outline-none focus:border-[#C5A059]" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-[#1F1F1F] mb-1">Cédula o RIF</label>
+                <input id="payRif" type="text" placeholder="V-12345678 o J-00000000" class="w-full bg-[#FAF8F5] border border-[#E8E3DD] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm outline-none focus:border-[#C5A059]" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-[#1F1F1F] mb-1">Nombre del Titular / Beneficiario</label>
+              <input id="payBeneficiary" type="text" placeholder="ANYER BOUTIQUE C.A." class="w-full bg-[#FAF8F5] border border-[#E8E3DD] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm outline-none focus:border-[#C5A059]" />
+            </div>
+            <div class="pt-2">
+              <button type="submit" class="px-6 py-2.5 rounded-full bg-[#1A1A1A] hover:bg-[#333] text-white text-xs font-semibold tracking-wider uppercase shadow-xs">
+                Guardar Datos de Pago
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- PESTAÑA 4: SEGURIDAD -->
       <div id="adminTabSettings" class="hidden space-y-6 max-w-2xl">
         <div class="bg-white rounded-2xl p-6 shadow-xs border border-[#E8E3DD] space-y-5">
           <div>
@@ -564,21 +631,21 @@
               <i data-lucide="shield-alert" class="w-5 h-5 text-[#C5A059]"></i>
               Credenciales de Acceso al Administrador
             </h3>
-            <p class="text-xs text-[#8C8275] mt-0.5">Modifica tu usuario y contraseña de administrador. Estos cambios se guardan de forma segura en tu navegador.</p>
+            <p class="text-xs text-[#8C8275] mt-0.5">Modifica tu usuario y contraseña de administrador.</p>
           </div>
 
           <form onsubmit="handleUpdateAdminCredentials(event)" class="space-y-4 pt-2">
             <div>
-              <label class="block text-xs font-semibold text-[#1F1F1F] mb-1">Nombre de Usuario Administrador</label>
+              <label class="block text-xs font-semibold text-[#1F1F1F] mb-1">Usuario Administrador</label>
               <input id="adminNewUsername" type="text" required class="w-full bg-[#FAF8F5] border border-[#E8E3DD] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm outline-none focus:border-[#C5A059]" />
             </div>
             <div>
               <label class="block text-xs font-semibold text-[#1F1F1F] mb-1">Nueva Contraseña</label>
-              <input id="adminNewPassword" type="password" placeholder="Dejar en blanco para mantener la actual" class="w-full bg-[#FAF8F5] border border-[#E8E3DD] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm outline-none focus:border-[#C5A059]" />
+              <input id="adminNewPassword" type="password" placeholder="Dejar en blanco para mantener actual" class="w-full bg-[#FAF8F5] border border-[#E8E3DD] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm outline-none focus:border-[#C5A059]" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-[#1F1F1F] mb-1">Confirmar Contraseña Actual (o nueva)</label>
-              <input id="adminCurrentPassword" type="password" required placeholder="Contraseña actual para verificar" class="w-full bg-[#FAF8F5] border border-[#E8E3DD] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm outline-none focus:border-[#C5A059]" />
+              <label class="block text-xs font-semibold text-[#1F1F1F] mb-1">Contraseña Actual para Verificar</label>
+              <input id="adminCurrentPassword" type="password" required placeholder="Contraseña actual" class="w-full bg-[#FAF8F5] border border-[#E8E3DD] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm outline-none focus:border-[#C5A059]" />
             </div>
             <div class="pt-2">
               <button type="submit" class="px-6 py-2.5 rounded-full bg-[#1A1A1A] hover:bg-[#333] text-white text-xs font-semibold tracking-wider uppercase shadow-xs">
@@ -590,7 +657,7 @@
 
         <div class="bg-white rounded-2xl p-6 shadow-xs border border-[#E8E3DD] space-y-4">
           <h3 class="font-serif text-lg font-bold text-[#1F1F1F]">Restaurar Catálogo Original</h3>
-          <p class="text-xs text-[#8C8275]">Si deseas volver a cargar los artículos de demostración iniciales de la boutique ANYER, haz clic abajo.</p>
+          <p class="text-xs text-[#8C8275]">Restaurar los 6 productos de demostración de la boutique.</p>
           <button onclick="confirmRestoreSamples()" class="px-5 py-2.5 rounded-full border border-red-300 text-red-600 hover:bg-red-50 text-xs font-semibold transition-colors">
             Restaurar Muestras de Fábrica
           </button>
@@ -631,7 +698,7 @@
           <i data-lucide="lock" class="w-6 h-6"></i>
         </div>
         <h3 class="font-serif text-xl font-bold text-[#1F1F1F]">Acceso Administrador</h3>
-        <p class="text-xs text-[#8C8275]">Introduce tus credenciales para gestionar la boutique ANYER.</p>
+        <p class="text-xs text-[#8C8275]">Introduce tus credenciales para gestionar la boutique.</p>
       </div>
 
       <form onsubmit="handleAdminLogin(event)" class="space-y-3.5 pt-2">
@@ -684,7 +751,10 @@
         <div class="space-y-1.5 text-xs">
           <div class="flex justify-between text-gray-600">
             <span>Subtotal</span>
-            <span id="cartSubtotal" class="font-bold text-[#1F1F1F]">$0.00</span>
+            <div class="text-right">
+              <span id="cartSubtotal" class="font-bold text-[#1F1F1F]">$0.00</span>
+              <span id="cartSubtotalBs" class="block text-[10px] text-[#8C8275]">Bs. 0.00</span>
+            </div>
           </div>
           <div class="flex justify-between text-gray-600">
             <span>Envío</span>
@@ -692,8 +762,25 @@
           </div>
           <div class="flex justify-between text-sm font-bold text-[#1F1F1F] pt-2 border-t border-[#E8E3DD]">
             <span>Total Estimado</span>
-            <span id="cartTotal" class="text-base text-[#1F1F1F]">$0.00</span>
+            <div class="text-right">
+              <span id="cartTotal" class="text-base text-[#1F1F1F]">$0.00</span>
+              <span id="cartTotalBs" class="block text-xs font-bold text-[#C5A059]">Bs. 0.00</span>
+            </div>
           </div>
+        </div>
+
+        <!-- Datos de Pago configurados por el admin -->
+        <div id="paymentInstructionsBox" class="hidden p-3 bg-white rounded-xl border border-[#C5A059]/40 space-y-1 text-xs">
+          <div class="font-bold text-[#1F1F1F] flex items-center justify-between">
+            <span>Datos para Pago Móvil / Transferencia:</span>
+            <button onclick="copyPaymentData()" class="text-[#C5A059] hover:underline flex items-center gap-1 font-semibold text-[11px]">
+              <i data-lucide="copy" class="w-3 h-3"></i> Copiar
+            </button>
+          </div>
+          <p id="payInfoBank" class="text-gray-700"></p>
+          <p id="payInfoPhone" class="text-gray-700"></p>
+          <p id="payInfoRif" class="text-gray-700"></p>
+          <p id="payInfoBeneficiary" class="text-gray-700"></p>
         </div>
 
         <!-- Formulario datos cliente para WhatsApp -->
@@ -704,11 +791,11 @@
             <input id="custPhone" type="tel" placeholder="Tu teléfono *" class="bg-white border border-[#E8E3DD] rounded-xl px-3 py-2 text-xs outline-none focus:border-[#C5A059]" />
           </div>
           <input id="custAddress" type="text" placeholder="Dirección de entrega / Ciudad *" class="w-full bg-white border border-[#E8E3DD] rounded-xl px-3 py-2 text-xs outline-none focus:border-[#C5A059]" />
-          <select id="custPayment" class="w-full bg-white border border-[#E8E3DD] rounded-xl px-3 py-2 text-xs outline-none focus:border-[#C5A059]">
-            <option value="Pago Móvil / Transferencia">Pago Móvil / Transferencia</option>
-            <option value="Zelle">Zelle</option>
-            <option value="Efectivo Divisas">Efectivo Divisas</option>
-            <option value="Binance Pay">Binance Pay</option>
+          <select id="custPayment" onchange="handlePaymentMethodChange()" class="w-full bg-white border border-[#E8E3DD] rounded-xl px-3 py-2 text-xs outline-none focus:border-[#C5A059]">
+            <option value="Pago Móvil / Transferencia">Pago Móvil / Transferencia (Bs.)</option>
+            <option value="Zelle">Zelle ($)</option>
+            <option value="Efectivo Divisas">Efectivo Divisas ($)</option>
+            <option value="Binance Pay">Binance Pay (USDT)</option>
           </select>
         </div>
 
@@ -717,7 +804,8 @@
             onclick="copyOrderSummary()"
             class="py-3 rounded-full border border-[#E8E3DD] bg-white hover:bg-gray-50 text-xs font-semibold text-[#1F1F1F] flex items-center justify-center gap-1.5 transition-colors"
           >
-            <i data-lucide="copy" class="w-4 h-4"><span>Copiar</span></i>
+            <i data-lucide="copy" class="w-4 h-4"></i>
+            <span>Copiar</span>
           </button>
           <button
             onclick="sendOrderWhatsApp()"
@@ -760,13 +848,15 @@
 
   <!-- ==================== LÓGICA JAVASCRIPT ==================== -->
   <script>
-    // Configuración inicial de la Boutique
-    const storeWhatsapp = "584120000000"; // Número de WhatsApp de la tienda
+    const storeWhatsapp = "584120000000";
     const FREE_SHIPPING_THRESHOLD = 35.00;
     const SHIPPING_FLAT_COST = 3.50;
     const FALLBACK_IMG = "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=600&q=80";
 
-    // Catálogo de muestra inicial (Boutique de Accesorios y Joyería Fina)
+    // Tasa BCV por defecto y almacenamiento
+    let bcvRate = 36.50;
+
+    // Catálogo de muestra inicial
     const SAMPLE_PRODUCTS = [
       {
         id: 'p-1',
@@ -778,7 +868,7 @@
         sold: 45,
         badge: 'Exclusivo',
         variants: ['Oro Amarillo', 'Oro Blanco', 'Oro Rosa'],
-        description: 'Elegantes zarcillos colgantes enchapados en oro de 18k con incrustaciones de circonitas cúbicas de alta brillantez. Hipoalergénicos y perfectos para ocasiones especiales.',
+        description: 'Elegantes zarcillos colgantes enchapados en oro de 18k con incrustaciones de circonitas cúbicas de alta brillantez.',
         images: [
           'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80',
           'https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=600&q=80'
@@ -795,7 +885,7 @@
         sold: 32,
         badge: 'Bestseller',
         variants: ['Oro Rosa', 'Plateado', 'Negro Obsidiana'],
-        description: 'Reloj de cuarzo de diseño minimalista con esfera limpia y correa de malla milanesa ajustable. Resistente al agua para uso diario.',
+        description: 'Reloj de cuarzo de diseño minimalista con esfera limpia y correa de malla milanesa ajustable.',
         images: [
           'https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=600&q=80',
           'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=600&q=80'
@@ -812,7 +902,7 @@
         sold: 19,
         badge: 'Edición Limitada',
         variants: ['Beige Arena', 'Negro Clásico', 'Vino Tinto'],
-        description: 'Cartera de mano confeccionada en cuero sintético premium de textura suave. Herrajes metálicos en acabado dorado y correa ajustable incluida.',
+        description: 'Cartera de mano confeccionada en cuero sintético premium de textura suave y herrajes dorados.',
         images: [
           'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=600&q=80',
           'https://images.unsplash.com/photo-1591561954557-26941169b49e?auto=format&fit=crop&w=600&q=80'
@@ -829,7 +919,7 @@
         sold: 61,
         badge: 'Nuevo',
         variants: ['Plateado Brillante', 'Dorado Brillante'],
-        description: 'Collar multicapa con delicados dijes geométricos. Aporta un toque moderno y sofisticado a cualquier escote.',
+        description: 'Collar multicapa con delicados dijes geométricos. Aporta un toque moderno y sofisticado.',
         images: [
           'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=600&q=80',
           'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=600&q=80'
@@ -846,7 +936,7 @@
         sold: 28,
         badge: 'Exclusivo',
         variants: ['Dorado', 'Plateado'],
-        description: 'Pulsera de eslabones gruesos pulidos a mano con colgantes de cristal facetado. Cierre de seguridad reforzado.',
+        description: 'Pulsera de eslabones gruesos pulidos a mano con colgantes de cristal facetado.',
         images: [
           'https://images.unsplash.com/photo-1611591475475-5353dc4694fb?auto=format&fit=crop&w=600&q=80'
         ],
@@ -861,8 +951,8 @@
         stock: 14,
         sold: 40,
         badge: '',
-        variants: ['Rosa Pastel', 'Negro', 'Gafas Gris'],
-        description: 'Billetera compacta de alta capacidad con protección RFID para tarjetas. Múltiples compartimentos para billetes y monedas.',
+        variants: ['Rosa Pastel', 'Negro', 'Gris'],
+        description: 'Billetera compacta de alta capacidad con protección RFID para tarjetas.',
         images: [
           'https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=600&q=80'
         ],
@@ -903,11 +993,13 @@
       updateFavBadges();
       populateCategorySelect();
       setupDropzone();
+      updateBcvDisplay();
+      tryFetchBcvFromApi();
       lucide.createIcons();
     });
 
     // =========================================================================
-    // LOCAL STORAGE & PERSISTENCIA
+    // LOCAL STORAGE & BCV / PAGO MÓVIL CONFIG
     // =========================================================================
     function loadLocalStorage() {
       try {
@@ -922,10 +1014,11 @@
 
         const savedFav = localStorage.getItem('anyer_boutique_fav_v2');
         favorites = savedFav ? JSON.parse(savedFav) : [];
+
+        const savedBcv = localStorage.getItem('anyer_bcv_rate');
+        if (savedBcv) bcvRate = parseFloat(savedBcv) || 36.50;
       } catch {
         products = [...SAMPLE_PRODUCTS];
-        cart = [];
-        favorites = [];
       }
     }
 
@@ -945,14 +1038,84 @@
       localStorage.setItem('anyer_boutique_fav_v2', JSON.stringify(favorites));
     }
 
-    function getStorageUsageKB() {
-      try {
-        const total = (localStorage.getItem('anyer_boutique_products_v2') || '').length +
-                      (localStorage.getItem('anyer_boutique_cart_v2') || '').length;
-        return Math.round(total / 1024);
-      } catch {
-        return 0;
+    function updateBcvDisplay() {
+      document.getElementById('bcvRateDisplay').textContent = bcvRate.toFixed(2);
+      const adminInput = document.getElementById('adminBcvInput');
+      if (adminInput) adminInput.value = bcvRate;
+    }
+
+    function saveBcvRate() {
+      const val = parseFloat(document.getElementById('adminBcvInput').value);
+      if (isNaN(val) || val <= 0) {
+        showToast('Introduce una tasa BCV válida', 'error');
+        return;
       }
+      bcvRate = val;
+      localStorage.setItem('anyer_bcv_rate', bcvRate);
+      updateBcvDisplay();
+      renderShop();
+      showToast('Tasa BCV actualizada en tiempo real ✅', 'success');
+    }
+
+    // Intento de consulta real BCV (pydolarvenezuela / proxy CORS)
+    async function tryFetchBcvFromApi() {
+      try {
+        const res = await fetch('https://pydolarvenezuela-api.vercel.app/api/v1/dollar?monitor=bcv');
+        if (res.ok) {
+          const data = await res.json();
+          const rate = data?.monitors?.bcv?.price || data?.price;
+          if (rate && !isNaN(rate)) {
+            bcvRate = parseFloat(rate);
+            localStorage.setItem('anyer_bcv_rate', bcvRate);
+            updateBcvDisplay();
+            renderShop();
+          }
+        }
+      } catch {}
+    }
+
+    function fetchLiveBcvRate() {
+      tryFetchBcvFromApi().then(() => {
+        updateBcvDisplay();
+        renderShop();
+        showToast(`Tasa BCV sincronizada: ${bcvRate.toFixed(2)} Bs/$`, 'success');
+      }).catch(() => {
+        showToast('No se pudo conectar con el BCV, usando tasa guardada', 'info');
+      });
+    }
+
+    function getPaymentConfig() {
+      try {
+        const p = localStorage.getItem('anyer_payment_config');
+        if (p) return JSON.parse(p);
+      } catch {}
+      return {
+        bank: 'Banco Banesco (0134)',
+        phone: '0412-1234567',
+        rif: 'J-12345678-9',
+        beneficiary: 'ANYER BOUTIQUE C.A.'
+      };
+    }
+
+    function handleSavePaymentConfig(e) {
+      e.preventDefault();
+      const cfg = {
+        bank: document.getElementById('payBank').value.trim(),
+        phone: document.getElementById('payPhone').value.trim(),
+        rif: document.getElementById('payRif').value.trim(),
+        beneficiary: document.getElementById('payBeneficiary').value.trim()
+      };
+      localStorage.setItem('anyer_payment_config', JSON.stringify(cfg));
+      showToast('Datos de pago actualizados correctamente 💳', 'success');
+    }
+
+    function loadPaymentSettingsForm() {
+      const cfg = getPaymentConfig();
+      document.getElementById('payBank').value = cfg.bank || '';
+      document.getElementById('payPhone').value = cfg.phone || '';
+      document.getElementById('payRif').value = cfg.rif || '';
+      document.getElementById('payBeneficiary').value = cfg.beneficiary || '';
+      document.getElementById('adminBcvInput').value = bcvRate;
     }
 
     // =========================================================================
@@ -977,6 +1140,7 @@
         adminView.classList.remove('hidden');
         updateAdminStats();
         renderInventoryTable();
+        loadPaymentSettingsForm();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
       lucide.createIcons();
@@ -985,15 +1149,16 @@
     function switchAdminTab(tab) {
       const uploadTab = document.getElementById('adminTabUpload');
       const invTab = document.getElementById('adminTabInventory');
+      const payTab = document.getElementById('adminTabPayment');
       const setTab = document.getElementById('adminTabSettings');
       
       const btnUp = document.getElementById('tabUploadBtn');
       const btnInv = document.getElementById('tabInventoryBtn');
+      const btnPay = document.getElementById('tabPaymentBtn');
       const btnSet = document.getElementById('tabSettingsBtn');
 
-      // Reset
-      [uploadTab, invTab, setTab].forEach(el => el.classList.add('hidden'));
-      [btnUp, btnInv, btnSet].forEach(el => {
+      [uploadTab, invTab, payTab, setTab].forEach(el => el.classList.add('hidden'));
+      [btnUp, btnInv, btnPay, btnSet].forEach(el => {
         el.classList.remove('border-[#C5A059]', 'text-[#1F1F1F]');
         el.classList.add('border-transparent', 'text-[#8C8275]');
       });
@@ -1007,6 +1172,11 @@
         btnInv.classList.remove('border-transparent', 'text-[#8C8275]');
         btnInv.classList.add('border-[#C5A059]', 'text-[#1F1F1F]');
         renderInventoryTable();
+      } else if (tab === 'payment') {
+        payTab.classList.remove('hidden');
+        btnPay.classList.remove('border-transparent', 'text-[#8C8275]');
+        btnPay.classList.add('border-[#C5A059]', 'text-[#1F1F1F]');
+        loadPaymentSettingsForm();
       } else if (tab === 'settings') {
         setTab.classList.remove('hidden');
         btnSet.classList.remove('border-transparent', 'text-[#8C8275]');
@@ -1017,14 +1187,12 @@
     }
 
     // =========================================================================
-    // AUTENTICACIÓN ADMIN Y GESTIÓN DE CLAVES
+    // AUTENTICACIÓN ADMIN
     // =========================================================================
     function handleLogoClick() {
       logoClickCount++;
       if (logoClickTimer) clearTimeout(logoClickTimer);
-      logoClickTimer = setTimeout(() => {
-        logoClickCount = 0;
-      }, 1000);
+      logoClickTimer = setTimeout(() => { logoClickCount = 0; }, 1000);
 
       if (logoClickCount >= 5) {
         logoClickCount = 0;
@@ -1056,7 +1224,6 @@
       e.preventDefault();
       const u = document.getElementById('loginUser').value.trim();
       const p = document.getElementById('loginPass').value.trim();
-
       const savedCreds = getAdminCredentials();
 
       if (u === savedCreds.user && p === savedCreds.pass) {
@@ -1072,7 +1239,7 @@
     function adminLogout() {
       sessionStorage.removeItem('anyer_boutique_logged');
       switchView('shop');
-      showToast('Sesión de administrador cerrada', 'info');
+      showToast('Sesión cerrada', 'info');
     }
 
     function getAdminCredentials() {
@@ -1083,19 +1250,11 @@
       return { user: 'admin', pass: 'admin123' };
     }
 
-    function loadAdminSettingsForm() {
-      const creds = getAdminCredentials();
-      document.getElementById('adminNewUsername').value = creds.user;
-      document.getElementById('adminNewPassword').value = '';
-      document.getElementById('adminCurrentPassword').value = '';
-    }
-
     function handleUpdateAdminCredentials(e) {
       e.preventDefault();
       const newUsr = document.getElementById('adminNewUsername').value.trim();
       const newPwd = document.getElementById('adminNewPassword').value.trim();
       const curPwd = document.getElementById('adminCurrentPassword').value.trim();
-
       const creds = getAdminCredentials();
 
       if (curPwd !== creds.pass && curPwd !== newPwd) {
@@ -1109,7 +1268,7 @@
       };
 
       localStorage.setItem('anyer_boutique_creds_v2', JSON.stringify(updated));
-      showToast('Credenciales actualizadas correctamente 🔐', 'success');
+      showToast('Credenciales actualizadas 🔐', 'success');
       document.getElementById('adminCurrentPassword').value = '';
       document.getElementById('adminNewPassword').value = '';
     }
@@ -1209,15 +1368,11 @@
     }
 
     // =========================================================================
-    // RENDERIZADO DE TIENDA Y PRODUCTOS
+    // RENDERIZADO DE TIENDA Y PRODUCTOS (CON CONVERSIÓN BS.)
     // =========================================================================
-    function calcDiscount(price, oldPrice) {
-      const p = Number(price) || 0;
-      const op = Number(oldPrice) || 0;
-      if (op > p && p > 0) {
-        return Math.round(((op - p) / op) * 100);
-      }
-      return 0;
+    function formatBs(usdPrice) {
+      const bs = (Number(usdPrice) || 0) * bcvRate;
+      return `Bs. ${bs.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
     }
 
     function renderShop() {
@@ -1314,13 +1469,16 @@
               </h3>
             </div>
 
-            <div class="space-y-2 pt-1 border-t border-gray-100">
-              <div class="flex items-baseline gap-2 flex-wrap">
-                <span class="font-serif text-base sm:text-lg font-bold text-[#1F1F1F]">$${Number(p.price || 0).toFixed(2)}</span>
-                ${Number(p.oldPrice) > Number(p.price) ? `<span class="text-[11px] text-gray-400 line-through">$${Number(p.oldPrice).toFixed(2)}</span>` : ''}
+            <div class="space-y-1.5 pt-1 border-t border-gray-100">
+              <div>
+                <div class="flex items-baseline gap-2 flex-wrap">
+                  <span class="font-serif text-base sm:text-lg font-bold text-[#1F1F1F]">$${Number(p.price || 0).toFixed(2)}</span>
+                  ${Number(p.oldPrice) > Number(p.price) ? `<span class="text-[11px] text-gray-400 line-through">$${Number(p.oldPrice).toFixed(2)}</span>` : ''}
+                </div>
+                <span class="text-[11px] font-semibold text-[#C5A059] block">${formatBs(p.price)}</span>
               </div>
 
-              <div class="flex items-center justify-between gap-1">
+              <div class="flex items-center justify-between gap-1 pt-1">
                 <span class="text-[10px] font-medium text-[#8C8275] truncate">
                   ${p.stock > 0 ? `Stock: ${p.stock}` : 'Agotado'}
                 </span>
@@ -1395,7 +1553,7 @@
     function renderProductModalContent(p) {
       const imgs = (p.images && p.images.length > 0) ? p.images : [FALLBACK_IMG];
       const outOfStock = Number(p.stock) <= 0;
-      const waText = encodeURIComponent(`Hola ANYER Boutique, me interesa esta pieza: *${p.title}*${modalSelectedVariant ? ` (${modalSelectedVariant})` : ''} - $${Number(p.price).toFixed(2)}. ¿Está disponible?`);
+      const waText = encodeURIComponent(`Hola ANYER Boutique, me interesa esta pieza: *${p.title}*${modalSelectedVariant ? ` (${modalSelectedVariant})` : ''} - $${Number(p.price).toFixed(2)} (${formatBs(p.price)}). ¿Está disponible?`);
 
       const content = document.getElementById('productModalContent');
       content.innerHTML = `
@@ -1438,9 +1596,12 @@
                 <span class="${outOfStock ? 'text-red-600' : 'text-green-700'} font-semibold">${outOfStock ? 'Agotado' : `${p.stock} unidades disponibles`}</span>
               </div>
 
-              <div class="flex items-baseline gap-3 bg-[#FAF8F5] p-3.5 rounded-2xl border border-[#E8E3DD]">
-                <span class="font-serif text-3xl font-bold text-[#1F1F1F]">$${Number(p.price).toFixed(2)}</span>
-                ${Number(p.oldPrice) > Number(p.price) ? `<span class="text-sm text-gray-400 line-through">$${Number(p.oldPrice).toFixed(2)}</span>` : ''}
+              <div class="bg-[#FAF8F5] p-3.5 rounded-2xl border border-[#E8E3DD] space-y-1">
+                <div class="flex items-baseline gap-3">
+                  <span class="font-serif text-3xl font-bold text-[#1F1F1F]">$${Number(p.price).toFixed(2)}</span>
+                  ${Number(p.oldPrice) > Number(p.price) ? `<span class="text-sm text-gray-400 line-through">$${Number(p.oldPrice).toFixed(2)}</span>` : ''}
+                </div>
+                <span class="text-sm font-bold text-[#C5A059] block">Equivalente: ${formatBs(p.price)}</span>
               </div>
 
               ${p.variants && p.variants.length > 0 ? `
@@ -1528,7 +1689,7 @@
     }
 
     // =========================================================================
-    // CARRITO DE COMPRAS / BOLSA
+    // CARRITO Y CHECKOUT
     // =========================================================================
     function quickAddToCart(id) {
       const p = products.find(item => item.id === id);
@@ -1571,12 +1732,38 @@
       renderCartDrawer();
       document.getElementById('cartDrawerOverlay').classList.remove('hidden');
       document.body.style.overflow = 'hidden';
+      handlePaymentMethodChange();
       lucide.createIcons();
     }
 
     function closeCartDrawer() {
       document.getElementById('cartDrawerOverlay').classList.add('hidden');
       document.body.style.overflow = '';
+    }
+
+    function handlePaymentMethodChange() {
+      const method = document.getElementById('custPayment').value;
+      const box = document.getElementById('paymentInstructionsBox');
+      if (method.includes('Pago Móvil')) {
+        box.classList.remove('hidden');
+        const cfg = getPaymentConfig();
+        document.getElementById('payInfoBank').textContent = `Banco: ${cfg.bank || 'No configurado'}`;
+        document.getElementById('payInfoPhone').textContent = `Teléfono: ${cfg.phone || 'No configurado'}`;
+        document.getElementById('payInfoRif').textContent = `Cédula/RIF: ${cfg.rif || 'No configurado'}`;
+        document.getElementById('payInfoBeneficiary').textContent = `Beneficiario: ${cfg.beneficiary || 'No configurado'}`;
+      } else {
+        box.classList.add('hidden');
+      }
+    }
+
+    function copyPaymentData() {
+      const cfg = getPaymentConfig();
+      const text = `Datos de Pago Móvil ANYER:\nBanco: ${cfg.bank}\nTeléfono: ${cfg.phone}\nCédula/RIF: ${cfg.rif}\nBeneficiario: ${cfg.beneficiary}`;
+      navigator.clipboard.writeText(text).then(() => {
+        showToast('Datos de pago copiados al portapapeles 📋', 'success');
+      }).catch(() => {
+        showToast('No se pudo copiar', 'error');
+      });
     }
 
     function renderCartDrawer() {
@@ -1599,8 +1786,10 @@
       }
 
       document.getElementById('cartSubtotal').textContent = `$${subtotal.toFixed(2)}`;
+      document.getElementById('cartSubtotalBs').textContent = formatBs(subtotal);
       document.getElementById('cartShippingCost').textContent = isFree ? 'GRATIS' : `$${SHIPPING_FLAT_COST.toFixed(2)}`;
       document.getElementById('cartTotal').textContent = `$${total.toFixed(2)}`;
+      document.getElementById('cartTotalBs').textContent = formatBs(total);
 
       if (cart.length === 0) {
         footer.classList.add('hidden');
@@ -1623,7 +1812,10 @@
               <h4 class="font-serif text-xs font-bold text-[#1F1F1F] line-clamp-2">${escapeHtml(item.title)}</h4>
               ${item.variant ? `<span class="text-[10px] text-[#8C8275] block mt-0.5">Variante: ${escapeHtml(item.variant)}</span>` : ''}
               <div class="flex items-center justify-between mt-2">
-                <span class="text-sm font-bold text-[#1F1F1F]">$${(item.price * item.qty).toFixed(2)}</span>
+                <div>
+                  <span class="text-sm font-bold text-[#1F1F1F]">$${(item.price * item.qty).toFixed(2)}</span>
+                  <span class="text-[10px] font-semibold text-[#C5A059] block">${formatBs(item.price * item.qty)}</span>
+                </div>
                 <div class="flex items-center gap-1.5">
                   <button onclick="changeCartQty(${idx}, -1)" class="w-6 h-6 rounded-full bg-gray-100 hover:bg-gray-200 text-xs font-bold">−</button>
                   <span class="text-xs font-bold w-5 text-center">${item.qty}</span>
@@ -1668,11 +1860,12 @@
       let msg = `Hola ANYER Boutique, deseo formalizar el siguiente pedido:\n\n`;
       msg += `*Piezas solicitadas:*\n`;
       cart.forEach(i => {
-        msg += `• ${i.qty}x ${i.title}${i.variant ? ` (${i.variant})` : ''} — $${(i.price * i.qty).toFixed(2)}\n`;
+        msg += `• ${i.qty}x ${i.title}${i.variant ? ` (${i.variant})` : ''} — $${(i.price * i.qty).toFixed(2)} (${formatBs(i.price * i.qty)})\n`;
       });
-      msg += `\n*Subtotal:* $${subtotal.toFixed(2)}`;
-      msg += `\n*Envío:* ${shipping === 0 ? 'GRATIS' : `$${shipping.toFixed(2)}`}`;
-      msg += `\n*Total a cancelar:* $${total.toFixed(2)}\n`;
+      msg += `\n*Subtotal:* $${subtotal.toFixed(2)} (${formatBs(subtotal)})`;
+      msg += `\n*Envío:* ${shipping === 0 ? 'GRATIS' : `$${shipping.toFixed(2)} (${formatBs(shipping)})`}`;
+      msg += `\n*Total a cancelar:* $${total.toFixed(2)} (${formatBs(total)})`;
+      msg += `\n*Tasa BCV aplicada:* ${bcvRate.toFixed(2)} Bs/$\n`;
       msg += `\n*Datos de envío / Cliente:*`;
       msg += `\n• Nombre: ${name}`;
       msg += `\n• Teléfono: ${phone}`;
@@ -1983,7 +2176,10 @@
               </div>
             </td>
             <td class="py-3 px-2"><span class="px-2.5 py-0.5 rounded-full bg-[#FAF8F5] text-[#1F1F1F] border border-[#E8E3DD] text-[11px] font-medium">${escapeHtml(p.category)}</span></td>
-            <td class="py-3 px-2 font-bold text-[#1F1F1F] text-xs">$${Number(p.price).toFixed(2)}</td>
+            <td class="py-3 px-2 font-bold text-[#1F1F1F] text-xs">
+              $${Number(p.price).toFixed(2)}
+              <span class="block text-[10px] font-semibold text-[#C5A059]">${formatBs(p.price)}</span>
+            </td>
             <td class="py-3 px-2">
               <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${agotado ? 'bg-red-50 text-red-600' : 'bg-green-50 text-green-700'}">
                 ${agotado ? 'Agotado' : `Stock (${p.stock})`}
@@ -2070,7 +2266,7 @@
     }
 
     function exportCatalogJSON() {
-      const blob = new Blob([JSON.stringify({ store: 'ANYER Boutique', products, customCategories }, null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify({ store: 'ANYER Boutique', products, customCategories, bcvRate }, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -2096,6 +2292,11 @@
             saveCategories();
             populateCategorySelect();
             renderCategories();
+          }
+          if (data.bcvRate && !isNaN(data.bcvRate)) {
+            bcvRate = parseFloat(data.bcvRate);
+            localStorage.setItem('anyer_bcv_rate', bcvRate);
+            updateBcvDisplay();
           }
           updateAdminStats();
           renderInventoryTable();

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ANYER BOUTIQUE — Joyería y Accesorios Finos</title>
-  <meta name="description" content="Boutique exclusiva de accesorios, joyería fina, carteras, relojes y detalles con estilo, con panel de administración, tasa BCV oficial en tiempo real y pedidos por WhatsApp." />
+  <meta name="description" content="Boutique exclusiva de accesorios, joyería fina, carteras, relojes y detalles con estilo, con tasa BCV oficial automática en tiempo real y pedidos por WhatsApp." />
   <meta property="og:title" content="ANYER BOUTIQUE — Joyería y Accesorios Finos" />
   <meta property="og:description" content="Boutique exclusiva de accesorios, joyería fina, carteras, relojes y detalles con estilo." />
   <meta property="og:type" content="website" />
@@ -95,6 +95,11 @@
   </style>
 </head>
 <body class="pb-24 md:pb-0 flex flex-col min-h-screen selection:bg-[#C5A059] selection:text-white">
+
+  <!-- Aviso de respaldo o expiración de tasa BCV (>24h) -->
+  <div id="bcvOutdatedBanner" class="hidden bg-amber-500 text-black text-xs font-semibold py-1.5 px-3 text-center">
+    ⚠️ <span id="bcvOutdatedText">La tasa BCV guardada tiene más de 24 horas o se está usando respaldo local. Verifique actualización en el panel de administrador.</span>
+  </div>
 
   <!-- Barra superior elegante con Tasa BCV Oficial y Fecha -->
   <div class="bg-[#1A1A1A] text-[#FAF8F5] text-[11px] sm:text-xs tracking-wider py-2 px-3 text-center border-b border-[#333]">
@@ -221,7 +226,7 @@
             Elegancia y distinción en cada <span class="italic text-[#C5A059]">detalle</span>
           </h1>
           <p class="text-xs sm:text-sm text-gray-300 font-light leading-relaxed">
-            Descubre nuestra selección curada de joyería fina, zarcillos sofisticados, carteras de diseño y accesorios que realzan tu estilo único. Tasas calculadas estrictamente según la tasa oficial del BCV.
+            Descubre nuestra selección curada de joyería fina, zarcillos sofisticados, carteras de diseño y accesorios. Tasas calculadas automáticamente con la API oficial del BCV.
           </p>
           <div class="pt-2 flex items-center gap-3">
             <button
@@ -290,7 +295,7 @@
             </span>
             Panel de Administración · ANYER Boutique
           </h2>
-          <p class="text-xs text-[#8C8275] mt-0.5">Gestión de inventario, tasa BCV oficial, datos de pago y seguridad.</p>
+          <p class="text-xs text-[#8C8275] mt-0.5">Gestión de inventario, tasa BCV automática, datos de pago y seguridad.</p>
         </div>
         <div class="flex items-center gap-2 flex-wrap">
           <button
@@ -558,16 +563,29 @@
         </div>
       </div>
 
-      <!-- PESTAÑA 3: TASA BCV OFICIAL Y DATOS DE PAGO -->
+      <!-- PESTAÑA 3: TASA BCV OFICIAL AUTOMÁTICA Y DATOS DE PAGO -->
       <div id="adminTabPayment" class="hidden space-y-6 max-w-2xl">
         <!-- Tasa BCV Oficial Config -->
         <div class="bg-white rounded-2xl p-6 shadow-xs border border-[#E8E3DD] space-y-4">
           <div>
             <h3 class="font-serif text-lg font-bold text-[#1F1F1F] flex items-center gap-2">
               <i data-lucide="trending-up" class="w-5 h-5 text-[#C5A059]"></i>
-              Tasa Oficial del Banco Central de Venezuela (BCV)
+              Tasa Oficial Automática (BCV)
             </h3>
-            <p class="text-xs text-[#8C8275] mt-0.5">Establezca la tasa oficial vigente y la fecha de publicación (regla obligatoria para cobros en Bolívares).</p>
+            <p class="text-xs text-[#8C8275] mt-0.5">Sincronización automática vía API del BCV (cada 60 minutos) con respaldo local persistente.</p>
+          </div>
+
+          <div class="bg-[#FAF8F5] p-4 rounded-xl border border-[#E8E3DD] flex items-center justify-between">
+            <div>
+              <span class="text-xs text-[#8C8275] block">Estado de Sincronización</span>
+              <span id="syncStatusText" class="text-xs font-bold text-green-700 flex items-center gap-1 mt-0.5">
+                <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Sincronizado automáticamente
+              </span>
+            </div>
+            <button type="button" onclick="fetchLiveBcvRate(true)" class="px-4 py-2 bg-[#1A1A1A] hover:bg-[#333] text-white text-xs font-semibold rounded-xl flex items-center gap-1.5">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+              Sincronizar Ahora
+            </button>
           </div>
 
           <form onsubmit="handleSaveBcvForm(event)" class="space-y-4 pt-2">
@@ -581,13 +599,9 @@
                 <input id="adminBcvDateInput" type="date" required class="w-full bg-[#FAF8F5] border border-[#E8E3DD] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm outline-none focus:border-[#C5A059]" />
               </div>
             </div>
-            <div class="flex items-center gap-2 pt-1">
-              <button type="button" onclick="tryFetchBcvFromApi()" class="px-4 py-2.5 bg-gray-100 hover:bg-gray-200 text-xs font-bold text-gray-800 rounded-xl flex items-center gap-1.5">
-                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-                Consultar Web BCV
-              </button>
+            <div class="pt-1">
               <button type="submit" class="px-6 py-2.5 bg-[#1A1A1A] hover:bg-[#333] text-white text-xs font-semibold rounded-xl uppercase tracking-wider shadow-xs">
-                Guardar Tasa Oficial
+                Forzar Tasa Manual
               </button>
             </div>
           </form>
@@ -744,7 +758,7 @@
         <i data-lucide="alert-circle" class="w-4 h-4 shrink-0 mt-0.5"></i>
         <div>
           <span class="font-bold">Tasa BCV no cargada o vencida.</span>
-          <p class="mt-0.5">Debe actualizar la tasa oficial del BCV en el panel de administración antes de procesar el pago.</p>
+          <p class="mt-0.5">Debe actualizar la tasa oficial del BCV antes de procesar el pago.</p>
         </div>
       </div>
 
@@ -787,7 +801,7 @@
               <span id="cartTotalBs" class="block text-xs font-extrabold text-[#C5A059]">Bs. 0.00</span>
             </div>
           </div>
-          <!-- Desglose obligatorio BCV -->
+          <!-- Desglose obligatorio determinista BCV -->
           <div id="bcvBreakdownInfo" class="pt-2 border-t border-dashed border-gray-200 text-[11px] text-gray-500 space-y-0.5">
             <div>• Tasa BCV Oficial: <span id="breakdownRate" class="font-semibold text-gray-800">36.50</span> Bs/USD</div>
             <div>• Fecha de Tasa: <span id="breakdownDate" class="font-semibold text-gray-800">2026-12-27</span></div>
@@ -879,9 +893,10 @@
     const SHIPPING_FLAT_COST = 3.50;
     const FALLBACK_IMG = "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=600&q=80";
 
-    // Variables de Moneda BCV (Regla obligatoria)
+    // Variables de Moneda BCV (Automáticas y Deterministas)
     let bcvRate = 36.50;
     let bcvDate = new Date().toISOString().split('T')[0];
+    let bcvTimestamp = Date.now();
 
     // Catálogo de muestra inicial
     const SAMPLE_PRODUCTS = [
@@ -1018,12 +1033,18 @@
       updateFavBadges();
       populateCategorySelect();
       setupDropzone();
-      updateBcvDisplay();
+      
+      // Obtención automática de tasa BCV al cargar y cada 60 minutos
+      fetchLiveBcvRate();
+      setInterval(() => {
+        fetchLiveBcvRate();
+      }, 60 * 60 * 1000);
+
       lucide.createIcons();
     });
 
     // =========================================================================
-    // LOCAL STORAGE & REGLA DE MONEDA BCV
+    // LOCAL STORAGE & OBTENCIÓN AUTOMÁTICA API BCV
     // =========================================================================
     function loadLocalStorage() {
       try {
@@ -1044,25 +1065,24 @@
 
         const savedDate = localStorage.getItem('anyer_bcv_date');
         if (savedDate) bcvDate = savedDate;
+
+        const savedTimestamp = localStorage.getItem('anyer_bcv_timestamp');
+        if (savedTimestamp) bcvTimestamp = parseInt(savedTimestamp, 10) || Date.now();
       } catch {
         products = [...SAMPLE_PRODUCTS];
       }
+      checkBcvExpiration();
     }
 
-    function saveProducts() {
-      localStorage.setItem('anyer_boutique_products_v2', JSON.stringify(products));
-    }
-
-    function saveCategories() {
-      localStorage.setItem('anyer_boutique_cats_v2', JSON.stringify(customCategories));
-    }
-
-    function saveCart() {
-      localStorage.setItem('anyer_boutique_cart_v2', JSON.stringify(cart));
-    }
-
-    function saveFavorites() {
-      localStorage.setItem('anyer_boutique_fav_v2', JSON.stringify(favorites));
+    function checkBcvExpiration() {
+      const now = Date.now();
+      const diffHours = (now - bcvTimestamp) / (1000 * 60 * 60);
+      const banner = document.getElementById('bcvOutdatedBanner');
+      if (diffHours > 24) {
+        if (banner) banner.classList.remove('hidden');
+      } else {
+        if (banner) banner.classList.add('hidden');
+      }
     }
 
     function updateBcvDisplay() {
@@ -1073,6 +1093,62 @@
       const adminDateInput = document.getElementById('adminBcvDateInput');
       if (adminInput) adminInput.value = bcvRate;
       if (adminDateInput) adminDateInput.value = bcvDate;
+      checkBcvExpiration();
+    }
+
+    // Obtención automática desde API oficial DolarAPI Venezuela
+    async function fetchLiveBcvRate(manual = false) {
+      try {
+        const res = await fetch('https://ve.dolarapi.com/v1/dolares/oficial');
+        if (res.ok) {
+          const data = await res.json();
+          const rate = data?.promedio || data?.precio || data?.price;
+          const fecha = data?.fechaActualizacion ? String(data.fechaActualizacion).split('T')[0] : new Date().toISOString().split('T')[0];
+          
+          if (rate && !isNaN(rate)) {
+            bcvRate = parseFloat(rate);
+            bcvDate = fecha;
+            bcvTimestamp = Date.now();
+
+            localStorage.setItem('anyer_bcv_rate', bcvRate);
+            localStorage.setItem('anyer_bcv_date', bcvDate);
+            localStorage.setItem('anyer_bcv_timestamp', bcvTimestamp);
+
+            updateBcvDisplay();
+            renderShop();
+            if (manual) showToast(`Tasa BCV sincronizada automáticamente: ${bcvRate.toFixed(2)} Bs/USD`, 'success');
+            return;
+          }
+        }
+      } catch {
+        // Fallback secundario
+        try {
+          const res2 = await fetch('https://pydolarvenezuela-api.vercel.app/api/v1/dollar?monitor=bcv');
+          if (res2.ok) {
+            const data2 = await res2.json();
+            const rate2 = data2?.monitors?.bcv?.price || data2?.price;
+            const fecha2 = data2?.monitors?.bcv?.last_update || new Date().toISOString().split('T')[0];
+            if (rate2 && !isNaN(rate2)) {
+              bcvRate = parseFloat(rate2);
+              bcvDate = String(fecha2).split('T')[0];
+              bcvTimestamp = Date.now();
+
+              localStorage.setItem('anyer_bcv_rate', bcvRate);
+              localStorage.setItem('anyer_bcv_date', bcvDate);
+              localStorage.setItem('anyer_bcv_timestamp', bcvTimestamp);
+
+              updateBcvDisplay();
+              renderShop();
+              if (manual) showToast(`Tasa BCV sincronizada: ${bcvRate.toFixed(2)} Bs/USD`, 'success');
+              return;
+            }
+          }
+        } catch {}
+      }
+
+      if (manual) {
+        showToast('Usando tasa guardada de respaldo (localStorage)', 'info');
+      }
     }
 
     function handleSaveBcvForm(e) {
@@ -1087,34 +1163,14 @@
 
       bcvRate = rateVal;
       bcvDate = dateVal;
+      bcvTimestamp = Date.now();
       localStorage.setItem('anyer_bcv_rate', bcvRate);
       localStorage.setItem('anyer_bcv_date', bcvDate);
+      localStorage.setItem('anyer_bcv_timestamp', bcvTimestamp);
 
       updateBcvDisplay();
       renderShop();
-      showToast('Tasa Oficial BCV guardada correctamente ✅', 'success');
-    }
-
-    async function tryFetchBcvFromApi() {
-      try {
-        const res = await fetch('https://pydolarvenezuela-api.vercel.app/api/v1/dollar?monitor=bcv');
-        if (res.ok) {
-          const data = await res.json();
-          const rate = data?.monitors?.bcv?.price || data?.price;
-          const lastUpdate = data?.monitors?.bcv?.last_update || new Date().toISOString().split('T')[0];
-          if (rate && !isNaN(rate)) {
-            bcvRate = parseFloat(rate);
-            bcvDate = String(lastUpdate).split('T')[0];
-            localStorage.setItem('anyer_bcv_rate', bcvRate);
-            localStorage.setItem('anyer_bcv_date', bcvDate);
-            updateBcvDisplay();
-            renderShop();
-            showToast(`Tasa BCV oficial obtenida: ${bcvRate.toFixed(2)} (${bcvDate})`, 'success');
-            return;
-          }
-        }
-      } catch {}
-      showToast('No se pudo conectar automáticamente. Ingrese la tasa manualmente.', 'info');
+      showToast('Tasa Oficial BCV actualizada manualmente ✅', 'success');
     }
 
     function isBcvValid() {
@@ -1405,11 +1461,12 @@
     }
 
     // =========================================================================
-    // REGLA DE MONEDA (CONVERSIÓN EXCLUSIVA BCV)
+    // CÁLCULO DETERMINISTA (REDONDEO ESTÁNDAR 2 DECIMALES)
     // =========================================================================
     function formatBs(usdPrice) {
-      const bs = (Number(usdPrice) || 0) * bcvRate;
-      return `Bs. ${bs.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      const rawBs = (Number(usdPrice) || 0) * bcvRate;
+      const roundedBs = Math.round(rawBs * 100) / 100;
+      return `Bs. ${roundedBs.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
     }
 
     function renderShop() {
@@ -1726,7 +1783,7 @@
     }
 
     // =========================================================================
-    // CARRITO Y CHECKOUT CON VALIDACIÓN ESTRICTA BCV
+    // CARRITO Y CHECKOUT CON CÁLCULO DETERMINISTA
     // =========================================================================
     function quickAddToCart(id) {
       const p = products.find(item => item.id === id);
@@ -1814,7 +1871,6 @@
       const shipping = isFree ? 0 : SHIPPING_FLAT_COST;
       const total = subtotal + shipping;
 
-      // Validación BCV obligatoria
       if (!isBcvValid()) {
         alertBox.classList.remove('hidden');
         whatsappBtn.disabled = true;
@@ -1917,12 +1973,12 @@
       cart.forEach(i => {
         msg += `• ${i.qty}x ${i.title}${i.variant ? ` (${i.variant})` : ''} — $${(i.price * i.qty).toFixed(2)} (${formatBs(i.price * i.qty)})\n`;
       });
-      msg += `\n*Desglose Oficial BCV:*\n`;
+      msg += `\n*Desglose Oficial BCV Determinista:*\n`;
       msg += `• Subtotal USD: $${subtotal.toFixed(2)}\n`;
       msg += `• Envío USD: $${shipping.toFixed(2)}\n`;
       msg += `• Tasa BCV Oficial Aplicada: ${bcvRate.toFixed(2)} Bs/USD\n`;
       msg += `• Fecha de Tasa BCV: ${bcvDate}\n`;
-      msg += `• Total a Pagar en Bs.: *${formatBs(total)}*\n`;
+      msg += `• Total exacto en Bs.: *${formatBs(total)}*\n`;
       msg += `\n*Datos de envío / Cliente:*`;
       msg += `\n• Nombre: ${name}`;
       msg += `\n• Teléfono: ${phone}`;
@@ -1934,7 +1990,7 @@
     function sendOrderWhatsApp() {
       if (cart.length === 0) return;
       if (!isBcvValid()) {
-        showToast('Tasa BCV no cargada o vencida. Actualícela en el panel de administrador.', 'error');
+        showToast('Tasa BCV no cargada o vencida. Actualícela antes de cobrar.', 'error');
         return;
       }
       const name = document.getElementById('custName').value.trim();
@@ -1950,7 +2006,7 @@
     function copyOrderSummary() {
       if (cart.length === 0) return;
       if (!isBcvValid()) {
-        showToast('Tasa BCV no cargada o vencida. Actualícela en el panel de administrador.', 'error');
+        showToast('Tasa BCV no cargada o vencida. Actualícela antes de cobrar.', 'error');
         return;
       }
       const text = buildOrderSummaryText();
@@ -2331,7 +2387,7 @@
     }
 
     function exportCatalogJSON() {
-      const blob = new Blob([JSON.stringify({ store: 'ANYER Boutique', products, customCategories, bcvRate, bcvDate }, null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify({ store: 'ANYER Boutique', products, customCategories, bcvRate, bcvDate, bcvTimestamp }, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -2365,6 +2421,10 @@
           if (data.bcvDate) {
             bcvDate = data.bcvDate;
             localStorage.setItem('anyer_bcv_date', bcvDate);
+          }
+          if (data.bcvTimestamp) {
+            bcvTimestamp = data.bcvTimestamp;
+            localStorage.setItem('anyer_bcv_timestamp', bcvTimestamp);
           }
           updateBcvDisplay();
           updateAdminStats();

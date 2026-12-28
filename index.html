@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ANYER BOUTIQUE — Joyería y Accesorios Finos</title>
-  <meta name="description" content="Boutique exclusiva de accesorios, joyería fina, carteras, relojes y detalles con estilo, con tasa BCV oficial automática en tiempo real y pedidos por WhatsApp." />
-  <meta property="og:title" content="ANYER BOUTIQUE — Joyería y Accesorios Finos" />
-  <meta property="og:description" content="Boutique exclusiva de accesorios, joyería fina, carteras, relojes y detalles con estilo." />
+  <title>ANYER BOUTIQUE — Moda, Tech & Lujo Sutil</title>
+  <meta name="description" content="Boutique exclusiva de moda, accesorios y essentials tech, con tasa BCV oficial automática en tiempo real y pedidos por WhatsApp." />
+  <meta property="og:title" content="ANYER BOUTIQUE — Moda, Tech & Lujo Sutil" />
+  <meta property="og:description" content="Boutique exclusiva de moda, accesorios y essentials tech." />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
   <!-- Google Fonts: Playfair Display & Inter -->
@@ -108,103 +108,163 @@
       <span class="hidden sm:inline opacity-40">|</span>
       <span class="flex items-center gap-1.5 font-semibold text-[#C5A059] bg-[#333]/50 px-3 py-0.5 rounded-full border border-[#C5A059]/30">
         <i data-lucide="trending-up" class="w-3.5 h-3.5"></i>
-        Tasa Oficial BCV: <span id="bcvRateDisplay">36.50</span> Bs/USD (<span id="bcvDateDisplay">2026-12-27</span>)
+        Tasa Oficial BCV: <span id="bcvRateDisplay">36.50</span> Bs/USD (<span id="bcvDateDisplay">2026-12-28</span>)
       </span>
       <span class="hidden md:inline opacity-40">|</span>
       <span class="hidden md:flex items-center gap-1.5"><i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#C5A059]"></i> Garantía ANYER</span>
     </div>
   </div>
 
-  <!-- Header Fijo Boutique -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E8E3DD] shadow-xs">
+  <!-- Header Fijo Boutique (Matching Reference Design) -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-200 shadow-xs">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5">
-      <div class="flex items-center justify-between gap-3 sm:gap-6">
+      <div class="flex items-center justify-between gap-4">
         
-        <!-- Logo ANYER (Click 5 veces rápido para admin) -->
-        <button onclick="handleLogoClick()" class="flex items-center gap-2.5 shrink-0 group focus:outline-none text-left" title="ANYER Boutique">
-          <div class="w-10 h-10 rounded-full bg-[#1A1A1A] flex items-center justify-center text-[#C5A059] shadow-sm group-hover:scale-105 transition-transform border border-[#C5A059]/30">
-            <i data-lucide="gem" class="w-5 h-5"></i>
+        <!-- Logo ANYER -->
+        <button onclick="handleLogoClick()" class="flex items-center gap-2.5 shrink-0 group focus:outline-none text-left" title="ANYER Tu Tienda Online">
+          <div class="w-10 h-10 rounded-2xl bg-blue-600 flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition-transform">
+            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
           </div>
           <div class="leading-tight">
-            <span class="block font-serif text-xl sm:text-2xl font-bold tracking-widest text-[#1A1A1A]">ANYER</span>
-            <span class="block text-[9px] uppercase tracking-widest text-[#8C8275] font-semibold -mt-0.5">Boutique & Accesorios</span>
+            <span class="block font-serif text-xl sm:text-2xl font-bold tracking-widest text-gray-900">ANYER</span>
+            <span class="block text-[9px] uppercase tracking-widest text-gray-500 font-semibold -mt-0.5">tu tienda online</span>
           </div>
         </button>
 
-        <!-- Barra de búsqueda sofisticada -->
-        <div class="flex-1 max-w-xl relative hidden sm:block">
-          <i data-lucide="search" class="w-4 h-4 text-[#8C8275] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-          <input
-            id="searchInput"
-            type="text"
-            placeholder="Buscar collares, zarcillos, carteras, relojes..."
-            class="w-full pl-10 pr-9 py-2.5 bg-[#FAF8F5] border border-[#E8E3DD] focus:border-[#C5A059] focus:bg-white rounded-full text-xs sm:text-sm transition-all outline-none text-[#1F1F1F] placeholder-[#9CA3AF]"
-            oninput="handleSearch(this.value)"
-          />
-          <button
-            id="clearSearchBtn"
-            onclick="clearSearch()"
-            class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700 p-0.5"
-            title="Limpiar"
-          >
-            <i data-lucide="x" class="w-4 h-4"></i>
-          </button>
+        <!-- Barra de búsqueda sofisticada (Pill con botón azul a la derecha como en la imagen) -->
+        <div class="flex-1 max-w-2xl relative hidden sm:flex items-center">
+          <div class="relative w-full flex items-center bg-gray-100 rounded-full border border-gray-200 focus-within:border-blue-600 focus-within:bg-white transition-all overflow-hidden">
+            <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-4 pointer-events-none"></i>
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Buscar productos, categorías..."
+              class="w-full pl-11 pr-4 py-2.5 bg-transparent text-xs sm:text-sm outline-none text-gray-900 placeholder-gray-400"
+              oninput="handleSearch(this.value)"
+            />
+            <button
+              id="clearSearchBtn"
+              onclick="clearSearch()"
+              class="hidden absolute right-16 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700 p-1"
+              title="Limpiar"
+            >
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+            <button
+              onclick="handleSearch(document.getElementById('searchInput').value)"
+              class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 text-xs font-semibold flex items-center justify-center transition-colors rounded-r-full shrink-0"
+              title="Buscar"
+            >
+              <i data-lucide="search" class="w-4 h-4"></i>
+            </button>
+          </div>
         </div>
 
-        <!-- Botones de navegación -->
-        <div class="flex items-center gap-2 shrink-0">
+        <!-- Botones de navegación (Perfil, Favoritos, Carrito) -->
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <!-- Perfil / Admin -->
           <button
-            id="navShopBtn"
-            onclick="switchView('shop')"
-            class="hidden md:flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold transition-colors bg-[#FBF8F2] text-[#9A7B38] border border-[#C5A059]/20"
+            onclick="handleLogoClick()"
+            class="p-2.5 rounded-full hover:bg-gray-100 text-gray-700 transition-colors border border-transparent hover:border-gray-200"
+            title="Panel de Administración"
           >
-            <i data-lucide="store" class="w-4 h-4"></i>
-            <span>Catálogo</span>
+            <i data-lucide="user" class="w-5 h-5"></i>
           </button>
 
           <!-- Favoritos -->
           <button
             onclick="toggleFavoritesFilter()"
             id="favFilterBtn"
-            class="relative p-2.5 rounded-full hover:bg-gray-100 text-[#1F1F1F] transition-colors border border-transparent hover:border-gray-200"
+            class="relative p-2.5 rounded-full hover:bg-gray-100 text-gray-700 transition-colors border border-transparent hover:border-gray-200"
             title="Mis Favoritos"
           >
             <i data-lucide="heart" class="w-5 h-5"></i>
-            <span id="favCountBadge" class="hidden absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 bg-[#1A1A1A] text-white text-[10px] font-bold rounded-full flex items-center justify-center border border-white">0</span>
+            <span id="favCountBadge" class="hidden absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 bg-blue-600 text-white text-[10px] font-bold rounded-full flex items-center justify-center border border-white">0</span>
           </button>
 
-          <!-- Carrito -->
+          <!-- Carrito con insignia verde -->
           <button
             onclick="openCartDrawer()"
-            class="relative flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#1A1A1A] hover:bg-[#2D2D2D] text-white transition-all shadow-sm"
+            class="relative flex items-center gap-2 p-2.5 sm:px-4 sm:py-2.5 rounded-full bg-gray-900 hover:bg-black text-white transition-all shadow-sm"
             title="Ver Bolsa"
           >
-            <i data-lucide="shopping-bag" class="w-4 h-4 text-[#C5A059]"></i>
-            <span class="hidden sm:inline text-xs font-medium tracking-wide">Bolsa</span>
-            <span id="cartCountBadge" class="min-w-[18px] h-[18px] px-1 bg-[#C5A059] text-white text-[10px] font-bold rounded-full flex items-center justify-center">0</span>
+            <i data-lucide="shopping-bag" class="w-5 h-5 text-blue-400"></i>
+            <span class="hidden sm:inline text-xs font-semibold tracking-wide">Bolsa</span>
+            <span id="cartCountBadge" class="min-w-[18px] h-[18px] px-1 bg-emerald-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center">0</span>
           </button>
         </div>
       </div>
 
       <!-- Búsqueda móvil -->
-      <div class="mt-2.5 relative sm:hidden">
-        <i data-lucide="search" class="w-4 h-4 text-[#8C8275] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+      <div class="mt-2.5 relative sm:hidden flex items-center bg-gray-100 rounded-full border border-gray-200 overflow-hidden">
+        <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3.5 pointer-events-none"></i>
         <input
           id="searchInputMobile"
           type="text"
-          placeholder="Buscar zarcillos, carteras, relojes..."
-          class="w-full pl-10 pr-8 py-2 bg-[#FAF8F5] border border-[#E8E3DD] focus:border-[#C5A059] rounded-full text-xs transition-all outline-none"
+          placeholder="Buscar productos, categorías..."
+          class="w-full pl-10 pr-16 py-2 bg-transparent text-xs outline-none"
           oninput="handleSearch(this.value)"
         />
+        <button onclick="handleSearch(document.getElementById('searchInputMobile').value)" class="bg-blue-600 text-white px-3.5 py-2 text-xs font-semibold">
+          <i data-lucide="search" class="w-3.5 h-3.5"></i>
+        </button>
       </div>
     </div>
 
-    <!-- Barra horizontal de categorías -->
-    <div class="border-t border-[#E8E3DD] bg-white">
-      <div class="max-w-7xl mx-auto px-4">
-        <div id="categoryChips" class="flex items-center gap-3 overflow-x-auto no-scrollbar py-2.5">
-          <!-- Renderizado por JS -->
+    <!-- Barra de Categorías con Círculos (Estilo exacto de la referencia) -->
+    <div class="border-t border-gray-200 bg-white py-3 px-4">
+      <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+        <!-- Íconos Circulares de Categorías -->
+        <div class="flex items-center gap-4 sm:gap-6 overflow-x-auto no-scrollbar py-1">
+          <button onclick="filterMainGroup('Todos')" class="flex flex-col items-center gap-1.5 group shrink-0 focus:outline-none">
+            <div class="w-12 h-12 rounded-full bg-blue-50 group-hover:bg-blue-100 text-blue-600 flex items-center justify-center transition-colors border border-blue-200">
+              <i data-lucide="sparkles" class="w-5 h-5"></i>
+            </div>
+            <span class="text-[11px] font-semibold text-gray-700 group-hover:text-blue-600">Todo</span>
+          </button>
+          <button onclick="filterMainGroup('Tech'); selectSubCategory('Accesorios de Teléfono')" class="flex flex-col items-center gap-1.5 group shrink-0 focus:outline-none">
+            <div class="w-12 h-12 rounded-full bg-blue-50 group-hover:bg-blue-100 text-blue-600 flex items-center justify-center transition-colors border border-blue-200">
+              <i data-lucide="headphones" class="w-5 h-5"></i>
+            </div>
+            <span class="text-[11px] font-semibold text-gray-700 group-hover:text-blue-600">Auriculares</span>
+          </button>
+          <button onclick="filterMainGroup('Moda'); selectSubCategory('Relojes')" class="flex flex-col items-center gap-1.5 group shrink-0 focus:outline-none">
+            <div class="w-12 h-12 rounded-full bg-blue-50 group-hover:bg-blue-100 text-blue-600 flex items-center justify-center transition-colors border border-blue-200">
+              <i data-lucide="watch" class="w-5 h-5"></i>
+            </div>
+            <span class="text-[11px] font-semibold text-gray-700 group-hover:text-blue-600">Relojes</span>
+          </button>
+          <button onclick="filterMainGroup('Moda'); selectSubCategory('Carteras')" class="flex flex-col items-center gap-1.5 group shrink-0 focus:outline-none">
+            <div class="w-12 h-12 rounded-full bg-blue-50 group-hover:bg-blue-100 text-blue-600 flex items-center justify-center transition-colors border border-blue-200">
+              <i data-lucide="shirt" class="w-5 h-5"></i>
+            </div>
+            <span class="text-[11px] font-semibold text-gray-700 group-hover:text-blue-600">Moda & Estilo</span>
+          </button>
+          <button onclick="filterMainGroup('Moda'); selectSubCategory('Bisutería / Zarcillos')" class="flex flex-col items-center gap-1.5 group shrink-0 focus:outline-none">
+            <div class="w-12 h-12 rounded-full bg-blue-50 group-hover:bg-blue-100 text-blue-600 flex items-center justify-center transition-colors border border-blue-200">
+              <i data-lucide="gem" class="w-5 h-5"></i>
+            </div>
+            <span class="text-[11px] font-semibold text-gray-700 group-hover:text-blue-600">Bisutería</span>
+          </button>
+          <button onclick="filterMainGroup('Tech')" class="flex flex-col items-center gap-1.5 group shrink-0 focus:outline-none">
+            <div class="w-12 h-12 rounded-full bg-blue-50 group-hover:bg-blue-100 text-blue-600 flex items-center justify-center transition-colors border border-blue-200">
+              <i data-lucide="cpu" class="w-5 h-5"></i>
+            </div>
+            <span class="text-[11px] font-semibold text-gray-700 group-hover:text-blue-600">Tecnología</span>
+          </button>
+          <button onclick="filterMainGroup('Tech'); selectSubCategory('Lámparas y Hogar')" class="flex flex-col items-center gap-1.5 group shrink-0 focus:outline-none">
+            <div class="w-12 h-12 rounded-full bg-blue-50 group-hover:bg-blue-100 text-blue-600 flex items-center justify-center transition-colors border border-blue-200">
+              <i data-lucide="home" class="w-5 h-5"></i>
+            </div>
+            <span class="text-[11px] font-semibold text-gray-700 group-hover:text-blue-600">Hogar</span>
+          </button>
         </div>
+
+        <!-- Ver todos link -->
+        <button onclick="resetAllFilters()" class="hidden md:flex items-center gap-1 text-xs font-semibold text-blue-600 hover:underline shrink-0 pl-4">
+          <span>Ver todos</span>
+          <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+        </button>
       </div>
     </div>
   </header>
@@ -215,30 +275,7 @@
     <!-- ==================== VISTA 1: TIENDA / BOUTIQUE ==================== -->
     <section id="shopView" class="space-y-6 animate-fade">
 
-      <!-- Hero Banner Editorial -->
-      <div class="relative overflow-hidden rounded-2xl bg-[#1A1A1A] text-white p-6 sm:p-10 shadow-lg border border-[#333]">
-        <div class="relative z-10 max-w-xl space-y-3">
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#C5A059]/20 text-[#C5A059] border border-[#C5A059]/40 text-[11px] font-semibold tracking-widest uppercase">
-            <i data-lucide="crown" class="w-3.5 h-3.5"></i>
-            Nueva Colección 2026
-          </span>
-          <h1 class="font-serif text-2xl sm:text-4xl font-normal tracking-wide leading-tight">
-            Elegancia y distinción en cada <span class="italic text-[#C5A059]">detalle</span>
-          </h1>
-          <p class="text-xs sm:text-sm text-gray-300 font-light leading-relaxed">
-            Descubre nuestra selección curada de joyería fina, zarcillos sofisticados, carteras de diseño y accesorios. Tasas calculadas automáticamente con la API oficial del BCV.
-          </p>
-          <div class="pt-2 flex items-center gap-3">
-            <button
-              onclick="resetAllFilters()"
-              class="px-6 py-2.5 rounded-full bg-[#C5A059] hover:bg-[#B89742] text-white text-xs font-semibold tracking-wider uppercase transition-all shadow-sm"
-            >
-              Explorar Catálogo
-            </button>
-          </div>
-        </div>
-        <div class="absolute right-0 top-0 bottom-0 w-1/2 opacity-25 md:opacity-40 pointer-events-none hidden sm:block bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#C5A059] via-transparent to-transparent"></div>
-      </div>
+
 
       <!-- Barra de estado y ordenamiento -->
       <div class="bg-white rounded-xl p-3 sm:px-5 shadow-xs border border-[#E8E3DD] flex flex-wrap items-center justify-between gap-3">
@@ -295,7 +332,7 @@
             </span>
             Panel de Administración · ANYER Boutique
           </h2>
-          <p class="text-xs text-[#8C8275] mt-0.5">Gestión de inventario, tasa BCV automática, datos de pago y seguridad.</p>
+          <p class="text-xs text-[#8C8275] mt-0.5">Gestión de inventario, colecciones Moda & Tech, tasa BCV y seguridad.</p>
         </div>
         <div class="flex items-center gap-2 flex-wrap">
           <button
@@ -325,6 +362,10 @@
           <i data-lucide="package" class="w-4 h-4"></i>
           Inventario (<span id="invTabCount">0</span>)
         </button>
+        <button onclick="switchAdminTab('categories')" id="tabCategoriesBtn" class="pb-3 border-b-2 border-transparent text-[#8C8275] hover:text-[#1F1F1F] flex items-center gap-2 shrink-0">
+          <i data-lucide="tags" class="w-4 h-4"></i>
+          Categorías
+        </button>
         <button onclick="switchAdminTab('payment')" id="tabPaymentBtn" class="pb-3 border-b-2 border-transparent text-[#8C8275] hover:text-[#1F1F1F] flex items-center gap-2 shrink-0">
           <i data-lucide="credit-card" class="w-4 h-4"></i>
           Tasa BCV y Datos de Pago
@@ -335,7 +376,7 @@
         </button>
       </div>
 
-      <!-- PESTAÑA 1: NUEVO / EDITAR ARTÍCULO -->
+      <!-- PESTAÑA 1: NUEVO / EDITAR ARTÍCULO (CON CAMPOS DINÁMICOS TECH) -->
       <div id="adminTabUpload" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <!-- Formulario (8 cols) -->
         <div class="lg:col-span-8 bg-white rounded-2xl p-5 sm:p-6 shadow-xs border border-[#E8E3DD]">
@@ -352,32 +393,22 @@
                   id="prodTitle"
                   type="text"
                   required
-                  placeholder="Ej. Zarcillos de Perla Dorada"
+                  placeholder="Ej. Power Bank MagSafe 10000mAh"
                   class="w-full bg-[#FAF8F5] border border-[#E8E3DD] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm focus:border-[#C5A059] outline-none"
                   oninput="updateLivePreview()"
                 />
               </div>
               <div>
-                <div class="flex items-center justify-between mb-1">
-                  <label class="text-xs font-semibold text-[#1F1F1F]">Categoría *</label>
-                  <button type="button" onclick="toggleNewCategoryBox()" class="text-[11px] text-[#C5A059] hover:underline font-semibold">+ Nueva categoría</button>
-                </div>
+                <label class="block text-xs font-semibold text-[#1F1F1F] mb-1">Subcategoría (Moda o Tech) *</label>
                 <select
                   id="prodCategory"
                   required
                   class="w-full bg-[#FAF8F5] border border-[#E8E3DD] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm focus:border-[#C5A059] outline-none"
                   onchange="handleCategorySelectChange()"
                 >
-                  <!-- Llenado por JS -->
+                  <!-- Llenado por JS agrupado -->
                 </select>
               </div>
-            </div>
-
-            <!-- Input nueva categoría desplegable -->
-            <div id="newCategoryBox" class="hidden p-3 bg-[#FBF8F2] rounded-xl border border-[#C5A059]/30 flex items-center gap-2">
-              <input id="newCategoryInput" type="text" placeholder="Nombre de la nueva categoría..." class="flex-1 bg-white border border-[#E8E3DD] rounded-lg px-3 py-1.5 text-xs outline-none focus:border-[#C5A059]" />
-              <button type="button" onclick="createCustomCategory()" class="px-3 py-1.5 bg-[#C5A059] text-white text-xs font-semibold rounded-lg hover:bg-[#B89742]">Crear</button>
-              <button type="button" onclick="toggleNewCategoryBox()" class="text-xs text-gray-500 px-2">Cancelar</button>
             </div>
 
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -429,23 +460,54 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label class="block text-xs font-semibold text-[#1F1F1F] mb-1">Etiqueta Boutique</label>
+                <label class="block text-xs font-semibold text-[#1F1F1F] mb-1">Etiqueta Boutique / Combo</label>
                 <select id="prodBadge" class="w-full bg-[#FAF8F5] border border-[#E8E3DD] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm focus:border-[#C5A059] outline-none" onchange="updateLivePreview()">
                   <option value="">Sin etiqueta</option>
                   <option value="Exclusivo">Exclusivo</option>
                   <option value="Nuevo">Nuevo Ingreso</option>
                   <option value="Edición Limitada">Edición Limitada</option>
                   <option value="Bestseller">Bestseller</option>
+                  <option value="Combo / Recomendado">Combo / Recomendado 🌟</option>
                 </select>
               </div>
               <div>
-                <label class="block text-xs font-semibold text-[#1F1F1F] mb-1">Variantes (separadas por coma)</label>
+                <label class="block text-xs font-semibold text-[#1F1F1F] mb-1">Variantes (Colores / Opciones)</label>
                 <input
                   id="prodVariants"
                   type="text"
-                  placeholder="Dorado, Plateado, Oro Rosa"
+                  placeholder="Dorado, Plateado, Negro Mate"
                   class="w-full bg-[#FAF8F5] border border-[#E8E3DD] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm focus:border-[#C5A059] outline-none"
                 />
+              </div>
+            </div>
+
+            <!-- SECCIÓN CONDICIONAL: CAMPOS DINÁMICOS TECH Y ESENCIALES -->
+            <div id="techFieldsContainer" class="hidden p-4 bg-[#FBF8F2] rounded-2xl border border-[#C5A059]/30 space-y-3">
+              <h4 class="font-serif text-sm font-bold text-[#1F1F1F] flex items-center gap-1.5">
+                <i data-lucide="cpu" class="w-4 h-4 text-[#C5A059]"></i>
+                Ficha Técnica (Tech y Esenciales)
+              </h4>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-[11px] font-semibold text-[#1F1F1F] mb-1">Marca / Modelo</label>
+                  <input id="techBrand" type="text" placeholder="Ej. Baseus / MagSafe Pro" class="w-full bg-white border border-[#E8E3DD] rounded-xl px-3 py-2 text-xs outline-none focus:border-[#C5A059]" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-[#1F1F1F] mb-1">Capacidad o Potencia</label>
+                  <input id="techCapacity" type="text" placeholder="Ej. 10000 mAh / 20W Fast Charge" class="w-full bg-white border border-[#E8E3DD] rounded-xl px-3 py-2 text-xs outline-none focus:border-[#C5A059]" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-[#1F1F1F] mb-1">Conector / Tipo de carga</label>
+                  <input id="techConnector" type="text" placeholder="Ej. USB-C / Inalámbrico Qi" class="w-full bg-white border border-[#E8E3DD] rounded-xl px-3 py-2 text-xs outline-none focus:border-[#C5A059]" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-[#1F1F1F] mb-1">Autonomía / Duración estimada</label>
+                  <input id="techAutonomy" type="text" placeholder="Ej. Hasta 8 horas continuas" class="w-full bg-white border border-[#E8E3DD] rounded-xl px-3 py-2 text-xs outline-none focus:border-[#C5A059]" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-[11px] font-semibold text-[#1F1F1F] mb-1">Garantía</label>
+                  <input id="techWarranty" type="text" placeholder="Ej. 30 días de garantía por defecto de fábrica" class="w-full bg-white border border-[#E8E3DD] rounded-xl px-3 py-2 text-xs outline-none focus:border-[#C5A059]" />
+                </div>
               </div>
             </div>
 
@@ -458,7 +520,7 @@
                 id="prodDescription"
                 rows="3"
                 maxlength="600"
-                placeholder="Detalles de materiales, medidas, acabados..."
+                placeholder="Detalles de materiales, diseño y funcionalidad..."
                 class="w-full bg-[#FAF8F5] border border-[#E8E3DD] rounded-xl p-3 text-xs sm:text-sm focus:border-[#C5A059] outline-none resize-none"
                 oninput="document.getElementById('descCharCount').textContent = this.value.length + ' / 600'"
               ></textarea>
@@ -549,7 +611,7 @@
               <thead>
                 <tr class="border-b border-[#E8E3DD] text-[11px] font-bold text-[#8C8275] uppercase tracking-wider">
                   <th class="py-3 px-2">Pieza</th>
-                  <th class="py-3 px-2">Categoría</th>
+                  <th class="py-3 px-2">Línea / Subcategoría</th>
                   <th class="py-3 px-2">Precio ($ / Bs.)</th>
                   <th class="py-3 px-2">Estado Stock</th>
                   <th class="py-3 px-2 text-right">Acciones</th>
@@ -645,6 +707,45 @@
         </div>
       </div>
 
+      <!-- PESTAÑA CATEGORÍAS -->
+      <div id="adminTabCategories" class="hidden space-y-6 max-w-2xl">
+        <div class="bg-white rounded-2xl p-6 shadow-xs border border-gray-200 space-y-5">
+          <div>
+            <h3 class="font-serif text-lg font-bold text-gray-900 flex items-center gap-2">
+              <i data-lucide="tags" class="w-5 h-5 text-blue-600"></i>
+              Crear Nueva Categoría
+            </h3>
+            <p class="text-xs text-gray-500 mt-0.5">Agrega nuevas subcategorías a "Moda y Accesorios" o "Tech y Esenciales".</p>
+          </div>
+
+          <form onsubmit="handleAddCategory(event)" class="space-y-4 pt-2">
+            <div>
+              <label class="block text-xs font-semibold text-gray-900 mb-1">Nombre de la Categoría *</label>
+              <input id="newCatName" type="text" required placeholder="Ej. Gafas de Sol, Cargadores Inalámbricos" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm outline-none focus:border-blue-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-900 mb-1">Grupo Principal *</label>
+              <select id="newCatGroup" required class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm outline-none focus:border-blue-600">
+                <option value="Moda y Accesorios">Moda y Accesorios</option>
+                <option value="Tech y Esenciales">Tech y Esenciales</option>
+              </select>
+            </div>
+            <div class="pt-2">
+              <button type="submit" class="px-6 py-2.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold tracking-wider uppercase shadow-xs">
+                Guardar Categoría
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 shadow-xs border border-gray-200 space-y-4">
+          <h3 class="font-serif text-lg font-bold text-gray-900">Categorías Existentes</h3>
+          <div id="categoriesListContainer" class="space-y-2">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+
       <!-- PESTAÑA 4: SEGURIDAD -->
       <div id="adminTabSettings" class="hidden space-y-6 max-w-2xl">
         <div class="bg-white rounded-2xl p-6 shadow-xs border border-[#E8E3DD] space-y-5">
@@ -679,7 +780,7 @@
 
         <div class="bg-white rounded-2xl p-6 shadow-xs border border-[#E8E3DD] space-y-4">
           <h3 class="font-serif text-lg font-bold text-[#1F1F1F]">Restaurar Catálogo Original</h3>
-          <p class="text-xs text-[#8C8275]">Restaurar los 6 productos de demostración de la boutique.</p>
+          <p class="text-xs text-[#8C8275]">Restaurar los productos de demostración de la boutique.</p>
           <button onclick="confirmRestoreSamples()" class="px-5 py-2.5 rounded-full border border-red-300 text-red-600 hover:bg-red-50 text-xs font-semibold transition-colors">
             Restaurar Muestras de Fábrica
           </button>
@@ -694,7 +795,7 @@
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center text-center md:text-left">
         <div>
           <span class="font-serif text-2xl font-bold tracking-widest text-white">ANYER</span>
-          <p class="text-xs text-gray-400 mt-1">Boutique exclusiva de accesorios y joyería fina.</p>
+          <p class="text-xs text-gray-400 mt-1">Boutique exclusiva de moda, accesorios y essentials tech.</p>
         </div>
         <div class="flex flex-wrap justify-center gap-6 text-xs font-medium text-gray-300">
           <a href="#" onclick="switchView('shop'); return false;" class="hover:text-[#C5A059] transition-colors">Catálogo</a>
@@ -804,7 +905,7 @@
           <!-- Desglose obligatorio determinista BCV -->
           <div id="bcvBreakdownInfo" class="pt-2 border-t border-dashed border-gray-200 text-[11px] text-gray-500 space-y-0.5">
             <div>• Tasa BCV Oficial: <span id="breakdownRate" class="font-semibold text-gray-800">36.50</span> Bs/USD</div>
-            <div>• Fecha de Tasa: <span id="breakdownDate" class="font-semibold text-gray-800">2026-12-27</span></div>
+            <div>• Fecha de Tasa: <span id="breakdownDate" class="font-semibold text-gray-800">2026-12-28</span></div>
           </div>
         </div>
 
@@ -893,17 +994,53 @@
     const SHIPPING_FLAT_COST = 3.50;
     const FALLBACK_IMG = "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=600&q=80";
 
-    // Variables de Moneda BCV (Automáticas y Deterministas)
+    // Variables de Moneda BCV
     let bcvRate = 36.50;
     let bcvDate = new Date().toISOString().split('T')[0];
     let bcvTimestamp = Date.now();
 
-    // Catálogo de muestra inicial
+    // Estructura de Categorías en 2 Líneas Principales (con soporte dinámico)
+    const BASE_CATEGORY_GROUPS = {
+      "Moda y Accesorios": [
+        "Carteras",
+        "Billeteras",
+        "Bisutería / Zarcillos",
+        "Relojes",
+        "Correas",
+        "Detalles y Regalos"
+      ],
+      "Tech y Esenciales": [
+        "Accesorios de Teléfono",
+        "Power Banks / Energía Portátil",
+        "Ventiladores Recargables",
+        "Lámparas y Hogar",
+        "Otros Accesorios"
+      ]
+    };
+
+    let CATEGORY_GROUPS = JSON.parse(JSON.stringify(BASE_CATEGORY_GROUPS));
+    let customCategories = [];
+
+    function rebuildCategoryGroups() {
+      CATEGORY_GROUPS = JSON.parse(JSON.stringify(BASE_CATEGORY_GROUPS));
+      if (Array.isArray(customCategories)) {
+        customCategories.forEach(cat => {
+          if (cat && cat.name && cat.group && CATEGORY_GROUPS[cat.group]) {
+            if (!CATEGORY_GROUPS[cat.group].includes(cat.name)) {
+              CATEGORY_GROUPS[cat.group].push(cat.name);
+            }
+          }
+        });
+      }
+    }
+
+    // Catálogo de muestra inicial (con compatibilidad Moda & Tech + Combos)
     const SAMPLE_PRODUCTS = [
       {
         id: 'p-1',
         title: 'Zarcillos Gota de Oro de 18k con Circonias',
-        category: 'Zarcillos',
+        category: 'Bisutería / Zarcillos',
+        mainGroup: 'Moda y Accesorios',
         price: 28.50,
         oldPrice: 38.00,
         stock: 12,
@@ -919,8 +1056,57 @@
       },
       {
         id: 'p-2',
+        title: 'Power Bank MagSafe Slim 10000mAh',
+        category: 'Power Banks / Energía Portátil',
+        mainGroup: 'Tech y Esenciales',
+        price: 35.00,
+        oldPrice: 45.00,
+        stock: 10,
+        sold: 28,
+        badge: 'Combo / Recomendado',
+        variants: ['Negro Obsidiana', 'Blanco Perla'],
+        description: 'Batería portátil magnética inalámbrica con carga rápida de 20W y diseño ultra delgado para smartphones.',
+        techSpecs: {
+          brand: 'Baseus / MagSafe Pro',
+          capacity: '10000 mAh (20W Fast Charge)',
+          connector: 'USB-C e Inalámbrico Qi',
+          autonomy: 'Hasta 2 cargas completas',
+          warranty: '30 días de garantía'
+        },
+        images: [
+          'https://images.unsplash.com/photo-1609592424140-3fef2a7a40f8?auto=format&fit=crop&w=600&q=80'
+        ],
+        createdAt: Date.now() - 150000
+      },
+      {
+        id: 'p-3',
+        title: 'Ventilador Mini Portátil Recargable USB con Espejo',
+        category: 'Ventiladores Recargables',
+        mainGroup: 'Tech y Esenciales',
+        price: 16.50,
+        oldPrice: 22.00,
+        stock: 15,
+        sold: 52,
+        badge: 'Bestseller',
+        variants: ['Rosa Pastel', 'Verde Menta', 'Blanco'],
+        description: 'Ventilador de mano compacto de 3 velocidades con batería recargable por USB y espejo de cortesía integrado.',
+        techSpecs: {
+          brand: 'Anyer Tech',
+          capacity: '2000 mAh',
+          connector: 'Recargable USB-C',
+          autonomy: '3 a 6 horas continuas',
+          warranty: '30 días de garantía'
+        },
+        images: [
+          'https://images.unsplash.com/photo-1585776245991-cf89dd7fc73a?auto=format&fit=crop&w=600&q=80'
+        ],
+        createdAt: Date.now() - 200000
+      },
+      {
+        id: 'p-4',
         title: 'Reloj Minimalista Rose Gold con Correa de Malla',
         category: 'Relojes',
+        mainGroup: 'Moda y Accesorios',
         price: 45.00,
         oldPrice: 58.00,
         stock: 8,
@@ -929,15 +1115,15 @@
         variants: ['Oro Rosa', 'Plateado', 'Negro Obsidiana'],
         description: 'Reloj de cuarzo de diseño minimalista con esfera limpia y correa de malla milanesa ajustable.',
         images: [
-          'https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=600&q=80',
-          'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=600&q=80'
+          'https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=600&q=80'
         ],
-        createdAt: Date.now() - 200000
+        createdAt: Date.now() - 250000
       },
       {
-        id: 'p-3',
+        id: 'p-5',
         title: 'Cartera de Cuero Genuino Estilo Parisino',
         category: 'Carteras',
+        mainGroup: 'Moda y Accesorios',
         price: 52.00,
         oldPrice: 65.00,
         stock: 5,
@@ -946,77 +1132,42 @@
         variants: ['Beige Arena', 'Negro Clásico', 'Vino Tinto'],
         description: 'Cartera de mano confeccionada en cuero sintético premium de textura suave y herrajes dorados.',
         images: [
-          'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=600&q=80',
-          'https://images.unsplash.com/photo-1591561954557-26941169b49e?auto=format&fit=crop&w=600&q=80'
+          'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=600&q=80'
         ],
         createdAt: Date.now() - 300000
       },
       {
-        id: 'p-4',
-        title: 'Collar Gargantilla en Cascada de Plata',
-        category: 'Collares',
-        price: 24.00,
-        oldPrice: 32.00,
-        stock: 15,
-        sold: 61,
-        badge: 'Nuevo',
-        variants: ['Plateado Brillante', 'Dorado Brillante'],
-        description: 'Collar multicapa con delicados dijes geométricos. Aporta un toque moderno y sofisticado.',
-        images: [
-          'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=600&q=80',
-          'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=600&q=80'
-        ],
-        createdAt: Date.now() - 400000
-      },
-      {
-        id: 'p-5',
-        title: 'Pulsera Eslabones con Dijes de Cristal',
-        category: 'Pulseras',
-        price: 18.00,
-        oldPrice: 24.00,
-        stock: 20,
-        sold: 28,
-        badge: 'Exclusivo',
-        variants: ['Dorado', 'Plateado'],
-        description: 'Pulsera de eslabones gruesos pulidos a mano con colgantes de cristal facetado.',
-        images: [
-          'https://images.unsplash.com/photo-1611591475475-5353dc4694fb?auto=format&fit=crop&w=600&q=80'
-        ],
-        createdAt: Date.now() - 500000
-      },
-      {
         id: 'p-6',
-        title: 'Billetera Compacta con Tarjetero Antirrobo',
-        category: 'Billeteras',
-        price: 22.00,
-        oldPrice: 29.00,
+        title: 'Audífonos Inalámbricos Bluetooth Hi-Fi con Estuche',
+        category: 'Accesorios de Teléfono',
+        mainGroup: 'Tech y Esenciales',
+        price: 26.00,
+        oldPrice: 35.00,
         stock: 14,
-        sold: 40,
-        badge: '',
-        variants: ['Rosa Pastel', 'Negro', 'Gris'],
-        description: 'Billetera compacta de alta capacidad con protección RFID para tarjetas.',
+        sold: 41,
+        badge: 'Nuevo',
+        variants: ['Blanco', 'Negro Mate'],
+        description: 'Audífonos estéreo inalámbricos con cancelación de ruido ambiental y estuche de carga inteligente.',
+        techSpecs: {
+          brand: 'SoundPro Elite',
+          capacity: 'Bluetooth 5.3',
+          connector: 'Puerto USB-C',
+          autonomy: '5 horas + 20h con estuche',
+          warranty: '30 días de garantía'
+        },
         images: [
-          'https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=600&q=80'
+          'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=600&q=80'
         ],
-        createdAt: Date.now() - 600000
+        createdAt: Date.now() - 350000
       }
     ];
 
-    const DEFAULT_CATEGORIES = [
-      { id: 'Todos', name: 'Todas las Piezas' },
-      { id: 'Zarcillos', name: 'Zarcillos' },
-      { id: 'Collares', name: 'Collares' },
-      { id: 'Pulseras', name: 'Pulseras' },
-      { id: 'Relojes', name: 'Relojes' },
-      { id: 'Carteras', name: 'Carteras' },
-      { id: 'Billeteras', name: 'Billeteras' }
-    ];
-
+    // Estado global
     let products = [];
-    let customCategories = [];
     let cart = [];
     let favorites = [];
-    let currentCategory = 'Todos';
+    let currentMainGroup = 'Todos'; // 'Todos', 'Moda', 'Tech'
+    let currentSubCategory = 'Todos';
     let currentSearch = '';
     let currentSort = 'featured';
     let onlyFavorites = false;
@@ -1027,14 +1178,13 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       loadLocalStorage();
-      renderCategories();
+      renderSubCategoryChips();
       renderShop();
       updateCartBadges();
       updateFavBadges();
       populateCategorySelect();
       setupDropzone();
       
-      // Obtención automática de tasa BCV al cargar y cada 60 minutos
       fetchLiveBcvRate();
       setInterval(() => {
         fetchLiveBcvRate();
@@ -1044,15 +1194,26 @@
     });
 
     // =========================================================================
-    // LOCAL STORAGE & OBTENCIÓN AUTOMÁTICA API BCV
+    // LOCAL STORAGE & BCV AUTOMÁTICO
     // =========================================================================
     function loadLocalStorage() {
       try {
-        const savedProd = localStorage.getItem('anyer_boutique_products_v2');
-        products = savedProd ? JSON.parse(savedProd) : [...SAMPLE_PRODUCTS];
+        const savedProd = localStorage.getItem('anyer_boutique_products_v3');
+        if (savedProd) {
+          products = JSON.parse(savedProd);
+        } else {
+          // Migración hacia atrás para productos viejos guardados
+          const oldProd = localStorage.getItem('anyer_boutique_products_v2');
+          const parsedOld = oldProd ? JSON.parse(oldProd) : [...SAMPLE_PRODUCTS];
+          products = parsedOld.map(p => ({
+            ...p,
+            mainGroup: p.mainGroup || (CATEGORY_GROUPS["Tech y Esenciales"].includes(p.category) ? "Tech y Esenciales" : "Moda y Accesorios")
+          }));
+        }
 
-        const savedCats = localStorage.getItem('anyer_boutique_cats_v2');
+        const savedCats = localStorage.getItem('anyer_boutique_cats_v3');
         customCategories = savedCats ? JSON.parse(savedCats) : [];
+        rebuildCategoryGroups();
 
         const savedCart = localStorage.getItem('anyer_boutique_cart_v2');
         cart = savedCart ? JSON.parse(savedCart) : [];
@@ -1072,6 +1233,22 @@
         products = [...SAMPLE_PRODUCTS];
       }
       checkBcvExpiration();
+    }
+
+    function saveProducts() {
+      localStorage.setItem('anyer_boutique_products_v3', JSON.stringify(products));
+    }
+
+    function saveCategories() {
+      localStorage.setItem('anyer_boutique_cats_v3', JSON.stringify(customCategories));
+    }
+
+    function saveCart() {
+      localStorage.setItem('anyer_boutique_cart_v2', JSON.stringify(cart));
+    }
+
+    function saveFavorites() {
+      localStorage.setItem('anyer_boutique_fav_v2', JSON.stringify(favorites));
     }
 
     function checkBcvExpiration() {
@@ -1096,7 +1273,6 @@
       checkBcvExpiration();
     }
 
-    // Obtención automática desde API oficial DolarAPI Venezuela
     async function fetchLiveBcvRate(manual = false) {
       try {
         const res = await fetch('https://ve.dolarapi.com/v1/dolares/oficial');
@@ -1121,7 +1297,6 @@
           }
         }
       } catch {
-        // Fallback secundario
         try {
           const res2 = await fetch('https://pydolarvenezuela-api.vercel.app/api/v1/dollar?monitor=bcv');
           if (res2.ok) {
@@ -1242,18 +1417,22 @@
     function switchAdminTab(tab) {
       const uploadTab = document.getElementById('adminTabUpload');
       const invTab = document.getElementById('adminTabInventory');
+      const catTab = document.getElementById('adminTabCategories');
       const payTab = document.getElementById('adminTabPayment');
       const setTab = document.getElementById('adminTabSettings');
       
       const btnUp = document.getElementById('tabUploadBtn');
       const btnInv = document.getElementById('tabInventoryBtn');
+      const btnCat = document.getElementById('tabCategoriesBtn');
       const btnPay = document.getElementById('tabPaymentBtn');
       const btnSet = document.getElementById('tabSettingsBtn');
 
-      [uploadTab, invTab, payTab, setTab].forEach(el => el.classList.add('hidden'));
-      [btnUp, btnInv, btnPay, btnSet].forEach(el => {
-        el.classList.remove('border-[#C5A059]', 'text-[#1F1F1F]');
-        el.classList.add('border-transparent', 'text-[#8C8275]');
+      [uploadTab, invTab, catTab, payTab, setTab].forEach(el => { if(el) el.classList.add('hidden'); });
+      [btnUp, btnInv, btnCat, btnPay, btnSet].forEach(el => {
+        if(el) {
+          el.classList.remove('border-[#C5A059]', 'text-[#1F1F1F]');
+          el.classList.add('border-transparent', 'text-[#8C8275]');
+        }
       });
 
       if (tab === 'upload') {
@@ -1265,6 +1444,13 @@
         btnInv.classList.remove('border-transparent', 'text-[#8C8275]');
         btnInv.classList.add('border-[#C5A059]', 'text-[#1F1F1F]');
         renderInventoryTable();
+      } else if (tab === 'categories') {
+        if (catTab) catTab.classList.remove('hidden');
+        if (btnCat) {
+          btnCat.classList.remove('border-transparent', 'text-[#8C8275]');
+          btnCat.classList.add('border-[#C5A059]', 'text-[#1F1F1F]');
+        }
+        renderCategoriesList();
       } else if (tab === 'payment') {
         payTab.classList.remove('hidden');
         btnPay.classList.remove('border-transparent', 'text-[#8C8275]');
@@ -1367,38 +1553,67 @@
     }
 
     // =========================================================================
-    // CATEGORÍAS Y BÚSQUEDA
+    // CATEGORÍAS EN 2 LÍNEAS PRINCIPALES Y FILTROS
     // =========================================================================
-    function getAllCategories() {
-      const custom = customCategories.map(c => ({ id: c, name: c }));
-      return [...DEFAULT_CATEGORIES, ...custom];
+    function filterMainGroup(group) {
+      currentMainGroup = group;
+      currentSubCategory = 'Todos';
+      
+      // Actualizar estilo chips principales
+      const btnAll = document.getElementById('chipGroupAll');
+      const btnModa = document.getElementById('chipGroupModa');
+      const btnTech = document.getElementById('chipGroupTech');
+
+      [btnAll, btnModa, btnTech].forEach(b => {
+        b.className = "px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-[#FAF8F5] text-[#1F1F1F] border border-[#E8E3DD] hover:border-[#C5A059] shrink-0";
+      });
+
+      if (group === 'Todos') {
+        btnAll.className = "px-4 py-1.5 rounded-full text-xs font-bold transition-all bg-[#1A1A1A] text-white shrink-0";
+      } else if (group === 'Moda') {
+        btnModa.className = "px-4 py-1.5 rounded-full text-xs font-bold transition-all bg-[#1A1A1A] text-white shrink-0";
+      } else if (group === 'Tech') {
+        btnTech.className = "px-4 py-1.5 rounded-full text-xs font-bold transition-all bg-[#1A1A1A] text-white shrink-0";
+      }
+
+      renderSubCategoryChips();
+      renderShop();
     }
 
-    function renderCategories() {
-      const cats = getAllCategories();
-      const container = document.getElementById('categoryChips');
-      container.innerHTML = cats.map(c => {
-        const isActive = (currentCategory === c.id && !onlyFavorites);
-        return `
-          <button
-            onclick="selectCategory('${escapeHtml(c.id)}')"
-            class="px-4 py-2 rounded-full text-xs font-medium whitespace-nowrap transition-all ${
-              isActive
-                ? 'bg-[#1A1A1A] text-white shadow-xs'
-                : 'bg-[#FAF8F5] text-[#1F1F1F] hover:bg-[#E8E3DD]/60 border border-[#E8E3DD]'
-            }"
-          >
-            ${escapeHtml(c.name)}
-          </button>
-        `;
-      }).join('');
+    function renderSubCategoryChips() {
+      const container = document.getElementById('subCategoryChips');
+      if (!container) return;
+      let subcats = [];
+
+      if (currentMainGroup === 'Moda') {
+        subcats = CATEGORY_GROUPS["Moda y Accesorios"];
+      } else if (currentMainGroup === 'Tech') {
+        subcats = CATEGORY_GROUPS["Tech y Esenciales"];
+      } else {
+        subcats = [...CATEGORY_GROUPS["Moda y Accesorios"], ...CATEGORY_GROUPS["Tech y Esenciales"]];
+      }
+
+      let html = `<button onclick="selectSubCategory('Todos')" class="px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap transition-all ${currentSubCategory === 'Todos' ? 'bg-[#C5A059] text-white font-bold' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}">Todas las subcategorías</button>`;
+      
+      html += subcats.map(sub => `
+        <button
+          onclick="selectSubCategory('${escapeHtml(sub)}')"
+          class="px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap transition-all ${
+            currentSubCategory === sub
+              ? 'bg-[#C5A059] text-white font-bold'
+              : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+          }"
+        >
+          ${escapeHtml(sub)}
+        </button>
+      `).join('');
+
+      container.innerHTML = html;
     }
 
-    function selectCategory(catId) {
-      currentCategory = catId;
-      onlyFavorites = false;
-      updateFavFilterUI();
-      renderCategories();
+    function selectSubCategory(sub) {
+      currentSubCategory = sub;
+      renderSubCategoryChips();
       renderShop();
     }
 
@@ -1447,7 +1662,8 @@
     }
 
     function resetAllFilters() {
-      currentCategory = 'Todos';
+      currentMainGroup = 'Todos';
+      currentSubCategory = 'Todos';
       currentSearch = '';
       onlyFavorites = false;
       document.getElementById('searchInput').value = '';
@@ -1455,13 +1671,79 @@
         document.getElementById('searchInputMobile').value = '';
       }
       document.getElementById('clearSearchBtn').classList.add('hidden');
+      filterMainGroup('Todos');
       updateFavFilterUI();
-      renderCategories();
-      renderShop();
     }
 
     // =========================================================================
-    // CÁLCULO DETERMINISTA (REDONDEO ESTÁNDAR 2 DECIMALES)
+    // GESTIÓN DE CATEGORÍAS EN ADMIN
+    // =========================================================================
+    function handleAddCategory(e) {
+      e.preventDefault();
+      const name = document.getElementById('newCatName').value.trim();
+      const group = document.getElementById('newCatGroup').value;
+
+      if (!name) {
+        showToast('Introduce el nombre de la categoría', 'error');
+        return;
+      }
+
+      const allCats = [...CATEGORY_GROUPS["Moda y Accesorios"], ...CATEGORY_GROUPS["Tech y Esenciales"]];
+      if (allCats.map(c => c.toLowerCase()).includes(name.toLowerCase())) {
+        showToast('Esta categoría ya existe', 'error');
+        return;
+      }
+
+      customCategories.push({ name, group });
+      saveCategories();
+      rebuildCategoryGroups();
+
+      document.getElementById('newCatName').value = '';
+      renderCategoriesList();
+      populateCategorySelect();
+      renderSubCategoryChips();
+      showToast('Categoría creada exitosamente ✨', 'success');
+    }
+
+    function deleteCustomCategory(name) {
+      customCategories = customCategories.filter(c => c.name !== name);
+      saveCategories();
+      rebuildCategoryGroups();
+      renderCategoriesList();
+      populateCategorySelect();
+      renderSubCategoryChips();
+      showToast('Categoría eliminada', 'info');
+    }
+
+    function renderCategoriesList() {
+      const container = document.getElementById('categoriesListContainer');
+      if (!container) return;
+
+      const allItems = [];
+      BASE_CATEGORY_GROUPS["Moda y Accesorios"].forEach(n => allItems.push({ name: n, group: "Moda y Accesorios", isDefault: true }));
+      BASE_CATEGORY_GROUPS["Tech y Esenciales"].forEach(n => allItems.push({ name: n, group: "Tech y Esenciales", isDefault: true }));
+      customCategories.forEach(c => allItems.push({ name: c.name, group: c.group, isDefault: false }));
+
+      container.innerHTML = allItems.map(item => `
+        <div class="flex items-center justify-between p-3 bg-gray-50 rounded-xl border border-gray-200 text-xs">
+          <div>
+            <span class="font-bold text-gray-900">${escapeHtml(item.name)}</span>
+            <span class="block text-[10px] text-gray-500">${escapeHtml(item.group)} ${item.isDefault ? '(Predeterminada)' : '(Personalizada)'}</span>
+          </div>
+          <div>
+            ${item.isDefault ? '<span class="text-[11px] text-gray-400 font-medium">Sistema</span>' : `
+              <button type="button" onclick="deleteCustomCategory('${escapeHtml(item.name)}')" class="px-3 py-1 bg-red-50 hover:bg-red-100 text-red-600 rounded-lg text-xs font-semibold transition-colors">
+                Eliminar
+              </button>
+            `}
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // CÁLCULO DETERMINISTA
     // =========================================================================
     function formatBs(usdPrice) {
       const rawBs = (Number(usdPrice) || 0) * bcvRate;
@@ -1471,10 +1753,14 @@
 
     function renderShop() {
       let filtered = products.filter(p => {
-        if (currentCategory !== 'Todos' && p.category !== currentCategory) return false;
+        const group = p.mainGroup || (CATEGORY_GROUPS["Tech y Esenciales"].includes(p.category) ? "Tech y Esenciales" : "Moda y Accesorios");
+        
+        if (currentMainGroup === 'Moda' && group !== 'Moda y Accesorios') return false;
+        if (currentMainGroup === 'Tech' && group !== 'Tech y Esenciales') return false;
+        if (currentSubCategory !== 'Todos' && p.category !== currentSubCategory) return false;
         if (onlyFavorites && !favorites.includes(p.id)) return false;
         if (currentSearch) {
-          const hay = `${p.title} ${p.category} ${p.description} ${p.badge || ''}`.toLowerCase();
+          const hay = `${p.title} ${p.category} ${p.description} ${p.badge || ''} ${p.techSpecs ? JSON.stringify(p.techSpecs) : ''}`.toLowerCase();
           if (!hay.includes(currentSearch)) return false;
         }
         return true;
@@ -1501,9 +1787,12 @@
       if (onlyFavorites) {
         pill.classList.remove('hidden');
         pillText.textContent = 'Mis Favoritos';
-      } else if (currentCategory !== 'Todos') {
+      } else if (currentSubCategory !== 'Todos') {
         pill.classList.remove('hidden');
-        pillText.textContent = currentCategory;
+        pillText.textContent = currentSubCategory;
+      } else if (currentMainGroup !== 'Todos') {
+        pill.classList.remove('hidden');
+        pillText.textContent = currentMainGroup === 'Moda' ? 'Moda y Accesorios' : 'Tech y Esenciales';
       } else {
         pill.classList.add('hidden');
       }
@@ -1528,7 +1817,9 @@
 
       let badgeHTML = '';
       if (p.badge) {
-        badgeHTML = `<span class="absolute top-2.5 left-2.5 bg-[#1A1A1A] text-[#C5A059] border border-[#C5A059]/40 text-[10px] font-semibold px-2 py-0.5 rounded tracking-wider shadow-xs">${p.badge}</span>`;
+        badgeHTML = `<span class="absolute top-3 left-3 bg-emerald-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-md tracking-wider shadow-xs uppercase">${p.badge}</span>`;
+      } else {
+        badgeHTML = `<span class="absolute top-3 left-3 bg-blue-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-md tracking-wider shadow-xs uppercase">Nuevo</span>`;
       }
 
       const clickAttr = isPreview ? '' : `onclick="openProductModal('${p.id}')"`;
@@ -1536,8 +1827,8 @@
       const addAttr = isPreview ? '' : `onclick="event.stopPropagation(); quickAddToCart('${p.id}')"`;
 
       return `
-        <article ${clickAttr} class="group bg-white rounded-2xl overflow-hidden border border-[#E8E3DD] hover:border-[#C5A059] hover:shadow-md transition-all duration-300 flex flex-col ${isPreview ? '' : 'cursor-pointer'}">
-          <div class="relative aspect-square bg-[#FAF8F5] overflow-hidden">
+        <article ${clickAttr} class="group bg-white rounded-2xl overflow-hidden border border-gray-100 hover:border-blue-500 hover:shadow-lg transition-all duration-300 flex flex-col ${isPreview ? '' : 'cursor-pointer'}">
+          <div class="relative aspect-square bg-gray-50 overflow-hidden flex items-center justify-center">
             <img
               src="${img}"
               alt="${escapeHtml(p.title)}"
@@ -1545,49 +1836,52 @@
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ${outOfStock ? 'opacity-50 grayscale' : ''}"
             />
             ${badgeHTML}
-            ${outOfStock ? '<div class="absolute inset-0 bg-black/40 flex items-center justify-center"><span class="bg-white text-gray-900 text-[11px] font-bold px-3 py-1 rounded-full shadow">Agotado</span></div>' : ''}
+            ${outOfStock ? '<div class="absolute inset-0 bg-black/40 flex items-center justify-center"><span class="bg-white text-gray-900 text-xs font-bold px-3 py-1 rounded-full shadow">Agotado</span></div>' : ''}
             <button
               ${favAttr}
-              class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-white/90 hover:bg-white shadow-sm flex items-center justify-center transition-transform active:scale-90 ${isFav ? 'text-red-600' : 'text-gray-400 hover:text-red-600'}"
+              class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 hover:bg-white shadow-sm flex items-center justify-center transition-transform active:scale-90 ${isFav ? 'text-red-600' : 'text-gray-400 hover:text-red-600'}"
               title="Guardar en favoritos"
             >
               <i data-lucide="heart" class="w-4 h-4 ${isFav ? 'fill-red-600 text-red-600' : ''}"></i>
             </button>
           </div>
 
-          <div class="p-3.5 flex-1 flex flex-col justify-between gap-2">
-            <div>
-              <span class="text-[10px] font-medium uppercase tracking-wider text-[#8C8275] block mb-0.5">${escapeHtml(p.category)}</span>
-              <h3 class="font-serif text-xs sm:text-sm font-semibold text-[#1F1F1F] line-clamp-2 leading-snug min-h-[2.25rem]">
+          <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+            <div class="space-y-1">
+              <span class="text-[10px] font-medium uppercase tracking-wider text-gray-400 block">${escapeHtml(p.category)}</span>
+              <h3 class="font-sans text-xs sm:text-sm font-bold text-gray-900 line-clamp-2 leading-snug min-h-[2.5rem]">
                 ${escapeHtml(p.title || 'Pieza exclusiva')}
               </h3>
+              <!-- Estrellas y número de reseñas simulado fiel a la imagen -->
+              <div class="flex items-center gap-1 text-amber-400 text-xs pt-0.5">
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-gray-300"></i>
+                <span class="text-[11px] text-gray-500 font-medium ml-1">(${p.sold ? p.sold * 3 : 24})</span>
+              </div>
             </div>
 
-            <div class="space-y-1.5 pt-1 border-t border-gray-100">
-              <div>
-                <div class="flex items-baseline gap-2 flex-wrap">
-                  <span class="font-serif text-base sm:text-lg font-bold text-[#1F1F1F]">$${Number(p.price || 0).toFixed(2)}</span>
-                  ${Number(p.oldPrice) > Number(p.price) ? `<span class="text-[11px] text-gray-400 line-through">$${Number(p.oldPrice).toFixed(2)}</span>` : ''}
-                </div>
-                <span class="text-[11px] font-semibold text-[#C5A059] block">${formatBs(p.price)}</span>
+            <div class="space-y-2 pt-2 border-t border-gray-100">
+              <div class="flex items-baseline gap-2 flex-wrap">
+                <span class="font-serif text-base sm:text-lg font-bold text-gray-900">$${Number(p.price || 0).toFixed(2)}</span>
+                ${Number(p.oldPrice) > Number(p.price) ? `<span class="text-xs text-gray-400 line-through">$${Number(p.oldPrice).toFixed(2)}</span>` : ''}
               </div>
+              <span class="text-[11px] font-bold text-blue-600 block">${formatBs(p.price)}</span>
 
-              <div class="flex items-center justify-between gap-1 pt-1">
-                <span class="text-[10px] font-medium text-[#8C8275] truncate">
-                  ${p.stock > 0 ? `Stock: ${p.stock}` : 'Agotado'}
-                </span>
-                <button
-                  ${addAttr}
-                  ${outOfStock ? 'disabled' : ''}
-                  class="px-3 py-1.5 rounded-full text-[11px] font-semibold transition-all shrink-0 ${
-                    outOfStock
-                      ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
-                      : 'bg-[#FAF8F5] hover:bg-[#1A1A1A] text-[#1F1F1F] hover:text-white border border-[#C5A059]/30'
-                  }"
-                >
-                  + Agregar
-                </button>
-              </div>
+              <button
+                ${addAttr}
+                ${outOfStock ? 'disabled' : ''}
+                class="w-full mt-1 py-2 px-3 rounded-xl text-xs font-semibold transition-all flex items-center justify-center gap-2 ${
+                  outOfStock
+                    ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
+                    : 'bg-blue-600 hover:bg-blue-700 text-white shadow-sm'
+                }"
+              >
+                <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i>
+                <span>${outOfStock ? 'Agotado' : 'Agregar al carrito'}</span>
+              </button>
             </div>
           </div>
         </article>
@@ -1621,7 +1915,7 @@
     }
 
     // =========================================================================
-    // MODAL DETALLE DE PRODUCTO
+    // MODAL DETALLE DE PRODUCTO (CON FICHA TÉCNICA CONDICIONAL)
     // =========================================================================
     let modalSelectedImage = 0;
     let modalSelectedVariant = '';
@@ -1647,7 +1941,30 @@
     function renderProductModalContent(p) {
       const imgs = (p.images && p.images.length > 0) ? p.images : [FALLBACK_IMG];
       const outOfStock = Number(p.stock) <= 0;
-      const waText = encodeURIComponent(`Hola ANYER Boutique, me interesa esta pieza: *${p.title}*${modalSelectedVariant ? ` (${modalSelectedVariant})` : ''} - $${Number(p.price).toFixed(2)} (${formatBs(p.price)}). Tasa BCV: ${bcvRate.toFixed(2)} (${bcvDate}). ¿Está disponible?`);
+      
+      let techSpecsHTML = '';
+      if (p.techSpecs && Object.values(p.techSpecs).some(v => v)) {
+        techSpecsHTML = `
+          <div class="p-3.5 bg-[#FAF8F5] rounded-2xl border border-[#E8E3DD] space-y-1.5">
+            <span class="text-xs font-bold text-[#1F1F1F] block flex items-center gap-1.5"><i data-lucide="cpu" class="w-3.5 h-3.5 text-[#C5A059]"></i> Ficha Técnica</span>
+            <ul class="text-xs text-gray-700 space-y-1">
+              ${p.techSpecs.brand ? `<li>• <b>Marca/Modelo:</b> ${escapeHtml(p.techSpecs.brand)}</li>` : ''}
+              ${p.techSpecs.capacity ? `<li>• <b>Capacidad/Potencia:</b> ${escapeHtml(p.techSpecs.capacity)}</li>` : ''}
+              ${p.techSpecs.connector ? `<li>• <b>Conector/Carga:</b> ${escapeHtml(p.techSpecs.connector)}</li>` : ''}
+              ${p.techSpecs.autonomy ? `<li>• <b>Autonomía:</b> ${escapeHtml(p.techSpecs.autonomy)}</li>` : ''}
+              ${p.techSpecs.warranty ? `<li>• <b>Garantía:</b> ${escapeHtml(p.techSpecs.warranty)}</li>` : ''}
+            </ul>
+          </div>
+        `;
+      }
+
+      let techTextForWa = '';
+      if (p.techSpecs) {
+        if (p.techSpecs.brand) techTextForWa += ` | Marca: ${p.techSpecs.brand}`;
+        if (p.techSpecs.capacity) techTextForWa += ` | Capacidad: ${p.techSpecs.capacity}`;
+      }
+
+      const waText = encodeURIComponent(`Hola ANYER Boutique, me interesa esta pieza: *${p.title}*${modalSelectedVariant ? ` (${modalSelectedVariant})` : ''} - $${Number(p.price).toFixed(2)} (${formatBs(p.price)}).${techTextForWa} Tasa BCV: ${bcvRate.toFixed(2)} (${bcvDate}). ¿Está disponible?`);
 
       const content = document.getElementById('productModalContent');
       content.innerHTML = `
@@ -1678,7 +1995,7 @@
           </div>
 
           <!-- Info -->
-          <div class="flex flex-col justify-between pt-4 md:pt-0 space-y-5">
+          <div class="flex flex-col justify-between pt-4 md:pt-0 space-y-4">
             <div class="space-y-3">
               <div class="flex items-center gap-2">
                 <span class="px-3 py-1 rounded-full bg-[#FAF8F5] text-[#1F1F1F] border border-[#E8E3DD] text-xs font-medium">${p.category}</span>
@@ -1695,8 +2012,10 @@
                   <span class="font-serif text-3xl font-bold text-[#1F1F1F]">$${Number(p.price).toFixed(2)}</span>
                   ${Number(p.oldPrice) > Number(p.price) ? `<span class="text-sm text-gray-400 line-through">$${Number(p.oldPrice).toFixed(2)}</span>` : ''}
                 </div>
-                <span class="text-sm font-bold text-[#C5A059] block">Equivalente: ${formatBs(p.price)} (BCV: ${bcvRate.toFixed(2)} Bs/USD - ${bcvDate})</span>
+                <span class="text-sm font-bold text-[#C5A059] block">Equivalente: ${formatBs(p.price)} (BCV: ${bcvRate.toFixed(2)} Bs/USD)</span>
               </div>
+
+              ${techSpecsHTML}
 
               ${p.variants && p.variants.length > 0 ? `
                 <div>
@@ -1783,7 +2102,7 @@
     }
 
     // =========================================================================
-    // CARRITO Y CHECKOUT CON CÁLCULO DETERMINISTA
+    // CARRITO Y CHECKOUT
     // =========================================================================
     function quickAddToCart(id) {
       const p = products.find(item => item.id === id);
@@ -2026,7 +2345,7 @@
     }
 
     // =========================================================================
-    // MÓDULO ADMIN: FOTOS Y GESTIÓN DE INVENTARIO
+    // MÓDULO ADMIN: FOTOS, CAMPOS DINÁMICOS TECH E INVENTARIO
     // =========================================================================
     function setupDropzone() {
       const dz = document.getElementById('photoDropzone');
@@ -2148,34 +2467,32 @@
     function populateCategorySelect() {
       const sel = document.getElementById('prodCategory');
       if (!sel) return;
-      const cats = getAllCategories().filter(c => c.id !== 'Todos');
-      sel.innerHTML = cats.map(c => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)}</option>`).join('');
+      
+      let html = `<optgroup label="👜 Moda y Accesorios">`;
+      CATEGORY_GROUPS["Moda y Accesorios"].forEach(sub => {
+        html += `<option value="${escapeHtml(sub)}">${escapeHtml(sub)}</option>`;
+      });
+      html += `</optgroup><optgroup label="⚡ Tech y Esenciales">`;
+      CATEGORY_GROUPS["Tech y Esenciales"].forEach(sub => {
+        html += `<option value="${escapeHtml(sub)}">${escapeHtml(sub)}</option>`;
+      });
+      html += `</optgroup>`;
+
+      sel.innerHTML = html;
+      handleCategorySelectChange();
     }
 
     function handleCategorySelectChange() {
-      updateLivePreview();
-    }
-
-    function toggleNewCategoryBox() {
-      document.getElementById('newCategoryBox').classList.toggle('hidden');
-    }
-
-    function createCustomCategory() {
-      const input = document.getElementById('newCategoryInput');
-      const name = input.value.trim();
-      if (!name) return;
-      if (getAllCategories().some(c => c.id.toLowerCase() === name.toLowerCase())) {
-        showToast('Esa categoría ya existe', 'error');
-        return;
+      const sel = document.getElementById('prodCategory');
+      const val = sel.value;
+      const techBox = document.getElementById('techFieldsContainer');
+      
+      if (CATEGORY_GROUPS["Tech y Esenciales"].includes(val)) {
+        techBox.classList.remove('hidden');
+      } else {
+        techBox.classList.add('hidden');
       }
-      customCategories.push(name);
-      saveCategories();
-      populateCategorySelect();
-      renderCategories();
-      document.getElementById('prodCategory').value = name;
-      input.value = '';
-      document.getElementById('newCategoryBox').classList.add('hidden');
-      showToast(`Categoría "${name}" creada`, 'success');
+      updateLivePreview();
     }
 
     function updateLivePreview() {
@@ -2203,6 +2520,7 @@
       e.preventDefault();
       const title = document.getElementById('prodTitle').value.trim();
       const category = document.getElementById('prodCategory').value;
+      const mainGroup = CATEGORY_GROUPS["Tech y Esenciales"].includes(category) ? "Tech y Esenciales" : "Moda y Accesorios";
       const price = parseFloat(document.getElementById('prodPrice').value);
       const oldPrice = parseFloat(document.getElementById('prodOldPrice').value) || 0;
       const stock = parseInt(document.getElementById('prodStock').value, 10) || 0;
@@ -2211,6 +2529,17 @@
       const description = document.getElementById('prodDescription').value.trim();
       const variantsRaw = document.getElementById('prodVariants').value.trim();
       const variants = variantsRaw ? variantsRaw.split(',').map(v => v.trim()).filter(Boolean) : [];
+
+      let techSpecs = null;
+      if (mainGroup === 'Tech y Esenciales') {
+        techSpecs = {
+          brand: document.getElementById('techBrand').value.trim(),
+          capacity: document.getElementById('techCapacity').value.trim(),
+          connector: document.getElementById('techConnector').value.trim(),
+          autonomy: document.getElementById('techAutonomy').value.trim(),
+          warranty: document.getElementById('techWarranty').value.trim()
+        };
+      }
 
       if (!title || isNaN(price) || price <= 0) {
         showToast('Completa el título y un precio válido', 'error');
@@ -2224,14 +2553,14 @@
         if (idx !== -1) {
           products[idx] = {
             ...products[idx],
-            title, category, price, oldPrice, stock, sold, badge, description, variants, images,
+            title, category, mainGroup, price, oldPrice, stock, sold, badge, description, variants, techSpecs, images,
           };
           showToast('Pieza actualizada en ANYER ✅', 'success');
         }
       } else {
         const newProd = {
           id: 'p-' + Date.now(),
-          title, category, price, oldPrice, stock, sold, badge, description, variants, images,
+          title, category, mainGroup, price, oldPrice, stock, sold, badge, description, variants, techSpecs, images,
           createdAt: Date.now(),
         };
         products.unshift(newProd);
@@ -2255,6 +2584,7 @@
       document.getElementById('tabUploadLabel').textContent = 'Nuevo Artículo';
       document.getElementById('submitProductBtn').innerHTML = '<i data-lucide="check" class="w-4 h-4 text-[#C5A059]"></i><span>Publicar en ANYER</span>';
       document.getElementById('cancelEditBtn').classList.add('hidden');
+      handleCategorySelectChange();
       updateLivePreview();
       lucide.createIcons();
     }
@@ -2285,6 +2615,7 @@
       tbody.innerHTML = filtered.map(p => {
         const img = (p.images && p.images[0]) ? p.images[0] : FALLBACK_IMG;
         const agotado = Number(p.stock) <= 0;
+        const group = p.mainGroup || 'Moda y Accesorios';
         return `
           <tr class="hover:bg-[#FAF8F5] transition-colors">
             <td class="py-3 px-2">
@@ -2292,7 +2623,7 @@
                 <img src="${img}" onerror="this.onerror=null; this.src='${FALLBACK_IMG}';" class="w-10 h-10 rounded-xl object-cover bg-[#FAF8F5] shrink-0 border border-[#E8E3DD]" />
                 <div class="min-w-0 max-w-[220px]">
                   <p class="font-bold text-[#1F1F1F] text-xs truncate">${escapeHtml(p.title)}</p>
-                  <p class="text-[10px] text-[#8C8275]">${p.images ? p.images.length : 1} foto(s)</p>
+                  <p class="text-[10px] text-[#8C8275]">${group}</p>
                 </div>
               </div>
             </td>
@@ -2332,6 +2663,21 @@
       document.getElementById('prodVariants').value = (p.variants || []).join(', ');
       document.getElementById('prodDescription').value = p.description || '';
       document.getElementById('descCharCount').textContent = (p.description || '').length + ' / 600';
+      
+      if (p.techSpecs) {
+        document.getElementById('techBrand').value = p.techSpecs.brand || '';
+        document.getElementById('techCapacity').value = p.techSpecs.capacity || '';
+        document.getElementById('techConnector').value = p.techSpecs.connector || '';
+        document.getElementById('techAutonomy').value = p.techSpecs.autonomy || '';
+        document.getElementById('techWarranty').value = p.techSpecs.warranty || '';
+      } else {
+        document.getElementById('techBrand').value = '';
+        document.getElementById('techCapacity').value = '';
+        document.getElementById('techConnector').value = '';
+        document.getElementById('techAutonomy').value = '';
+        document.getElementById('techWarranty').value = '';
+      }
+
       uploadedImages = p.images ? [...p.images] : [];
       renderUploadedThumbnails();
 
@@ -2340,6 +2686,7 @@
       document.getElementById('submitProductBtn').innerHTML = '<i data-lucide="save" class="w-4 h-4 text-[#C5A059]"></i><span>Guardar cambios</span>';
       document.getElementById('cancelEditBtn').classList.remove('hidden');
 
+      handleCategorySelectChange();
       switchAdminTab('upload');
       updateLivePreview();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2405,14 +2752,15 @@
         try {
           const data = JSON.parse(ev.target.result);
           if (Array.isArray(data.products)) {
-            products = data.products;
+            products = data.products.map(p => ({
+              ...p,
+              mainGroup: p.mainGroup || (CATEGORY_GROUPS["Tech y Esenciales"].includes(p.category) ? "Tech y Esenciales" : "Moda y Accesorios")
+            }));
             saveProducts();
           }
           if (Array.isArray(data.customCategories)) {
             customCategories = data.customCategories;
             saveCategories();
-            populateCategorySelect();
-            renderCategories();
           }
           if (data.bcvRate && !isNaN(data.bcvRate)) {
             bcvRate = parseFloat(data.bcvRate);
@@ -2430,6 +2778,8 @@
           updateAdminStats();
           renderInventoryTable();
           renderShop();
+          populateCategorySelect();
+          renderSubCategoryChips();
           showToast('Inventario importado con éxito', 'success');
         } catch {
           showToast('El archivo JSON no es válido', 'error');

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ANYER BOUTIQUE — Joyería y Accesorios Finos</title>
-  <meta name="description" content="Boutique exclusiva de accesorios, joyería fina, carteras, relojes y detalles con estilo, con panel de administración, tasa BCV en tiempo real y pedidos por WhatsApp." />
+  <meta name="description" content="Boutique exclusiva de accesorios, joyería fina, carteras, relojes y detalles con estilo, con panel de administración, tasa BCV oficial en tiempo real y pedidos por WhatsApp." />
   <meta property="og:title" content="ANYER BOUTIQUE — Joyería y Accesorios Finos" />
   <meta property="og:description" content="Boutique exclusiva de accesorios, joyería fina, carteras, relojes y detalles con estilo." />
   <meta property="og:type" content="website" />
@@ -96,14 +96,14 @@
 </head>
 <body class="pb-24 md:pb-0 flex flex-col min-h-screen selection:bg-[#C5A059] selection:text-white">
 
-  <!-- Barra superior elegante con Tasa BCV en tiempo real -->
+  <!-- Barra superior elegante con Tasa BCV Oficial y Fecha -->
   <div class="bg-[#1A1A1A] text-[#FAF8F5] text-[11px] sm:text-xs tracking-wider py-2 px-3 text-center border-b border-[#333]">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-6 gap-y-1 font-light">
       <span class="flex items-center gap-1.5"><i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#C5A059]"></i> Envío cortesía en pedidos > $35.00</span>
       <span class="hidden sm:inline opacity-40">|</span>
-      <span class="flex items-center gap-1.5 font-semibold text-[#C5A059] bg-[#333]/50 px-2.5 py-0.5 rounded-full border border-[#C5A059]/30">
+      <span class="flex items-center gap-1.5 font-semibold text-[#C5A059] bg-[#333]/50 px-3 py-0.5 rounded-full border border-[#C5A059]/30">
         <i data-lucide="trending-up" class="w-3.5 h-3.5"></i>
-        Tasa BCV Oficial: <span id="bcvRateDisplay">36.50</span> Bs/$
+        Tasa Oficial BCV: <span id="bcvRateDisplay">36.50</span> Bs/USD (<span id="bcvDateDisplay">2026-12-27</span>)
       </span>
       <span class="hidden md:inline opacity-40">|</span>
       <span class="hidden md:flex items-center gap-1.5"><i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#C5A059]"></i> Garantía ANYER</span>
@@ -221,7 +221,7 @@
             Elegancia y distinción en cada <span class="italic text-[#C5A059]">detalle</span>
           </h1>
           <p class="text-xs sm:text-sm text-gray-300 font-light leading-relaxed">
-            Descubre nuestra selección curada de joyería fina, zarcillos sofisticados, carteras de diseño y accesorios que realzan tu estilo único. Precios reflejados en USD y tasa BCV en tiempo real.
+            Descubre nuestra selección curada de joyería fina, zarcillos sofisticados, carteras de diseño y accesorios que realzan tu estilo único. Tasas calculadas estrictamente según la tasa oficial del BCV.
           </p>
           <div class="pt-2 flex items-center gap-3">
             <button
@@ -290,7 +290,7 @@
             </span>
             Panel de Administración · ANYER Boutique
           </h2>
-          <p class="text-xs text-[#8C8275] mt-0.5">Gestión de inventario, tasa BCV, datos de pago y seguridad.</p>
+          <p class="text-xs text-[#8C8275] mt-0.5">Gestión de inventario, tasa BCV oficial, datos de pago y seguridad.</p>
         </div>
         <div class="flex items-center gap-2 flex-wrap">
           <button
@@ -322,7 +322,7 @@
         </button>
         <button onclick="switchAdminTab('payment')" id="tabPaymentBtn" class="pb-3 border-b-2 border-transparent text-[#8C8275] hover:text-[#1F1F1F] flex items-center gap-2 shrink-0">
           <i data-lucide="credit-card" class="w-4 h-4"></i>
-          Datos de Pago y Tasa BCV
+          Tasa BCV y Datos de Pago
         </button>
         <button onclick="switchAdminTab('settings')" id="tabSettingsBtn" class="pb-3 border-b-2 border-transparent text-[#8C8275] hover:text-[#1F1F1F] flex items-center gap-2 shrink-0">
           <i data-lucide="settings" class="w-4 h-4"></i>
@@ -558,31 +558,39 @@
         </div>
       </div>
 
-      <!-- PESTAÑA 3: DATOS DE PAGO Y TASA BCV -->
+      <!-- PESTAÑA 3: TASA BCV OFICIAL Y DATOS DE PAGO -->
       <div id="adminTabPayment" class="hidden space-y-6 max-w-2xl">
-        <!-- Tasa BCV Config -->
+        <!-- Tasa BCV Oficial Config -->
         <div class="bg-white rounded-2xl p-6 shadow-xs border border-[#E8E3DD] space-y-4">
           <div>
             <h3 class="font-serif text-lg font-bold text-[#1F1F1F] flex items-center gap-2">
               <i data-lucide="trending-up" class="w-5 h-5 text-[#C5A059]"></i>
-              Tasa del Banco Central de Venezuela (BCV)
+              Tasa Oficial del Banco Central de Venezuela (BCV)
             </h3>
-            <p class="text-xs text-[#8C8275] mt-0.5">Actualiza la tasa oficial en tiempo real para que los clientes vean la conversión exacta en Bolívares (Bs.).</p>
+            <p class="text-xs text-[#8C8275] mt-0.5">Establezca la tasa oficial vigente y la fecha de publicación (regla obligatoria para cobros en Bolívares).</p>
           </div>
 
-          <div class="flex items-center gap-3 pt-2">
-            <div class="flex-1">
-              <label class="block text-xs font-semibold text-[#1F1F1F] mb-1">Tasa actual (1 USD = X Bs.)</label>
-              <input id="adminBcvInput" type="number" step="0.01" required class="w-full bg-[#FAF8F5] border border-[#E8E3DD] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm outline-none focus:border-[#C5A059]" />
+          <form onsubmit="handleSaveBcvForm(event)" class="space-y-4 pt-2">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-[#1F1F1F] mb-1">Tasa Oficial (Bs/USD) *</label>
+                <input id="adminBcvInput" type="number" step="0.01" required placeholder="36.50" class="w-full bg-[#FAF8F5] border border-[#E8E3DD] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm outline-none focus:border-[#C5A059]" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-[#1F1F1F] mb-1">Fecha de la Tasa (AAAA-MM-DD) *</label>
+                <input id="adminBcvDateInput" type="date" required class="w-full bg-[#FAF8F5] border border-[#E8E3DD] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm outline-none focus:border-[#C5A059]" />
+              </div>
             </div>
-            <button type="button" onclick="fetchLiveBcvRate()" class="mt-5 px-4 py-2.5 bg-gray-100 hover:bg-gray-200 text-xs font-bold text-gray-800 rounded-xl flex items-center gap-1.5 shrink-0">
-              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-              Consultar BCV
-            </button>
-            <button type="button" onclick="saveBcvRate()" class="mt-5 px-6 py-2.5 bg-[#1A1A1A] hover:bg-[#333] text-white text-xs font-semibold rounded-xl shrink-0">
-              Guardar Tasa
-            </button>
-          </div>
+            <div class="flex items-center gap-2 pt-1">
+              <button type="button" onclick="tryFetchBcvFromApi()" class="px-4 py-2.5 bg-gray-100 hover:bg-gray-200 text-xs font-bold text-gray-800 rounded-xl flex items-center gap-1.5">
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                Consultar Web BCV
+              </button>
+              <button type="submit" class="px-6 py-2.5 bg-[#1A1A1A] hover:bg-[#333] text-white text-xs font-semibold rounded-xl uppercase tracking-wider shadow-xs">
+                Guardar Tasa Oficial
+              </button>
+            </div>
+          </form>
         </div>
 
         <!-- Datos de Pago Móvil / Transferencia Config -->
@@ -592,7 +600,7 @@
               <i data-lucide="credit-card" class="w-5 h-5 text-[#C5A059]"></i>
               Datos para Pago Móvil y Transferencia
             </h3>
-            <p class="text-xs text-[#8C8275] mt-0.5">Esta información se mostrará automáticamente al cliente en el carrito cuando seleccione Pago Móvil.</p>
+            <p class="text-xs text-[#8C8275] mt-0.5">Esta información se mostrará al cliente en el carrito cuando seleccione Pago Móvil.</p>
           </div>
 
           <form onsubmit="handleSavePaymentConfig(event)" class="space-y-4 pt-2">
@@ -731,6 +739,15 @@
         </button>
       </div>
 
+      <!-- Aviso obligatorio BCV si falta o venció -->
+      <div id="bcvAlertBox" class="hidden bg-red-50 border-b border-red-200 p-3 text-xs text-red-700 flex items-start gap-2">
+        <i data-lucide="alert-circle" class="w-4 h-4 shrink-0 mt-0.5"></i>
+        <div>
+          <span class="font-bold">Tasa BCV no cargada o vencida.</span>
+          <p class="mt-0.5">Debe actualizar la tasa oficial del BCV en el panel de administración antes de procesar el pago.</p>
+        </div>
+      </div>
+
       <!-- Barra progreso envío -->
       <div class="bg-[#FBF8F2] px-5 py-3 border-b border-[#E8E3DD] space-y-1.5">
         <div class="flex justify-between text-xs font-medium">
@@ -748,24 +765,32 @@
 
       <!-- Footer Bolsa & Checkout WhatsApp -->
       <div id="cartFooter" class="p-4 sm:p-5 border-t border-[#E8E3DD] bg-[#FAF8F5] space-y-3">
-        <div class="space-y-1.5 text-xs">
+        <div class="space-y-1.5 text-xs bg-white p-3.5 rounded-2xl border border-[#E8E3DD]">
           <div class="flex justify-between text-gray-600">
             <span>Subtotal</span>
             <div class="text-right">
               <span id="cartSubtotal" class="font-bold text-[#1F1F1F]">$0.00</span>
-              <span id="cartSubtotalBs" class="block text-[10px] text-[#8C8275]">Bs. 0.00</span>
+              <span id="cartSubtotalBs" class="block text-[10px] text-[#C5A059] font-bold">Bs. 0.00</span>
             </div>
           </div>
           <div class="flex justify-between text-gray-600">
             <span>Envío</span>
-            <span id="cartShippingCost" class="font-bold text-[#1F1F1F]">$3.50</span>
+            <div class="text-right">
+              <span id="cartShippingCost" class="font-bold text-[#1F1F1F]">$3.50</span>
+              <span id="cartShippingBs" class="block text-[10px] text-[#C5A059] font-bold">Bs. 0.00</span>
+            </div>
           </div>
           <div class="flex justify-between text-sm font-bold text-[#1F1F1F] pt-2 border-t border-[#E8E3DD]">
             <span>Total Estimado</span>
             <div class="text-right">
               <span id="cartTotal" class="text-base text-[#1F1F1F]">$0.00</span>
-              <span id="cartTotalBs" class="block text-xs font-bold text-[#C5A059]">Bs. 0.00</span>
+              <span id="cartTotalBs" class="block text-xs font-extrabold text-[#C5A059]">Bs. 0.00</span>
             </div>
+          </div>
+          <!-- Desglose obligatorio BCV -->
+          <div id="bcvBreakdownInfo" class="pt-2 border-t border-dashed border-gray-200 text-[11px] text-gray-500 space-y-0.5">
+            <div>• Tasa BCV Oficial: <span id="breakdownRate" class="font-semibold text-gray-800">36.50</span> Bs/USD</div>
+            <div>• Fecha de Tasa: <span id="breakdownDate" class="font-semibold text-gray-800">2026-12-27</span></div>
           </div>
         </div>
 
@@ -808,6 +833,7 @@
             <span>Copiar</span>
           </button>
           <button
+            id="whatsappCheckoutBtn"
             onclick="sendOrderWhatsApp()"
             class="py-3 rounded-full bg-[#25D366] hover:bg-[#20ba59] text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm transition-all"
           >
@@ -853,8 +879,9 @@
     const SHIPPING_FLAT_COST = 3.50;
     const FALLBACK_IMG = "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=600&q=80";
 
-    // Tasa BCV por defecto y almacenamiento
+    // Variables de Moneda BCV (Regla obligatoria)
     let bcvRate = 36.50;
+    let bcvDate = new Date().toISOString().split('T')[0];
 
     // Catálogo de muestra inicial
     const SAMPLE_PRODUCTS = [
@@ -970,7 +997,6 @@
       { id: 'Billeteras', name: 'Billeteras' }
     ];
 
-    // Estado global
     let products = [];
     let customCategories = [];
     let cart = [];
@@ -984,7 +1010,6 @@
     let logoClickCount = 0;
     let logoClickTimer = null;
 
-    // Inicialización al cargar la página
     document.addEventListener('DOMContentLoaded', () => {
       loadLocalStorage();
       renderCategories();
@@ -994,12 +1019,11 @@
       populateCategorySelect();
       setupDropzone();
       updateBcvDisplay();
-      tryFetchBcvFromApi();
       lucide.createIcons();
     });
 
     // =========================================================================
-    // LOCAL STORAGE & BCV / PAGO MÓVIL CONFIG
+    // LOCAL STORAGE & REGLA DE MONEDA BCV
     // =========================================================================
     function loadLocalStorage() {
       try {
@@ -1017,6 +1041,9 @@
 
         const savedBcv = localStorage.getItem('anyer_bcv_rate');
         if (savedBcv) bcvRate = parseFloat(savedBcv) || 36.50;
+
+        const savedDate = localStorage.getItem('anyer_bcv_date');
+        if (savedDate) bcvDate = savedDate;
       } catch {
         products = [...SAMPLE_PRODUCTS];
       }
@@ -1040,48 +1067,58 @@
 
     function updateBcvDisplay() {
       document.getElementById('bcvRateDisplay').textContent = bcvRate.toFixed(2);
+      document.getElementById('bcvDateDisplay').textContent = bcvDate;
+      
       const adminInput = document.getElementById('adminBcvInput');
+      const adminDateInput = document.getElementById('adminBcvDateInput');
       if (adminInput) adminInput.value = bcvRate;
+      if (adminDateInput) adminDateInput.value = bcvDate;
     }
 
-    function saveBcvRate() {
-      const val = parseFloat(document.getElementById('adminBcvInput').value);
-      if (isNaN(val) || val <= 0) {
-        showToast('Introduce una tasa BCV válida', 'error');
+    function handleSaveBcvForm(e) {
+      e.preventDefault();
+      const rateVal = parseFloat(document.getElementById('adminBcvInput').value);
+      const dateVal = document.getElementById('adminBcvDateInput').value;
+
+      if (isNaN(rateVal) || rateVal <= 0 || !dateVal) {
+        showToast('Introduce una tasa BCV y fecha válida', 'error');
         return;
       }
-      bcvRate = val;
+
+      bcvRate = rateVal;
+      bcvDate = dateVal;
       localStorage.setItem('anyer_bcv_rate', bcvRate);
+      localStorage.setItem('anyer_bcv_date', bcvDate);
+
       updateBcvDisplay();
       renderShop();
-      showToast('Tasa BCV actualizada en tiempo real ✅', 'success');
+      showToast('Tasa Oficial BCV guardada correctamente ✅', 'success');
     }
 
-    // Intento de consulta real BCV (pydolarvenezuela / proxy CORS)
     async function tryFetchBcvFromApi() {
       try {
         const res = await fetch('https://pydolarvenezuela-api.vercel.app/api/v1/dollar?monitor=bcv');
         if (res.ok) {
           const data = await res.json();
           const rate = data?.monitors?.bcv?.price || data?.price;
+          const lastUpdate = data?.monitors?.bcv?.last_update || new Date().toISOString().split('T')[0];
           if (rate && !isNaN(rate)) {
             bcvRate = parseFloat(rate);
+            bcvDate = String(lastUpdate).split('T')[0];
             localStorage.setItem('anyer_bcv_rate', bcvRate);
+            localStorage.setItem('anyer_bcv_date', bcvDate);
             updateBcvDisplay();
             renderShop();
+            showToast(`Tasa BCV oficial obtenida: ${bcvRate.toFixed(2)} (${bcvDate})`, 'success');
+            return;
           }
         }
       } catch {}
+      showToast('No se pudo conectar automáticamente. Ingrese la tasa manualmente.', 'info');
     }
 
-    function fetchLiveBcvRate() {
-      tryFetchBcvFromApi().then(() => {
-        updateBcvDisplay();
-        renderShop();
-        showToast(`Tasa BCV sincronizada: ${bcvRate.toFixed(2)} Bs/$`, 'success');
-      }).catch(() => {
-        showToast('No se pudo conectar con el BCV, usando tasa guardada', 'info');
-      });
+    function isBcvValid() {
+      return bcvRate > 0 && Boolean(bcvDate);
     }
 
     function getPaymentConfig() {
@@ -1115,7 +1152,7 @@
       document.getElementById('payPhone').value = cfg.phone || '';
       document.getElementById('payRif').value = cfg.rif || '';
       document.getElementById('payBeneficiary').value = cfg.beneficiary || '';
-      document.getElementById('adminBcvInput').value = bcvRate;
+      updateBcvDisplay();
     }
 
     // =========================================================================
@@ -1181,7 +1218,7 @@
         setTab.classList.remove('hidden');
         btnSet.classList.remove('border-transparent', 'text-[#8C8275]');
         btnSet.classList.add('border-[#C5A059]', 'text-[#1F1F1F]');
-        loadAdminSettingsForm();
+        loadPaymentSettingsForm();
       }
       lucide.createIcons();
     }
@@ -1368,7 +1405,7 @@
     }
 
     // =========================================================================
-    // RENDERIZADO DE TIENDA Y PRODUCTOS (CON CONVERSIÓN BS.)
+    // REGLA DE MONEDA (CONVERSIÓN EXCLUSIVA BCV)
     // =========================================================================
     function formatBs(usdPrice) {
       const bs = (Number(usdPrice) || 0) * bcvRate;
@@ -1553,7 +1590,7 @@
     function renderProductModalContent(p) {
       const imgs = (p.images && p.images.length > 0) ? p.images : [FALLBACK_IMG];
       const outOfStock = Number(p.stock) <= 0;
-      const waText = encodeURIComponent(`Hola ANYER Boutique, me interesa esta pieza: *${p.title}*${modalSelectedVariant ? ` (${modalSelectedVariant})` : ''} - $${Number(p.price).toFixed(2)} (${formatBs(p.price)}). ¿Está disponible?`);
+      const waText = encodeURIComponent(`Hola ANYER Boutique, me interesa esta pieza: *${p.title}*${modalSelectedVariant ? ` (${modalSelectedVariant})` : ''} - $${Number(p.price).toFixed(2)} (${formatBs(p.price)}). Tasa BCV: ${bcvRate.toFixed(2)} (${bcvDate}). ¿Está disponible?`);
 
       const content = document.getElementById('productModalContent');
       content.innerHTML = `
@@ -1601,7 +1638,7 @@
                   <span class="font-serif text-3xl font-bold text-[#1F1F1F]">$${Number(p.price).toFixed(2)}</span>
                   ${Number(p.oldPrice) > Number(p.price) ? `<span class="text-sm text-gray-400 line-through">$${Number(p.oldPrice).toFixed(2)}</span>` : ''}
                 </div>
-                <span class="text-sm font-bold text-[#C5A059] block">Equivalente: ${formatBs(p.price)}</span>
+                <span class="text-sm font-bold text-[#C5A059] block">Equivalente: ${formatBs(p.price)} (BCV: ${bcvRate.toFixed(2)} Bs/USD - ${bcvDate})</span>
               </div>
 
               ${p.variants && p.variants.length > 0 ? `
@@ -1689,7 +1726,7 @@
     }
 
     // =========================================================================
-    // CARRITO Y CHECKOUT
+    // CARRITO Y CHECKOUT CON VALIDACIÓN ESTRICTA BCV
     // =========================================================================
     function quickAddToCart(id) {
       const p = products.find(item => item.id === id);
@@ -1769,10 +1806,27 @@
     function renderCartDrawer() {
       const list = document.getElementById('cartItemsList');
       const footer = document.getElementById('cartFooter');
+      const alertBox = document.getElementById('bcvAlertBox');
+      const whatsappBtn = document.getElementById('whatsappCheckoutBtn');
+
       const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
       const isFree = subtotal >= FREE_SHIPPING_THRESHOLD;
       const shipping = isFree ? 0 : SHIPPING_FLAT_COST;
       const total = subtotal + shipping;
+
+      // Validación BCV obligatoria
+      if (!isBcvValid()) {
+        alertBox.classList.remove('hidden');
+        whatsappBtn.disabled = true;
+        whatsappBtn.classList.add('opacity-50', 'cursor-not-allowed');
+      } else {
+        alertBox.classList.add('hidden');
+        whatsappBtn.disabled = false;
+        whatsappBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+      }
+
+      document.getElementById('breakdownRate').textContent = bcvRate.toFixed(2);
+      document.getElementById('breakdownDate').textContent = bcvDate;
 
       const progress = Math.min(100, (subtotal / FREE_SHIPPING_THRESHOLD) * 100);
       document.getElementById('freeShippingBar').style.width = `${progress}%`;
@@ -1788,6 +1842,7 @@
       document.getElementById('cartSubtotal').textContent = `$${subtotal.toFixed(2)}`;
       document.getElementById('cartSubtotalBs').textContent = formatBs(subtotal);
       document.getElementById('cartShippingCost').textContent = isFree ? 'GRATIS' : `$${SHIPPING_FLAT_COST.toFixed(2)}`;
+      document.getElementById('cartShippingBs').textContent = isFree ? 'Bs. 0.00' : formatBs(SHIPPING_FLAT_COST);
       document.getElementById('cartTotal').textContent = `$${total.toFixed(2)}`;
       document.getElementById('cartTotalBs').textContent = formatBs(total);
 
@@ -1862,10 +1917,12 @@
       cart.forEach(i => {
         msg += `• ${i.qty}x ${i.title}${i.variant ? ` (${i.variant})` : ''} — $${(i.price * i.qty).toFixed(2)} (${formatBs(i.price * i.qty)})\n`;
       });
-      msg += `\n*Subtotal:* $${subtotal.toFixed(2)} (${formatBs(subtotal)})`;
-      msg += `\n*Envío:* ${shipping === 0 ? 'GRATIS' : `$${shipping.toFixed(2)} (${formatBs(shipping)})`}`;
-      msg += `\n*Total a cancelar:* $${total.toFixed(2)} (${formatBs(total)})`;
-      msg += `\n*Tasa BCV aplicada:* ${bcvRate.toFixed(2)} Bs/$\n`;
+      msg += `\n*Desglose Oficial BCV:*\n`;
+      msg += `• Subtotal USD: $${subtotal.toFixed(2)}\n`;
+      msg += `• Envío USD: $${shipping.toFixed(2)}\n`;
+      msg += `• Tasa BCV Oficial Aplicada: ${bcvRate.toFixed(2)} Bs/USD\n`;
+      msg += `• Fecha de Tasa BCV: ${bcvDate}\n`;
+      msg += `• Total a Pagar en Bs.: *${formatBs(total)}*\n`;
       msg += `\n*Datos de envío / Cliente:*`;
       msg += `\n• Nombre: ${name}`;
       msg += `\n• Teléfono: ${phone}`;
@@ -1876,6 +1933,10 @@
 
     function sendOrderWhatsApp() {
       if (cart.length === 0) return;
+      if (!isBcvValid()) {
+        showToast('Tasa BCV no cargada o vencida. Actualícela en el panel de administrador.', 'error');
+        return;
+      }
       const name = document.getElementById('custName').value.trim();
       const phone = document.getElementById('custPhone').value.trim();
       if (!name || !phone) {
@@ -1888,6 +1949,10 @@
 
     function copyOrderSummary() {
       if (cart.length === 0) return;
+      if (!isBcvValid()) {
+        showToast('Tasa BCV no cargada o vencida. Actualícela en el panel de administrador.', 'error');
+        return;
+      }
       const text = buildOrderSummaryText();
       const ta = document.createElement('textarea');
       ta.value = text;
@@ -1897,7 +1962,7 @@
       ta.select();
       try {
         document.execCommand('copy');
-        showToast('Resumen copiado al portapapeles 📋', 'success');
+        showToast('Resumen y desglose BCV copiados 📋', 'success');
       } catch {
         showToast('No se pudo copiar', 'error');
       }
@@ -2266,7 +2331,7 @@
     }
 
     function exportCatalogJSON() {
-      const blob = new Blob([JSON.stringify({ store: 'ANYER Boutique', products, customCategories, bcvRate }, null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify({ store: 'ANYER Boutique', products, customCategories, bcvRate, bcvDate }, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -2296,8 +2361,12 @@
           if (data.bcvRate && !isNaN(data.bcvRate)) {
             bcvRate = parseFloat(data.bcvRate);
             localStorage.setItem('anyer_bcv_rate', bcvRate);
-            updateBcvDisplay();
           }
+          if (data.bcvDate) {
+            bcvDate = data.bcvDate;
+            localStorage.setItem('anyer_bcv_date', bcvDate);
+          }
+          updateBcvDisplay();
           updateAdminStats();
           renderInventoryTable();
           renderShop();

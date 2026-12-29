@@ -649,8 +649,11 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label class="block text-xs font-semibold text-[#14294A] mb-1">Número de Teléfono (Pago Móvil y WhatsApp)</label>
-                <input id="payPhone" type="text" placeholder="Ej. 0412-1234567" class="w-full bg-[#F6F7FA] border border-[#E5E9F0] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-[#14294A] outline-none focus:border-[#F4511E] focus:bg-white" />
-                <p class="text-[11px] text-[#5B6B82] mt-1">Se usa automáticamente para recibir los pedidos por WhatsApp.</p>
+                <input id="payPhone" type="tel" oninput="updatePayPhonePreview()" placeholder="Ej. 0412-1234567 o +58 412-1234567" class="w-full bg-[#F6F7FA] border border-[#E5E9F0] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-[#14294A] outline-none focus:border-[#F4511E] focus:bg-white" />
+                <div class="flex flex-wrap items-center justify-between gap-2 mt-1">
+                  <p id="payPhoneWaPreview" class="text-[11px] text-[#5B6B82] tabular-nums">Se usa automáticamente para los pedidos por WhatsApp.</p>
+                  <button type="button" onclick="testPaymentWhatsapp()" class="text-[11px] font-semibold text-[#128C7E] hover:underline whitespace-nowrap">Probar en WhatsApp</button>
+                </div>
               </div>
               <div>
                 <label class="block text-xs font-semibold text-[#14294A] mb-1">Cédula o RIF</label>
@@ -894,6 +897,7 @@
             <option value="Efectivo Divisas">Efectivo Divisas ($)</option>
             <option value="Binance Pay">Binance Pay (USDT)</option>
           </select>
+          <p id="cartWhatsappTarget" class="text-[11px] text-[#5B6B82] tabular-nums"></p>
         </div>
 
         <div class="grid grid-cols-2 gap-2 pt-1">
@@ -1379,20 +1383,68 @@
     }
 
     function formatWhatsappNumber(rawPhone) {
-      const digits = String(rawPhone || '').replace(/\D/g, '');
+      let digits = String(rawPhone || '').replace(/\D/g, '');
       if (!digits || digits.length < 10) return '';
+
+      // Quitar prefijo internacional 00 (ej. 00584121234567 -> 584121234567)
+      if (digits.startsWith('00')) {
+        digits = digits.slice(2);
+      }
+
+      // Corregir formato venezolano con código de país + cero local (ej. +58 0412-1234567 -> 584121234567)
+      if (digits.startsWith('580') && digits.length >= 12) {
+        digits = '58' + digits.slice(3);
+      }
+
+      // Formato local venezolano con cero inicial (ej. 0412-1234567 -> 584121234567)
       if (digits.startsWith('0')) {
         return '58' + digits.slice(1);
       }
-      if (digits.length === 10 && (digits.startsWith('4') || digits.startsWith('2'))) {
+
+      // Formato local venezolano de 10 dígitos sin cero (ej. 4121234567 -> 584121234567)
+      if (digits.length === 10 && /^(412|414|416|422|424|426|2\d\d)/.test(digits)) {
         return '58' + digits;
       }
+
       return digits;
+    }
+
+    function buildWhatsappUrl(waNumber, text = '') {
+      const base = `https://api.whatsapp.com/send?phone=${encodeURIComponent(waNumber)}`;
+      return text ? `${base}&text=${encodeURIComponent(text)}` : base;
     }
 
     function getStoreWhatsappNumber() {
       const cfg = getPaymentConfig();
       return formatWhatsappNumber(cfg && cfg.phone ? cfg.phone : '');
+    }
+
+    function updatePayPhonePreview() {
+      const preview = document.getElementById('payPhoneWaPreview');
+      const input = document.getElementById('payPhone');
+      if (!preview || !input) return;
+      const raw = input.value.trim();
+      const formatted = formatWhatsappNumber(raw);
+      if (!raw) {
+        preview.textContent = 'Se usa automáticamente para los pedidos por WhatsApp.';
+        preview.className = 'text-[11px] text-[#5B6B82] tabular-nums';
+      } else if (!formatted) {
+        preview.textContent = 'Número incompleto. Ejemplo válido: 0412-1234567 o +58 412-1234567.';
+        preview.className = 'text-[11px] text-red-600 font-medium tabular-nums';
+      } else {
+        preview.textContent = `WhatsApp detectado: +${formatted}`;
+        preview.className = 'text-[11px] text-emerald-700 font-semibold tabular-nums';
+      }
+    }
+
+    function testPaymentWhatsapp() {
+      const input = document.getElementById('payPhone');
+      const candidate = input && input.value.trim() ? formatWhatsappNumber(input.value.trim()) : getStoreWhatsappNumber();
+      if (!candidate) {
+        showToast('Escribe primero un número de teléfono válido.', 'error');
+        return;
+      }
+      window.open(buildWhatsappUrl(candidate, 'Prueba de enlace WhatsApp de ANYER Tu Tienda Online.'), '_blank', 'noopener,noreferrer');
     }
 
     function openStoreWhatsapp(e, customText = '') {
@@ -1402,20 +1454,26 @@
         showToast('Configura el número de teléfono en Datos de Pago para usar WhatsApp.', 'error');
         return;
       }
-      const query = customText ? `?text=${encodeURIComponent(customText)}` : '';
-      window.open(`https://wa.me/${waNumber}${query}`, '_blank');
+      window.open(buildWhatsappUrl(waNumber, customText), '_blank', 'noopener,noreferrer');
     }
 
     function handleSavePaymentConfig(e) {
       e.preventDefault();
+      const rawPhone = document.getElementById('payPhone').value.trim();
+      const waNumber = formatWhatsappNumber(rawPhone);
+      if (rawPhone && !waNumber) {
+        showToast('Verifica el número de teléfono (ej. 0412-1234567).', 'error');
+        return;
+      }
       const cfg = {
         bank: document.getElementById('payBank').value.trim(),
-        phone: document.getElementById('payPhone').value.trim(),
+        phone: rawPhone,
         rif: document.getElementById('payRif').value.trim(),
         beneficiary: document.getElementById('payBeneficiary').value.trim()
       };
       localStorage.setItem('anyer_payment_config', JSON.stringify(cfg));
-      showToast('Datos de pago actualizados correctamente', 'success');
+      updatePayPhonePreview();
+      showToast(waNumber ? `Datos guardados. WhatsApp: +${waNumber}` : 'Datos de pago actualizados correctamente', 'success');
     }
 
     function loadPaymentSettingsForm() {
@@ -1428,6 +1486,7 @@
       if (payPhone) payPhone.value = cfg.phone || '';
       if (payRif) payRif.value = cfg.rif || '';
       if (payBeneficiary) payBeneficiary.value = cfg.beneficiary || '';
+      updatePayPhonePreview();
       updateBcvDisplay();
     }
 
@@ -2502,6 +2561,18 @@
       if (bRate) bRate.textContent = bcvRate.toFixed(2);
       if (bDate) bDate.textContent = bcvDate;
 
+      const waTargetEl = document.getElementById('cartWhatsappTarget');
+      if (waTargetEl) {
+        const waNum = getStoreWhatsappNumber();
+        if (waNum) {
+          waTargetEl.textContent = `Se enviará al WhatsApp: +${waNum}`;
+          waTargetEl.className = 'text-[11px] text-[#5B6B82] tabular-nums';
+        } else {
+          waTargetEl.textContent = 'Aún no has configurado un número en Datos de Pago (Admin).';
+          waTargetEl.className = 'text-[11px] text-red-600 font-medium tabular-nums';
+        }
+      }
+
       const cSub = document.getElementById('cartSubtotal');
       const cSubBs = document.getElementById('cartSubtotalBs');
       const cTot = document.getElementById('cartTotal');
@@ -2612,7 +2683,7 @@
         return;
       }
       const msg = buildOrderSummaryText();
-      window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(msg)}`, '_blank');
+      window.open(buildWhatsappUrl(waNumber, msg), '_blank', 'noopener,noreferrer');
     }
 
     function copyOrderSummary() {

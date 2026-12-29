@@ -648,12 +648,8 @@
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label class="block text-xs font-semibold text-[#14294A] mb-1">Número de Teléfono (Pago Móvil y WhatsApp)</label>
-                <input id="payPhone" type="tel" oninput="updatePayPhonePreview()" placeholder="Ej. 0412-1234567 o +58 412-1234567" class="w-full bg-[#F6F7FA] border border-[#E5E9F0] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-[#14294A] outline-none focus:border-[#F4511E] focus:bg-white" />
-                <div class="flex flex-wrap items-center justify-between gap-2 mt-1">
-                  <p id="payPhoneWaPreview" class="text-[11px] text-[#5B6B82] tabular-nums">Se usa automáticamente para los pedidos por WhatsApp.</p>
-                  <button type="button" onclick="testPaymentWhatsapp()" class="text-[11px] font-semibold text-[#128C7E] hover:underline whitespace-nowrap">Probar en WhatsApp</button>
-                </div>
+                <label class="block text-xs font-semibold text-[#14294A] mb-1">Número de Teléfono (Pago Móvil)</label>
+                <input id="payPhone" type="tel" oninput="updatePayPhonePreview()" placeholder="Ej. 0412-1234567" class="w-full bg-[#F6F7FA] border border-[#E5E9F0] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-[#14294A] outline-none focus:border-[#F4511E] focus:bg-white" />
               </div>
               <div>
                 <label class="block text-xs font-semibold text-[#14294A] mb-1">Cédula o RIF</label>
@@ -663,6 +659,14 @@
             <div>
               <label class="block text-xs font-semibold text-[#14294A] mb-1">Nombre del Titular / Beneficiario</label>
               <input id="payBeneficiary" type="text" placeholder="ANYER TU TIENDA ONLINE" class="w-full bg-[#F6F7FA] border border-[#E5E9F0] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-[#14294A] outline-none focus:border-[#F4511E] focus:bg-white" />
+            </div>
+            <div class="pt-3 border-t border-[#E5E9F0]">
+              <label class="block text-xs font-semibold text-[#14294A] mb-1">Número de WhatsApp para Confirmar Pedidos *</label>
+              <input id="payWhatsapp" type="tel" oninput="updatePayPhonePreview()" placeholder="Ej. 0412-1234567 o +58 412-1234567" class="w-full bg-[#F6F7FA] border border-[#E5E9F0] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-[#14294A] outline-none focus:border-[#F4511E] focus:bg-white" />
+              <div class="flex flex-wrap items-center justify-between gap-2 mt-1.5">
+                <p id="payPhoneWaPreview" class="text-[11px] text-[#5B6B82] tabular-nums">A este número se enviarán los datos para confirmar cada pedido.</p>
+                <button type="button" onclick="testPaymentWhatsapp()" class="text-[11px] font-semibold text-[#128C7E] hover:underline whitespace-nowrap">Probar en WhatsApp</button>
+              </div>
             </div>
             <div class="pt-2">
               <button type="submit" class="px-6 py-2.5 rounded-xl bg-[#F4511E] hover:bg-[#DC4314] text-white text-xs font-bold tracking-wide uppercase">
@@ -1377,6 +1381,7 @@
       return {
         bank: 'Banco Banesco (0134)',
         phone: '',
+        whatsapp: '',
         rif: 'J-12345678-9',
         beneficiary: 'ANYER TU TIENDA ONLINE'
       };
@@ -1416,32 +1421,40 @@
 
     function getStoreWhatsappNumber() {
       const cfg = getPaymentConfig();
-      return formatWhatsappNumber(cfg && cfg.phone ? cfg.phone : '');
+      const raw = (cfg && cfg.whatsapp) ? cfg.whatsapp : (cfg && cfg.phone ? cfg.phone : '');
+      return formatWhatsappNumber(raw);
     }
 
     function updatePayPhonePreview() {
       const preview = document.getElementById('payPhoneWaPreview');
-      const input = document.getElementById('payPhone');
-      if (!preview || !input) return;
-      const raw = input.value.trim();
-      const formatted = formatWhatsappNumber(raw);
-      if (!raw) {
-        preview.textContent = 'Se usa automáticamente para los pedidos por WhatsApp.';
+      const waInput = document.getElementById('payWhatsapp');
+      const phoneInput = document.getElementById('payPhone');
+      if (!preview) return;
+      const rawWa = waInput ? waInput.value.trim() : '';
+      const rawPhone = phoneInput ? phoneInput.value.trim() : '';
+      const rawToUse = rawWa || rawPhone;
+      const formatted = formatWhatsappNumber(rawToUse);
+      if (!rawToUse) {
+        preview.textContent = 'A este número se enviarán los datos para confirmar cada pedido.';
         preview.className = 'text-[11px] text-[#5B6B82] tabular-nums';
       } else if (!formatted) {
         preview.textContent = 'Número incompleto. Ejemplo válido: 0412-1234567 o +58 412-1234567.';
         preview.className = 'text-[11px] text-red-600 font-medium tabular-nums';
       } else {
-        preview.textContent = `WhatsApp detectado: +${formatted}`;
+        preview.textContent = rawWa
+          ? `WhatsApp para pedidos detectado: +${formatted}`
+          : `Si lo dejas vacío, se usará el de Pago Móvil: +${formatted}`;
         preview.className = 'text-[11px] text-emerald-700 font-semibold tabular-nums';
       }
     }
 
     function testPaymentWhatsapp() {
-      const input = document.getElementById('payPhone');
-      const candidate = input && input.value.trim() ? formatWhatsappNumber(input.value.trim()) : getStoreWhatsappNumber();
+      const waInput = document.getElementById('payWhatsapp');
+      const phoneInput = document.getElementById('payPhone');
+      const rawCandidate = (waInput && waInput.value.trim()) || (phoneInput && phoneInput.value.trim()) || '';
+      const candidate = rawCandidate ? formatWhatsappNumber(rawCandidate) : getStoreWhatsappNumber();
       if (!candidate) {
-        showToast('Escribe primero un número de teléfono válido.', 'error');
+        showToast('Escribe primero un número de WhatsApp válido.', 'error');
         return;
       }
       window.open(buildWhatsappUrl(candidate, 'Prueba de enlace WhatsApp de ANYER Tu Tienda Online.'), '_blank', 'noopener,noreferrer');
@@ -1451,7 +1464,7 @@
       if (e) e.preventDefault();
       const waNumber = getStoreWhatsappNumber();
       if (!waNumber) {
-        showToast('Configura el número de teléfono en Datos de Pago para usar WhatsApp.', 'error');
+        showToast('Configura el número de WhatsApp en Datos de Pago.', 'error');
         return;
       }
       window.open(buildWhatsappUrl(waNumber, customText), '_blank', 'noopener,noreferrer');
@@ -1460,30 +1473,34 @@
     function handleSavePaymentConfig(e) {
       e.preventDefault();
       const rawPhone = document.getElementById('payPhone').value.trim();
-      const waNumber = formatWhatsappNumber(rawPhone);
-      if (rawPhone && !waNumber) {
-        showToast('Verifica el número de teléfono (ej. 0412-1234567).', 'error');
+      const rawWhatsapp = document.getElementById('payWhatsapp').value.trim();
+      const waCheck = rawWhatsapp ? formatWhatsappNumber(rawWhatsapp) : formatWhatsappNumber(rawPhone);
+      if (rawWhatsapp && !formatWhatsappNumber(rawWhatsapp)) {
+        showToast('Verifica el número de WhatsApp para pedidos (ej. 0412-1234567).', 'error');
         return;
       }
       const cfg = {
         bank: document.getElementById('payBank').value.trim(),
         phone: rawPhone,
+        whatsapp: rawWhatsapp,
         rif: document.getElementById('payRif').value.trim(),
         beneficiary: document.getElementById('payBeneficiary').value.trim()
       };
       localStorage.setItem('anyer_payment_config', JSON.stringify(cfg));
       updatePayPhonePreview();
-      showToast(waNumber ? `Datos guardados. WhatsApp: +${waNumber}` : 'Datos de pago actualizados correctamente', 'success');
+      showToast(waCheck ? `Datos guardados. Pedidos a: +${waCheck}` : 'Datos de pago actualizados correctamente', 'success');
     }
 
     function loadPaymentSettingsForm() {
       const cfg = getPaymentConfig();
       const payBank = document.getElementById('payBank');
       const payPhone = document.getElementById('payPhone');
+      const payWhatsapp = document.getElementById('payWhatsapp');
       const payRif = document.getElementById('payRif');
       const payBeneficiary = document.getElementById('payBeneficiary');
       if (payBank) payBank.value = cfg.bank || '';
       if (payPhone) payPhone.value = cfg.phone || '';
+      if (payWhatsapp) payWhatsapp.value = cfg.whatsapp || '';
       if (payRif) payRif.value = cfg.rif || '';
       if (payBeneficiary) payBeneficiary.value = cfg.beneficiary || '';
       updatePayPhonePreview();

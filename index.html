@@ -318,7 +318,7 @@
             </span>
             Panel de Administración · ANYER
           </h2>
-          <p class="text-xs text-[#5B6B82] mt-0.5">Gestión de inventario, categorías, tasa BCV oficial y seguridad.</p>
+          <p class="text-xs text-[#5B6B82] mt-0.5">Gestión de inventario, ventas, estadísticas, categorías, tasa BCV y seguridad.</p>
         </div>
         <div class="flex items-center gap-2 flex-wrap">
           <button
@@ -344,11 +344,16 @@
           <i data-lucide="plus-circle" class="w-4 h-4 text-[#F4511E]"></i>
           <span id="tabUploadLabel">Nuevo Artículo</span>
         </button>
-        <button onclick="switchAdminTab('inventory')" id="tabInventoryBtn" class="pb-3 border-b-2 border-transparent text-[#5B6B82] hover:text-[#14294A] flex items-center gap-2 shrink-0">
+        <button onclick="switchAdminTab('inventory')" id="tabInventoryBtn" class="pb-3 border-b-2 border-transparent text-[#5B6B82] hover:text-[#14294A] flex items-center gap-2 shrink-0 whitespace-nowrap">
           <i data-lucide="package" class="w-4 h-4"></i>
           Inventario (<span id="invTabCount">0</span>)
         </button>
-        <button onclick="switchAdminTab('categories')" id="tabCategoriesBtn" class="pb-3 border-b-2 border-transparent text-[#5B6B82] hover:text-[#14294A] flex items-center gap-2 shrink-0">
+        <button onclick="switchAdminTab('sales')" id="tabSalesBtn" class="pb-3 border-b-2 border-transparent text-[#5B6B82] hover:text-[#14294A] flex items-center gap-2 shrink-0 whitespace-nowrap">
+          <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+          <span>Estadísticas</span>
+          <span id="salesPendingTabCount" class="hidden text-[11px] font-bold text-[#F4511E] tabular-nums"></span>
+        </button>
+        <button onclick="switchAdminTab('categories')" id="tabCategoriesBtn" class="pb-3 border-b-2 border-transparent text-[#5B6B82] hover:text-[#14294A] flex items-center gap-2 shrink-0 whitespace-nowrap">
           <i data-lucide="tags" class="w-4 h-4"></i>
           Categorías
         </button>
@@ -715,6 +720,255 @@
           </div>
           <div id="categoriesListContainer" class="space-y-2">
             <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- PESTAÑA: ESTADÍSTICAS Y REGISTRO DE VENTAS -->
+      <div id="adminTabSales" class="hidden space-y-6">
+        <!-- Encabezado y controles -->
+        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-[#E5E9F0] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <h3 class="text-lg font-bold text-[#14294A]">Estadísticas de Ventas</h3>
+            <p class="text-xs text-[#5B6B82] mt-0.5">Control de ventas efectivas, rechazadas, pendientes y productos más vendidos.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- Selector de período -->
+            <div class="inline-flex items-center gap-1 p-1 bg-[#F2F4F8] rounded-xl" role="tablist" aria-label="Período de estadísticas">
+              <button type="button" onclick="setSalesRange('all')" data-sales-range="all" class="sales-range-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-white text-[#14294A] shadow-xs transition-colors whitespace-nowrap shrink-0">Todo</button>
+              <button type="button" onclick="setSalesRange('today')" data-sales-range="today" class="sales-range-btn px-3 py-1.5 text-xs font-semibold rounded-lg text-[#5B6B82] hover:text-[#14294A] transition-colors whitespace-nowrap shrink-0">Hoy</button>
+              <button type="button" onclick="setSalesRange('7d')" data-sales-range="7d" class="sales-range-btn px-3 py-1.5 text-xs font-semibold rounded-lg text-[#5B6B82] hover:text-[#14294A] transition-colors whitespace-nowrap shrink-0">7 días</button>
+              <button type="button" onclick="setSalesRange('30d')" data-sales-range="30d" class="sales-range-btn px-3 py-1.5 text-xs font-semibold rounded-lg text-[#5B6B82] hover:text-[#14294A] transition-colors whitespace-nowrap shrink-0">30 días</button>
+            </div>
+            <button
+              type="button"
+              onclick="toggleManualSaleForm()"
+              id="toggleManualSaleBtn"
+              class="px-4 py-2 rounded-xl bg-[#F4511E] hover:bg-[#D84315] text-white text-xs font-semibold flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0"
+            >
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+              <span>Registrar venta</span>
+            </button>
+            <button
+              type="button"
+              onclick="exportSalesCSV()"
+              class="px-4 py-2 rounded-xl border border-[#E5E9F0] hover:bg-[#F2F4F8] text-[#14294A] text-xs font-semibold flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0"
+            >
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              <span>Exportar CSV</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Formulario desplegable: Registrar Venta Manual -->
+        <div id="manualSalePanel" class="hidden bg-white rounded-2xl p-5 sm:p-6 border border-[#E5E9F0]">
+          <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#E5E9F0]">
+            <div>
+              <h4 class="text-sm font-bold text-[#14294A]">Registrar Venta o Pedido Manual</h4>
+              <p class="text-xs text-[#5B6B82] mt-0.5">Al guardar como efectiva se actualiza automáticamente el stock y las unidades vendidas del producto.</p>
+            </div>
+            <button type="button" onclick="toggleManualSaleForm(false)" class="text-xs font-semibold text-[#5B6B82] hover:text-[#14294A] whitespace-nowrap">Cerrar</button>
+          </div>
+          <form id="manualSaleForm" onsubmit="handleCreateManualSale(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4">
+            <div class="lg:col-span-4">
+              <label for="saleProductSelect" class="block text-xs font-semibold text-[#14294A] mb-1">Producto del catálogo</label>
+              <select id="saleProductSelect" onchange="handleSaleProductChange()" class="w-full bg-[#F6F7FA] border border-[#E5E9F0] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-[#14294A] outline-none focus:border-[#F4511E] focus:bg-white">
+                <option value="">Selecciona un producto...</option>
+              </select>
+            </div>
+            <div id="saleCustomTitleWrap" class="hidden lg:col-span-4">
+              <label for="saleCustomTitle" class="block text-xs font-semibold text-[#14294A] mb-1">Nombre del producto</label>
+              <input id="saleCustomTitle" type="text" placeholder="Ej. Producto vendido en tienda" class="w-full bg-[#F6F7FA] border border-[#E5E9F0] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-[#14294A] outline-none focus:border-[#F4511E] focus:bg-white" />
+            </div>
+            <div class="lg:col-span-2">
+              <label for="saleQtyInput" class="block text-xs font-semibold text-[#14294A] mb-1">Cantidad</label>
+              <input id="saleQtyInput" type="number" min="1" step="1" value="1" required class="w-full bg-[#F6F7FA] border border-[#E5E9F0] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-[#14294A] outline-none focus:border-[#F4511E] focus:bg-white tabular-nums" />
+            </div>
+            <div class="lg:col-span-2">
+              <label for="saleUnitPriceInput" class="block text-xs font-semibold text-[#14294A] mb-1">Precio unitario ($)</label>
+              <input id="saleUnitPriceInput" type="number" min="0.01" step="0.01" required placeholder="0.00" class="w-full bg-[#F6F7FA] border border-[#E5E9F0] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-[#14294A] outline-none focus:border-[#F4511E] focus:bg-white tabular-nums" />
+            </div>
+            <div class="lg:col-span-2">
+              <label for="saleStatusSelect" class="block text-xs font-semibold text-[#14294A] mb-1">Estado</label>
+              <select id="saleStatusSelect" class="w-full bg-[#F6F7FA] border border-[#E5E9F0] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-[#14294A] outline-none focus:border-[#F4511E] focus:bg-white">
+                <option value="efectiva">Efectiva</option>
+                <option value="rechazada">Rechazada</option>
+                <option value="pendiente">Pendiente</option>
+              </select>
+            </div>
+            <div class="lg:col-span-2">
+              <label for="saleVariantInput" class="block text-xs font-semibold text-[#14294A] mb-1">Variante (opcional)</label>
+              <input id="saleVariantInput" type="text" placeholder="Color / Talla" class="w-full bg-[#F6F7FA] border border-[#E5E9F0] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-[#14294A] outline-none focus:border-[#F4511E] focus:bg-white" />
+            </div>
+            <div class="lg:col-span-3">
+              <label for="saleCustomerName" class="block text-xs font-semibold text-[#14294A] mb-1">Cliente</label>
+              <input id="saleCustomerName" type="text" required placeholder="Nombre del cliente" class="w-full bg-[#F6F7FA] border border-[#E5E9F0] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-[#14294A] outline-none focus:border-[#F4511E] focus:bg-white" />
+            </div>
+            <div class="lg:col-span-3">
+              <label for="saleCustomerPhone" class="block text-xs font-semibold text-[#14294A] mb-1">Teléfono (opcional)</label>
+              <input id="saleCustomerPhone" type="tel" placeholder="Ej. 0412-5551234" class="w-full bg-[#F6F7FA] border border-[#E5E9F0] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-[#14294A] outline-none focus:border-[#F4511E] focus:bg-white" />
+            </div>
+            <div class="lg:col-span-3">
+              <label for="salePaymentMethod" class="block text-xs font-semibold text-[#14294A] mb-1">Método de pago</label>
+              <select id="salePaymentMethod" class="w-full bg-[#F6F7FA] border border-[#E5E9F0] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-[#14294A] outline-none focus:border-[#F4511E] focus:bg-white">
+                <option value="Pago Móvil (Bs. a Tasa BCV)">Pago Móvil (Bs. a Tasa BCV)</option>
+                <option value="Transferencia Bancaria (Bs. a Tasa BCV)">Transferencia Bancaria (Bs.)</option>
+                <option value="Efectivo USD">Efectivo USD</option>
+                <option value="Zelle">Zelle</option>
+                <option value="Binance Pay">Binance Pay</option>
+              </select>
+            </div>
+            <div class="lg:col-span-3">
+              <label for="saleNotesInput" class="block text-xs font-semibold text-[#14294A] mb-1">Nota (opcional)</label>
+              <input id="saleNotesInput" type="text" placeholder="Ej. Referencia o motivo de rechazo" class="w-full bg-[#F6F7FA] border border-[#E5E9F0] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-[#14294A] outline-none focus:border-[#F4511E] focus:bg-white" />
+            </div>
+            <div class="lg:col-span-12 flex items-center justify-end gap-2 pt-1">
+              <button type="button" onclick="toggleManualSaleForm(false)" class="px-4 py-2 rounded-xl border border-[#E5E9F0] hover:bg-[#F2F4F8] text-xs font-semibold text-[#5B6B82]">Cancelar</button>
+              <button type="submit" class="px-5 py-2 rounded-xl bg-[#14294A] hover:bg-[#0E1E36] text-white text-xs font-semibold">Guardar registro</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- 4 KPIs Principales -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white rounded-2xl p-5 border border-[#E5E9F0]">
+            <p class="text-xs font-medium text-[#5B6B82]">Ingresos efectivos</p>
+            <p id="statSalesRevenueUsd" class="text-2xl font-bold text-[#14294A] mt-1 tabular-nums">$0.00</p>
+            <p id="statSalesRevenueBs" class="text-xs text-[#F4511E] font-semibold mt-1 tabular-nums">Bs. 0,00</p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-[#E5E9F0]">
+            <p class="text-xs font-medium text-[#5B6B82]">Ventas efectivas</p>
+            <p id="statSalesEffectiveCount" class="text-2xl font-bold text-[#14294A] mt-1 tabular-nums">0</p>
+            <p id="statSalesConversion" class="text-xs text-[#16A34A] font-medium mt-1 tabular-nums">Efectividad: 0%</p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-[#E5E9F0]">
+            <p class="text-xs font-medium text-[#5B6B82]">Ventas rechazadas</p>
+            <p id="statSalesRejectedCount" class="text-2xl font-bold text-[#14294A] mt-1 tabular-nums">0</p>
+            <p id="statSalesRejectedUsd" class="text-xs text-[#DC2626] font-medium mt-1 tabular-nums">$0.00 no concretados</p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-[#E5E9F0]">
+            <p class="text-xs font-medium text-[#5B6B82]">Por confirmar</p>
+            <p id="statSalesPendingCount" class="text-2xl font-bold text-[#14294A] mt-1 tabular-nums">0</p>
+            <p id="statSalesPendingUsd" class="text-xs text-[#D97706] font-medium mt-1 tabular-nums">$0.00 en seguimiento</p>
+          </div>
+        </div>
+
+        <!-- Analítica: Productos más vendidos + Resumen y actividad reciente -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <!-- Productos más vendidos (7 cols) -->
+          <div class="lg:col-span-7 bg-white rounded-2xl p-5 sm:p-6 border border-[#E5E9F0] flex flex-col">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#E5E9F0]">
+              <div>
+                <h4 class="text-base font-bold text-[#14294A]">Productos más vendidos</h4>
+                <p id="topProductsSubtitle" class="text-xs text-[#5B6B82] mt-0.5">Unidades e ingresos de ventas efectivas en el período.</p>
+              </div>
+              <div class="inline-flex items-center gap-1 p-1 bg-[#F2F4F8] rounded-xl self-start sm:self-auto" role="tablist" aria-label="Fuente de ranking">
+                <button type="button" onclick="setTopProductsSource('orders')" data-top-src="orders" class="top-src-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-white text-[#14294A] shadow-xs transition-colors whitespace-nowrap shrink-0">Ventas efectivas</button>
+                <button type="button" onclick="setTopProductsSource('catalog')" data-top-src="catalog" class="top-src-btn px-3 py-1.5 text-xs font-semibold rounded-lg text-[#5B6B82] hover:text-[#14294A] transition-colors whitespace-nowrap shrink-0">Histórico catálogo</button>
+              </div>
+            </div>
+            <div id="topProductsContainer" class="divide-y divide-[#EEF2F7] mt-2 flex-1">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+
+          <!-- Rendimiento y gráfico últimos 7 días (5 cols) -->
+          <div class="lg:col-span-5 bg-white rounded-2xl p-5 sm:p-6 border border-[#E5E9F0] flex flex-col">
+            <div class="pb-4 border-b border-[#E5E9F0]">
+              <h4 class="text-base font-bold text-[#14294A]">Actividad y rendimiento</h4>
+              <p class="text-xs text-[#5B6B82] mt-0.5">Comparativa de ventas efectivas y rechazadas.</p>
+            </div>
+
+            <!-- Gráfico de barras SVG últimos 7 días -->
+            <div class="mt-4">
+              <div class="flex items-center justify-between text-xs text-[#5B6B82] mb-2">
+                <span class="font-semibold text-[#14294A]">Últimos 7 días</span>
+                <span class="tabular-nums">Efectivas vs. Rechazadas</span>
+              </div>
+              <div id="salesWeeklyChart" class="w-full">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+
+            <!-- Distribución por estado -->
+            <div class="mt-5 pt-4 border-t border-[#EEF2F7] space-y-2.5">
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-[#5B6B82]">Distribución de pedidos</span>
+                <span id="salesTotalCountLabel" class="font-semibold text-[#14294A] tabular-nums">0 registros</span>
+              </div>
+              <div id="salesStatusBar" class="w-full h-2.5 rounded-full bg-[#EEF2F7] overflow-hidden flex">
+                <!-- Rendered by JS -->
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#5B6B82] tabular-nums">
+                <span id="salesDistEffective">Efectivas: 0</span>
+                <span id="salesDistPending">Pendientes: 0</span>
+                <span id="salesDistRejected">Rechazadas: 0</span>
+              </div>
+            </div>
+
+            <!-- Métricas clave -->
+            <dl class="mt-5 pt-4 border-t border-[#EEF2F7] divide-y divide-[#EEF2F7] text-xs">
+              <div class="py-2 flex items-center justify-between">
+                <dt class="text-[#5B6B82]">Ticket promedio (efectivas)</dt>
+                <dd id="statAvgTicket" class="font-bold text-[#14294A] tabular-nums">$0.00</dd>
+              </div>
+              <div class="py-2 flex items-center justify-between">
+                <dt class="text-[#5B6B82]">Unidades vendidas (efectivas)</dt>
+                <dd id="statUnitsSold" class="font-bold text-[#14294A] tabular-nums">0 uds.</dd>
+              </div>
+              <div class="py-2 flex items-center justify-between gap-3">
+                <dt class="text-[#5B6B82] shrink-0">Método de pago principal</dt>
+                <dd id="statTopPayment" class="font-semibold text-[#14294A] text-right truncate">—</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+
+        <!-- Tabla Registro de Ventas -->
+        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-[#E5E9F0] space-y-4">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div>
+              <h4 class="text-base font-bold text-[#14294A]">Registro de pedidos y ventas</h4>
+              <p class="text-xs text-[#5B6B82] mt-0.5">Los pedidos enviados por WhatsApp aparecen como pendientes para que confirmes si fueron efectivos o rechazados.</p>
+            </div>
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+              <div class="relative">
+                <input
+                  id="salesSearchInput"
+                  type="text"
+                  oninput="renderSalesTable()"
+                  placeholder="Buscar cliente, ID o producto..."
+                  class="w-full sm:w-64 bg-[#F6F7FA] border border-[#E5E9F0] rounded-xl pl-9 pr-3 py-2 text-xs text-[#14294A] outline-none focus:border-[#F4511E] focus:bg-white"
+                />
+                <i data-lucide="search" class="w-3.5 h-3.5 text-[#5B6B82] absolute left-3 top-1/2 -translate-y-1/2"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Filtros de estado -->
+          <div class="flex flex-wrap items-center gap-1 p-1 bg-[#F2F4F8] rounded-xl w-fit" role="tablist" aria-label="Filtrar ventas por estado">
+            <button type="button" onclick="setSalesStatusFilter('all')" data-sales-status="all" class="sales-status-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-white text-[#14294A] shadow-xs transition-colors whitespace-nowrap shrink-0">Todas</button>
+            <button type="button" onclick="setSalesStatusFilter('efectiva')" data-sales-status="efectiva" class="sales-status-btn px-3 py-1.5 text-xs font-semibold rounded-lg text-[#5B6B82] hover:text-[#14294A] transition-colors whitespace-nowrap shrink-0">Efectivas</button>
+            <button type="button" onclick="setSalesStatusFilter('pendiente')" data-sales-status="pendiente" class="sales-status-btn px-3 py-1.5 text-xs font-semibold rounded-lg text-[#5B6B82] hover:text-[#14294A] transition-colors whitespace-nowrap shrink-0">Pendientes</button>
+            <button type="button" onclick="setSalesStatusFilter('rechazada')" data-sales-status="rechazada" class="sales-status-btn px-3 py-1.5 text-xs font-semibold rounded-lg text-[#5B6B82] hover:text-[#14294A] transition-colors whitespace-nowrap shrink-0">Rechazadas</button>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs min-w-[780px]">
+              <thead>
+                <tr class="border-b border-[#E5E9F0] text-[#5B6B82] font-semibold">
+                  <th class="py-2.5 px-2">Pedido</th>
+                  <th class="py-2.5 px-2">Cliente</th>
+                  <th class="py-2.5 px-2">Productos</th>
+                  <th class="py-2.5 px-2 text-right">Total</th>
+                  <th class="py-2.5 px-2">Estado</th>
+                  <th class="py-2.5 px-2 text-right">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="salesTableBody" class="divide-y divide-[#EEF2F7]">
+                <!-- Rendered by JS -->
+              </tbody>
+            </table>
           </div>
         </div>
       </div>
@@ -1154,6 +1408,10 @@
     let products = [];
     let cart = [];
     let favorites = [];
+    let salesLog = [];
+    let salesRangeFilter = 'all';
+    let salesStatusFilter = 'all';
+    let topProductsSource = 'orders';
     let currentSubCategory = 'Todos';
     let currentSearch = '';
     let currentSort = 'featured';
@@ -1236,6 +1494,10 @@
         const savedFav = localStorage.getItem('anyer_boutique_fav_v2');
         favorites = savedFav ? JSON.parse(savedFav) : [];
 
+        const savedSales = localStorage.getItem('anyer_sales_log_v1');
+        salesLog = savedSales ? JSON.parse(savedSales) : [];
+        if (!Array.isArray(salesLog)) salesLog = [];
+
         const savedBcv = localStorage.getItem('anyer_bcv_rate');
         if (savedBcv) bcvRate = parseFloat(savedBcv) || 36.50;
 
@@ -1248,6 +1510,7 @@
         activeCategories = INITIAL_CATEGORIES.map(c => ({ ...c }));
         rebuildCategoryGroups();
         products = [...SAMPLE_PRODUCTS];
+        salesLog = [];
       }
       checkBcvExpiration();
     }
@@ -1266,6 +1529,10 @@
 
     function saveFavorites() {
       localStorage.setItem('anyer_boutique_fav_v2', JSON.stringify(favorites));
+    }
+
+    function saveSalesLog() {
+      localStorage.setItem('anyer_sales_log_v1', JSON.stringify(salesLog));
     }
 
     function checkBcvExpiration() {
@@ -1530,6 +1797,7 @@
         if (adminView) adminView.classList.remove('hidden');
         updateAdminStats();
         renderInventoryTable();
+        renderSalesDashboard();
         renderCategoriesList();
         populateCategorySelect();
         loadPaymentSettingsForm();
@@ -1542,6 +1810,7 @@
       const tabs = [
         { key: 'upload', panel: 'adminTabUpload', btn: 'tabUploadBtn' },
         { key: 'inventory', panel: 'adminTabInventory', btn: 'tabInventoryBtn' },
+        { key: 'sales', panel: 'adminTabSales', btn: 'tabSalesBtn' },
         { key: 'categories', panel: 'adminTabCategories', btn: 'tabCategoriesBtn' },
         { key: 'payment', panel: 'adminTabPayment', btn: 'tabPaymentBtn' },
         { key: 'settings', panel: 'adminTabSettings', btn: 'tabSettingsBtn' }
@@ -1567,6 +1836,7 @@
       }
 
       if (tab === 'inventory') renderInventoryTable();
+      if (tab === 'sales') renderSalesDashboard();
       if (tab === 'categories') renderCategoriesList();
       if (tab === 'payment' || tab === 'settings') loadPaymentSettingsForm();
       lucide.createIcons();
@@ -2699,8 +2969,32 @@
         showToast('Configura el número de teléfono en Datos de Pago (Admin) antes de enviar el pedido.', 'error');
         return;
       }
+      const addr = (document.getElementById('custAddress')?.value || '').trim();
+      const payment = document.getElementById('custPayment')?.value || 'No especificado';
+      const totalUsd = cart.reduce((s, i) => s + Number(i.price) * Number(i.qty), 0);
+      recordSaleEntry({
+        status: 'pendiente',
+        source: 'whatsapp',
+        customerName: name,
+        customerPhone: phone,
+        customerAddress: addr,
+        paymentMethod: payment,
+        bcvRate,
+        bcvDate,
+        totalUsd,
+        totalBs: totalUsd * bcvRate,
+        items: cart.map(i => ({
+          productId: i.id || '',
+          title: i.title,
+          variant: i.variant || '',
+          qty: Number(i.qty) || 1,
+          unitPrice: Number(i.price) || 0
+        })),
+        notes: 'Enviado por WhatsApp'
+      });
       const msg = buildOrderSummaryText();
       window.open(buildWhatsappUrl(waNumber, msg), '_blank', 'noopener,noreferrer');
+      showToast('Pedido registrado como pendiente en Estadísticas', 'info');
     }
 
     function copyOrderSummary() {
@@ -2991,9 +3285,596 @@
       const totalEl = document.getElementById('statTotalProducts');
       const valEl = document.getElementById('statInventoryValue');
       const tabCountEl = document.getElementById('invTabCount');
+      const pendingBadge = document.getElementById('salesPendingTabCount');
       if (totalEl) totalEl.textContent = total;
       if (valEl) valEl.textContent = '$' + invValue.toLocaleString('en-US', { maximumFractionDigits: 0 });
       if (tabCountEl) tabCountEl.textContent = total;
+      if (pendingBadge) {
+        const pendingCount = salesLog.filter(s => s.status === 'pendiente').length;
+        if (pendingCount > 0) {
+          pendingBadge.textContent = `(${pendingCount})`;
+          pendingBadge.classList.remove('hidden');
+        } else {
+          pendingBadge.textContent = '';
+          pendingBadge.classList.add('hidden');
+        }
+      }
+    }
+
+    // =========================================================================
+    // MÓDULO ADMIN: ESTADÍSTICAS DE VENTAS Y REGISTRO DE PEDIDOS
+    // =========================================================================
+    function generateSaleId() {
+      const stamp = Date.now().toString(36).toUpperCase().slice(-4);
+      const rand = Math.random().toString(36).toUpperCase().slice(2, 5);
+      return `PED-${stamp}${rand}`;
+    }
+
+    function applySaleInventoryDelta(items, direction) {
+      // direction: +1 cuando pasa a efectiva (baja stock, sube vendidos)
+      // direction: -1 cuando sale de efectiva (restaura stock, baja vendidos)
+      let changed = false;
+      (items || []).forEach(item => {
+        if (!item.productId) return;
+        const p = products.find(prod => prod.id === item.productId);
+        if (!p) return;
+        const q = Number(item.qty) || 0;
+        if (q <= 0) return;
+        p.sold = Math.max(0, (Number(p.sold) || 0) + direction * q);
+        p.stock = Math.max(0, (Number(p.stock) || 0) - direction * q);
+        changed = true;
+      });
+      if (changed) {
+        saveProducts();
+        renderInventoryTable();
+        renderShop();
+      }
+    }
+
+    function recordSaleEntry(payload) {
+      const now = Date.now();
+      const totalUsd = Number(payload.totalUsd) || 0;
+      const rate = Number(payload.bcvRate) || bcvRate || 36.50;
+      const entry = {
+        id: generateSaleId(),
+        createdAt: now,
+        updatedAt: now,
+        status: ['efectiva', 'rechazada', 'pendiente'].includes(payload.status) ? payload.status : 'pendiente',
+        source: payload.source === 'manual' ? 'manual' : 'whatsapp',
+        customerName: (payload.customerName || 'Cliente').trim(),
+        customerPhone: (payload.customerPhone || '').trim(),
+        customerAddress: (payload.customerAddress || '').trim(),
+        paymentMethod: payload.paymentMethod || 'No especificado',
+        bcvRate: rate,
+        bcvDate: payload.bcvDate || bcvDate,
+        totalUsd,
+        totalBs: Number(payload.totalBs) || totalUsd * rate,
+        items: Array.isArray(payload.items) ? payload.items : [],
+        notes: (payload.notes || '').trim()
+      };
+      salesLog.unshift(entry);
+      if (entry.status === 'efectiva') {
+        applySaleInventoryDelta(entry.items, 1);
+      }
+      saveSalesLog();
+      updateAdminStats();
+      return entry;
+    }
+
+    function setSaleStatus(saleId, newStatus) {
+      const entry = salesLog.find(s => s.id === saleId);
+      if (!entry || entry.status === newStatus) return;
+      const prevStatus = entry.status;
+      if (prevStatus !== 'efectiva' && newStatus === 'efectiva') {
+        applySaleInventoryDelta(entry.items, 1);
+      } else if (prevStatus === 'efectiva' && newStatus !== 'efectiva') {
+        applySaleInventoryDelta(entry.items, -1);
+      }
+      entry.status = newStatus;
+      entry.updatedAt = Date.now();
+      saveSalesLog();
+      updateAdminStats();
+      renderSalesDashboard();
+      const label = newStatus === 'efectiva' ? 'Venta marcada como efectiva' : (newStatus === 'rechazada' ? 'Venta marcada como rechazada' : 'Pedido marcado como pendiente');
+      showToast(label, newStatus === 'efectiva' ? 'success' : 'info');
+    }
+
+    function askDeleteSale(saleId) {
+      const entry = salesLog.find(s => s.id === saleId);
+      if (!entry) return;
+      const detail = entry.status === 'efectiva'
+        ? 'Se eliminará el registro y se revertirá el descuento de stock de los artículos.'
+        : 'Esta acción eliminará permanentemente este registro del historial de ventas.';
+      openConfirmModal(`¿Eliminar ${entry.id}?`, detail, () => {
+        if (entry.status === 'efectiva') {
+          applySaleInventoryDelta(entry.items, -1);
+        }
+        salesLog = salesLog.filter(s => s.id !== saleId);
+        saveSalesLog();
+        updateAdminStats();
+        renderSalesDashboard();
+        showToast('Registro de venta eliminado', 'info');
+      });
+    }
+
+    function getFilteredSalesByRange() {
+      const now = Date.now();
+      const startOfToday = new Date();
+      startOfToday.setHours(0, 0, 0, 0);
+      return salesLog.filter(s => {
+        const ts = Number(s.createdAt) || 0;
+        if (salesRangeFilter === 'today') return ts >= startOfToday.getTime();
+        if (salesRangeFilter === '7d') return ts >= now - 7 * 24 * 60 * 60 * 1000;
+        if (salesRangeFilter === '30d') return ts >= now - 30 * 24 * 60 * 60 * 1000;
+        return true;
+      });
+    }
+
+    function setSalesRange(range) {
+      salesRangeFilter = range;
+      document.querySelectorAll('.sales-range-btn').forEach(btn => {
+        const active = btn.dataset.salesRange === range;
+        btn.classList.toggle('bg-white', active);
+        btn.classList.toggle('text-[#14294A]', active);
+        btn.classList.toggle('shadow-xs', active);
+        btn.classList.toggle('text-[#5B6B82]', !active);
+      });
+      renderSalesDashboard();
+    }
+
+    function setSalesStatusFilter(status) {
+      salesStatusFilter = status;
+      document.querySelectorAll('.sales-status-btn').forEach(btn => {
+        const active = btn.dataset.salesStatus === status;
+        btn.classList.toggle('bg-white', active);
+        btn.classList.toggle('text-[#14294A]', active);
+        btn.classList.toggle('shadow-xs', active);
+        btn.classList.toggle('text-[#5B6B82]', !active);
+      });
+      renderSalesTable();
+    }
+
+    function setTopProductsSource(src) {
+      topProductsSource = src === 'catalog' ? 'catalog' : 'orders';
+      document.querySelectorAll('.top-src-btn').forEach(btn => {
+        const active = btn.dataset.topSrc === topProductsSource;
+        btn.classList.toggle('bg-white', active);
+        btn.classList.toggle('text-[#14294A]', active);
+        btn.classList.toggle('shadow-xs', active);
+        btn.classList.toggle('text-[#5B6B82]', !active);
+      });
+      const sub = document.getElementById('topProductsSubtitle');
+      if (sub) {
+        sub.textContent = topProductsSource === 'orders'
+          ? 'Unidades e ingresos de ventas efectivas en el período.'
+          : 'Unidades acumuladas registradas en cada artículo del catálogo.';
+      }
+      renderTopProductsList(getFilteredSalesByRange());
+    }
+
+    function populateSaleProductSelect() {
+      const sel = document.getElementById('saleProductSelect');
+      if (!sel) return;
+      const current = sel.value;
+      const opts = ['<option value="">Selecciona un producto...</option>'];
+      products.forEach(p => {
+        opts.push(`<option value="${escapeHtml(p.id)}">${escapeHtml(p.title)} — $${Number(p.price).toFixed(2)} (Stock: ${Number(p.stock) || 0})</option>`);
+      });
+      opts.push('<option value="__custom__">Otro producto (escribir nombre)</option>');
+      sel.innerHTML = opts.join('');
+      if (current && Array.from(sel.options).some(o => o.value === current)) {
+        sel.value = current;
+      }
+    }
+
+    function handleSaleProductChange() {
+      const sel = document.getElementById('saleProductSelect');
+      const customWrap = document.getElementById('saleCustomTitleWrap');
+      const priceInput = document.getElementById('saleUnitPriceInput');
+      if (!sel || !customWrap) return;
+      if (sel.value === '__custom__') {
+        customWrap.classList.remove('hidden');
+        return;
+      }
+      customWrap.classList.add('hidden');
+      const prod = products.find(p => p.id === sel.value);
+      if (prod && priceInput) {
+        priceInput.value = Number(prod.price).toFixed(2);
+      }
+    }
+
+    function toggleManualSaleForm(forceOpen) {
+      const panel = document.getElementById('manualSalePanel');
+      if (!panel) return;
+      const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : panel.classList.contains('hidden');
+      if (shouldOpen) {
+        populateSaleProductSelect();
+        panel.classList.remove('hidden');
+        panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      } else {
+        panel.classList.add('hidden');
+      }
+    }
+
+    function handleCreateManualSale(e) {
+      e.preventDefault();
+      const selVal = document.getElementById('saleProductSelect').value;
+      const customTitle = (document.getElementById('saleCustomTitle').value || '').trim();
+      const qty = parseInt(document.getElementById('saleQtyInput').value, 10) || 1;
+      const unitPrice = parseFloat(document.getElementById('saleUnitPriceInput').value) || 0;
+      const status = document.getElementById('saleStatusSelect').value;
+      const variant = (document.getElementById('saleVariantInput').value || '').trim();
+      const customerName = (document.getElementById('saleCustomerName').value || '').trim();
+      const customerPhone = (document.getElementById('saleCustomerPhone').value || '').trim();
+      const paymentMethod = document.getElementById('salePaymentMethod').value;
+      const notes = (document.getElementById('saleNotesInput').value || '').trim();
+
+      let productId = '';
+      let title = '';
+      if (selVal === '__custom__') {
+        title = customTitle;
+      } else if (selVal) {
+        const prod = products.find(p => p.id === selVal);
+        if (prod) {
+          productId = prod.id;
+          title = prod.title;
+        }
+      }
+      if (!title) {
+        showToast('Selecciona un producto o escribe su nombre', 'error');
+        return;
+      }
+      if (unitPrice <= 0 || qty <= 0) {
+        showToast('Ingresa una cantidad y precio válidos', 'error');
+        return;
+      }
+      if (!customerName) {
+        showToast('Ingresa el nombre del cliente', 'error');
+        return;
+      }
+
+      const totalUsd = unitPrice * qty;
+      recordSaleEntry({
+        status,
+        source: 'manual',
+        customerName,
+        customerPhone,
+        paymentMethod,
+        bcvRate,
+        bcvDate,
+        totalUsd,
+        totalBs: totalUsd * bcvRate,
+        items: [{ productId, title, variant, qty, unitPrice }],
+        notes
+      });
+
+      document.getElementById('manualSaleForm').reset();
+      document.getElementById('saleQtyInput').value = 1;
+      document.getElementById('saleCustomTitleWrap').classList.add('hidden');
+      toggleManualSaleForm(false);
+      renderSalesDashboard();
+      showToast(status === 'efectiva' ? 'Venta efectiva registrada' : (status === 'rechazada' ? 'Venta rechazada registrada' : 'Pedido pendiente registrado'), 'success');
+    }
+
+    function renderSalesDashboard() {
+      const rangeSales = getFilteredSalesByRange();
+      const effective = rangeSales.filter(s => s.status === 'efectiva');
+      const rejected = rangeSales.filter(s => s.status === 'rechazada');
+      const pending = rangeSales.filter(s => s.status === 'pendiente');
+
+      const revUsd = effective.reduce((sum, s) => sum + (Number(s.totalUsd) || 0), 0);
+      const revBs = effective.reduce((sum, s) => sum + (Number(s.totalBs) || (Number(s.totalUsd) || 0) * bcvRate), 0);
+      const rejUsd = rejected.reduce((sum, s) => sum + (Number(s.totalUsd) || 0), 0);
+      const penUsd = pending.reduce((sum, s) => sum + (Number(s.totalUsd) || 0), 0);
+      const closed = effective.length + rejected.length;
+      const conversion = closed > 0 ? Math.round((effective.length / closed) * 100) : 0;
+      const avgTicket = effective.length > 0 ? revUsd / effective.length : 0;
+      const unitsSold = effective.reduce((sum, s) => sum + (s.items || []).reduce((a, i) => a + (Number(i.qty) || 0), 0), 0);
+
+      const paymentCounts = {};
+      effective.forEach(s => {
+        const pm = s.paymentMethod || 'Otro';
+        paymentCounts[pm] = (paymentCounts[pm] || 0) + 1;
+      });
+      const topPayment = Object.entries(paymentCounts).sort((a, b) => b[1] - a[1])[0];
+
+      const setTxt = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+
+      setTxt('statSalesRevenueUsd', `$${revUsd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`);
+      setTxt('statSalesRevenueBs', `Bs. ${revBs.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`);
+      setTxt('statSalesEffectiveCount', String(effective.length));
+      setTxt('statSalesConversion', closed > 0 ? `Efectividad: ${conversion}% (${effective.length} de ${closed} cerradas)` : 'Sin ventas cerradas aún');
+      setTxt('statSalesRejectedCount', String(rejected.length));
+      setTxt('statSalesRejectedUsd', `$${rejUsd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} no concretados`);
+      setTxt('statSalesPendingCount', String(pending.length));
+      setTxt('statSalesPendingUsd', `$${penUsd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} en seguimiento`);
+      setTxt('statAvgTicket', `$${avgTicket.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`);
+      setTxt('statUnitsSold', `${unitsSold} uds.`);
+      setTxt('statTopPayment', topPayment ? `${topPayment[0]} (${topPayment[1]})` : '—');
+      setTxt('salesTotalCountLabel', `${rangeSales.length} ${rangeSales.length === 1 ? 'registro' : 'registros'}`);
+      setTxt('salesDistEffective', `Efectivas: ${effective.length}`);
+      setTxt('salesDistPending', `Pendientes: ${pending.length}`);
+      setTxt('salesDistRejected', `Rechazadas: ${rejected.length}`);
+
+      const barEl = document.getElementById('salesStatusBar');
+      if (barEl) {
+        if (rangeSales.length === 0) {
+          barEl.innerHTML = '';
+        } else {
+          const pEff = (effective.length / rangeSales.length) * 100;
+          const pPen = (pending.length / rangeSales.length) * 100;
+          const pRej = (rejected.length / rangeSales.length) * 100;
+          barEl.innerHTML = `
+            ${pEff > 0 ? `<div class="h-full bg-[#16A34A]" style="width:${pEff}%" title="Efectivas: ${effective.length}"></div>` : ''}
+            ${pPen > 0 ? `<div class="h-full bg-[#D97706]" style="width:${pPen}%" title="Pendientes: ${pending.length}"></div>` : ''}
+            ${pRej > 0 ? `<div class="h-full bg-[#DC2626]" style="width:${pRej}%" title="Rechazadas: ${rejected.length}"></div>` : ''}
+          `;
+        }
+      }
+
+      renderSalesWeeklyChart();
+      renderTopProductsList(rangeSales);
+      renderSalesTable();
+      populateSaleProductSelect();
+    }
+
+    function renderSalesWeeklyChart() {
+      const container = document.getElementById('salesWeeklyChart');
+      if (!container) return;
+
+      const days = [];
+      const dayNames = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date();
+        d.setHours(0, 0, 0, 0);
+        d.setDate(d.getDate() - i);
+        const start = d.getTime();
+        const end = start + 24 * 60 * 60 * 1000;
+        const effCount = salesLog.filter(s => s.status === 'efectiva' && s.createdAt >= start && s.createdAt < end).length;
+        const rejCount = salesLog.filter(s => s.status === 'rechazada' && s.createdAt >= start && s.createdAt < end).length;
+        days.push({ label: dayNames[d.getDay()], eff: effCount, rej: rejCount });
+      }
+
+      const maxVal = Math.max(1, ...days.map(d => Math.max(d.eff, d.rej)));
+      const hasAny = days.some(d => d.eff > 0 || d.rej > 0);
+      const chartHeight = 96;
+
+      const bars = days.map((d, idx) => {
+        const groupX = idx * 46 + 10;
+        const effH = Math.round((d.eff / maxVal) * chartHeight);
+        const rejH = Math.round((d.rej / maxVal) * chartHeight);
+        const effY = chartHeight - effH + 8;
+        const rejY = chartHeight - rejH + 8;
+        return `
+          <g>
+            <rect x="${groupX}" y="${effH > 0 ? effY : chartHeight + 6}" width="12" height="${effH > 0 ? effH : 2}" rx="3" fill="${effH > 0 ? '#14294A' : '#E5E9F0'}">
+              <title>${d.label}: ${d.eff} efectiva(s)</title>
+            </rect>
+            <rect x="${groupX + 15}" y="${rejH > 0 ? rejY : chartHeight + 6}" width="12" height="${rejH > 0 ? rejH : 2}" rx="3" fill="${rejH > 0 ? '#DC2626' : '#EEF2F7'}">
+              <title>${d.label}: ${d.rej} rechazada(s)</title>
+            </rect>
+            <text x="${groupX + 13.5}" y="${chartHeight + 24}" text-anchor="middle" font-size="10" fill="#5B6B82" font-family="Plus Jakarta Sans, sans-serif">${d.label}</text>
+          </g>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <svg viewBox="0 0 332 128" class="w-full h-auto" role="img" aria-label="Gráfico de ventas efectivas y rechazadas en los últimos 7 días">
+          <line x1="4" y1="${chartHeight + 8}" x2="328" y2="${chartHeight + 8}" stroke="#E5E9F0" stroke-width="1" />
+          ${bars}
+        </svg>
+        <div class="flex items-center justify-between text-[11px] text-[#5B6B82] mt-1">
+          <div class="flex items-center gap-3">
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-[#14294A] inline-block"></span>Efectivas</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-[#DC2626] inline-block"></span>Rechazadas</span>
+          </div>
+          ${!hasAny ? '<span>Sin movimientos en 7 días</span>' : `<span class="tabular-nums">Máx: ${maxVal}/día</span>`}
+        </div>
+      `;
+    }
+
+    function renderTopProductsList(rangeSales) {
+      const container = document.getElementById('topProductsContainer');
+      if (!container) return;
+
+      let rows = [];
+      if (topProductsSource === 'orders') {
+        const map = new Map();
+        (rangeSales || []).filter(s => s.status === 'efectiva').forEach(sale => {
+          (sale.items || []).forEach(item => {
+            const key = item.productId || `title:${(item.title || '').toLowerCase()}`;
+            const existing = map.get(key) || {
+              productId: item.productId || '',
+              title: item.title || 'Producto',
+              qty: 0,
+              revenue: 0
+            };
+            existing.qty += Number(item.qty) || 0;
+            existing.revenue += (Number(item.qty) || 0) * (Number(item.unitPrice) || 0);
+            map.set(key, existing);
+          });
+        });
+        rows = Array.from(map.values()).sort((a, b) => b.qty - a.qty || b.revenue - a.revenue).slice(0, 6);
+      } else {
+        rows = products
+          .filter(p => (Number(p.sold) || 0) > 0)
+          .map(p => ({
+            productId: p.id,
+            title: p.title,
+            qty: Number(p.sold) || 0,
+            revenue: (Number(p.sold) || 0) * (Number(p.price) || 0)
+          }))
+          .sort((a, b) => b.qty - a.qty || b.revenue - a.revenue)
+          .slice(0, 6);
+      }
+
+      if (rows.length === 0) {
+        container.innerHTML = `
+          <div class="py-10 text-center space-y-2">
+            <p class="text-sm font-semibold text-[#14294A]">Aún no hay productos vendidos en este período</p>
+            <p class="text-xs text-[#5B6B82]">Cuando confirmes pedidos como efectivos o registres una venta manual, aquí aparecerá el ranking.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const maxQty = Math.max(1, ...rows.map(r => r.qty));
+      container.innerHTML = rows.map((r, idx) => {
+        const prod = r.productId ? products.find(p => p.id === r.productId) : null;
+        const img = (prod && prod.images && prod.images[0]) ? prod.images[0] : FALLBACK_IMG;
+        const pct = Math.round((r.qty / maxQty) * 100);
+        return `
+          <div class="py-3 flex items-center gap-3">
+            <span class="w-5 text-xs font-bold text-[#5B6B82] tabular-nums shrink-0">${idx + 1}.</span>
+            <img src="${img}" referrerPolicy="no-referrer" onerror="this.onerror=null; this.src='${FALLBACK_IMG}';" class="w-10 h-10 rounded-lg object-cover bg-[#F6F7FA] border border-[#E5E9F0] shrink-0" />
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <p class="text-xs font-bold text-[#14294A] truncate">${escapeHtml(r.title)}</p>
+                <span class="text-xs font-bold text-[#14294A] tabular-nums shrink-0">${r.qty} ${r.qty === 1 ? 'ud.' : 'uds.'}</span>
+              </div>
+              <div class="mt-1.5 flex items-center gap-3">
+                <div class="flex-1 h-1.5 rounded-full bg-[#EEF2F7] overflow-hidden">
+                  <div class="h-full rounded-full ${idx === 0 ? 'bg-[#F4511E]' : 'bg-[#14294A]'}" style="width:${pct}%"></div>
+                </div>
+                <span class="text-[11px] text-[#5B6B82] tabular-nums shrink-0">$${r.revenue.toFixed(2)}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function formatSaleDateTime(ts) {
+      try {
+        return new Date(ts).toLocaleString('es-VE', {
+          day: '2-digit',
+          month: '2-digit',
+          year: '2-digit',
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+      } catch {
+        return '';
+      }
+    }
+
+    function renderSalesTable() {
+      const tbody = document.getElementById('salesTableBody');
+      if (!tbody) return;
+      const q = (document.getElementById('salesSearchInput')?.value || '').trim().toLowerCase();
+      const rangeSales = getFilteredSalesByRange();
+      const filtered = rangeSales.filter(s => {
+        if (salesStatusFilter !== 'all' && s.status !== salesStatusFilter) return false;
+        if (!q) return true;
+        const itemsText = (s.items || []).map(i => i.title).join(' ').toLowerCase();
+        return (
+          (s.id || '').toLowerCase().includes(q) ||
+          (s.customerName || '').toLowerCase().includes(q) ||
+          (s.customerPhone || '').toLowerCase().includes(q) ||
+          itemsText.includes(q)
+        );
+      });
+
+      if (filtered.length === 0) {
+        const isCompletelyEmpty = salesLog.length === 0;
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="py-10 px-4 text-center">
+              <p class="text-sm font-semibold text-[#14294A]">${isCompletelyEmpty ? 'Todavía no hay ventas ni pedidos registrados' : 'No se encontraron registros con ese filtro'}</p>
+              <p class="text-xs text-[#5B6B82] mt-1">${isCompletelyEmpty ? 'Cada pedido enviado por WhatsApp se guardará aquí, o puedes registrar una venta manualmente.' : 'Prueba cambiando el período, el estado o el término de búsqueda.'}</p>
+              ${isCompletelyEmpty ? '<button type="button" onclick="toggleManualSaleForm(true)" class="mt-4 px-4 py-2 rounded-xl bg-[#14294A] hover:bg-[#0E1E36] text-white text-xs font-semibold">Registrar primera venta</button>' : ''}
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(s => {
+        const itemsSummary = (s.items || []).map(i => `${i.qty}× ${escapeHtml(i.title)}${i.variant ? ` (${escapeHtml(i.variant)})` : ''}`).join(' · ');
+        const statusMeta = s.status === 'efectiva'
+          ? { label: 'Efectiva', cls: 'text-[#16A34A]', icon: 'check-circle-2' }
+          : (s.status === 'rechazada'
+            ? { label: 'Rechazada', cls: 'text-[#DC2626]', icon: 'x-circle' }
+            : { label: 'Pendiente', cls: 'text-[#D97706]', icon: 'clock' });
+        const originLabel = s.source === 'manual' ? 'Manual' : 'WhatsApp';
+
+        return `
+          <tr class="hover:bg-[#F6F7FA] transition-colors align-top">
+            <td class="py-3 px-2 whitespace-nowrap">
+              <p class="font-bold text-[#14294A] tabular-nums">${escapeHtml(s.id)}</p>
+              <p class="text-[11px] text-[#5B6B82] tabular-nums mt-0.5">${escapeHtml(formatSaleDateTime(s.createdAt))} · ${originLabel}</p>
+            </td>
+            <td class="py-3 px-2">
+              <p class="font-semibold text-[#14294A]">${escapeHtml(s.customerName)}</p>
+              <p class="text-[11px] text-[#5B6B82] tabular-nums mt-0.5">${escapeHtml(s.customerPhone || 'Sin teléfono')}</p>
+              <p class="text-[11px] text-[#5B6B82] mt-0.5">${escapeHtml(s.paymentMethod || '')}</p>
+            </td>
+            <td class="py-3 px-2 max-w-[260px]">
+              <p class="text-[#14294A] leading-relaxed">${itemsSummary || '—'}</p>
+              ${s.notes ? `<p class="text-[11px] text-[#5B6B82] mt-0.5">${escapeHtml(s.notes)}</p>` : ''}
+            </td>
+            <td class="py-3 px-2 text-right whitespace-nowrap tabular-nums">
+              <p class="font-bold text-[#14294A]">$${Number(s.totalUsd || 0).toFixed(2)}</p>
+              <p class="text-[11px] font-semibold text-[#F4511E] mt-0.5">Bs. ${Number(s.totalBs || 0).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
+            </td>
+            <td class="py-3 px-2 whitespace-nowrap">
+              <span class="inline-flex items-center gap-1.5 font-semibold ${statusMeta.cls}">
+                <i data-lucide="${statusMeta.icon}" class="w-3.5 h-3.5"></i>
+                ${statusMeta.label}
+              </span>
+            </td>
+            <td class="py-3 px-2 text-right whitespace-nowrap">
+              <div class="inline-flex items-center gap-1.5">
+                ${s.status !== 'efectiva' ? `<button type="button" onclick="setSaleStatus('${escapeHtml(s.id)}', 'efectiva')" class="px-2.5 py-1.5 rounded-lg border border-emerald-200 hover:bg-emerald-50 text-[#16A34A] text-[11px] font-semibold transition-colors" title="Marcar como venta efectiva">Efectiva</button>` : ''}
+                ${s.status !== 'rechazada' ? `<button type="button" onclick="setSaleStatus('${escapeHtml(s.id)}', 'rechazada')" class="px-2.5 py-1.5 rounded-lg border border-red-200 hover:bg-red-50 text-[#DC2626] text-[11px] font-semibold transition-colors" title="Marcar como venta rechazada">Rechazada</button>` : ''}
+                <button type="button" onclick="askDeleteSale('${escapeHtml(s.id)}')" class="p-1.5 rounded-lg hover:bg-red-50 text-[#5B6B82] hover:text-red-600 transition-colors" title="Eliminar registro" aria-label="Eliminar registro">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function exportSalesCSV() {
+      const rangeSales = getFilteredSalesByRange();
+      if (rangeSales.length === 0) {
+        showToast('No hay registros de ventas para exportar', 'info');
+        return;
+      }
+      const csvCell = val => `"${String(val ?? '').replace(/"/g, '""')}"`;
+      const header = ['ID', 'Fecha', 'Origen', 'Estado', 'Cliente', 'Telefono', 'MetodoPago', 'Productos', 'TotalUSD', 'TasaBCV', 'TotalBs', 'Notas'];
+      const lines = [header.map(csvCell).join(',')];
+      rangeSales.forEach(s => {
+        const itemsText = (s.items || []).map(i => `${i.qty}x ${i.title}${i.variant ? ` (${i.variant})` : ''}`).join(' | ');
+        lines.push([
+          s.id,
+          formatSaleDateTime(s.createdAt),
+          s.source === 'manual' ? 'Manual' : 'WhatsApp',
+          s.status,
+          s.customerName,
+          s.customerPhone,
+          s.paymentMethod,
+          itemsText,
+          Number(s.totalUsd || 0).toFixed(2),
+          Number(s.bcvRate || bcvRate).toFixed(2),
+          Number(s.totalBs || 0).toFixed(2),
+          s.notes || ''
+        ].map(csvCell).join(','));
+      });
+      const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `anyer-ventas-${salesRangeFilter}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Reporte CSV exportado correctamente', 'success');
     }
 
     function renderInventoryTable() {
@@ -3137,6 +4018,7 @@
         store: 'ANYER Tu Tienda Online',
         products,
         activeCategories,
+        salesLog,
         bcvRate,
         bcvDate,
         bcvTimestamp
@@ -3198,9 +4080,15 @@
             localStorage.setItem('anyer_bcv_timestamp', bcvTimestamp);
           }
 
+          if (Array.isArray(data.salesLog)) {
+            salesLog = data.salesLog;
+            saveSalesLog();
+          }
+
           updateBcvDisplay();
           updateAdminStats();
           renderInventoryTable();
+          renderSalesDashboard();
           renderCategoriesList();
           populateCategorySelect();
           renderCategoryCirclesBar();

@@ -318,7 +318,8 @@
             </span>
             Panel de Administración · ANYER
           </h2>
-          <p class="text-xs text-[#5B6B82] mt-0.5">Gestión de inventario, ventas, estadísticas, categorías, tasa BCV y seguridad.</p>
+          <p class="text-xs text-[#5B6B82] mt-0.5">Gestión de inventario, ventas, estadísticas, categorías, tasa BCV y nube.</p>
+          <p id="adminAccountLabel" class="hidden text-[11px] text-[#5B6B82] mt-1"></p>
         </div>
         <div class="flex items-center gap-2 flex-wrap">
           <button
@@ -973,36 +974,41 @@
         </div>
       </div>
 
-      <!-- PESTAÑA 4: SEGURIDAD -->
+      <!-- PESTAÑA 4: SEGURIDAD Y NUBE -->
       <div id="adminTabSettings" class="hidden space-y-6 max-w-2xl">
         <div class="bg-white rounded-2xl p-6 border border-[#E5E9F0] space-y-5">
           <div>
             <h3 class="text-lg font-bold text-[#14294A] flex items-center gap-2">
-              <i data-lucide="shield-alert" class="w-5 h-5 text-[#F4511E]"></i>
-              Credenciales de Acceso al Administrador
+              <i data-lucide="cloud" class="w-5 h-5 text-[#F4511E]"></i>
+              Cuenta y sincronización en la nube
             </h3>
-            <p class="text-xs text-[#5B6B82] mt-0.5">Modifica tu usuario y contraseña de administrador.</p>
+            <p class="text-xs text-[#5B6B82] mt-0.5">Los productos, categorías, tasa BCV, datos de pago y ventas se guardan automáticamente en Firebase Firestore.</p>
           </div>
 
-          <form onsubmit="handleUpdateAdminCredentials(event)" class="space-y-4 pt-2">
-            <div>
-              <label class="block text-xs font-semibold text-[#14294A] mb-1">Usuario Administrador</label>
-              <input id="adminNewUsername" type="text" required class="w-full bg-[#F6F7FA] border border-[#E5E9F0] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-[#14294A] outline-none focus:border-[#F4511E] focus:bg-white" />
+          <div class="border-t border-[#EEF2F7] pt-4 space-y-3">
+            <div class="text-xs text-[#5B6B82]">
+              <span>Sesión activa: </span>
+              <span id="cloudSettingsEmail" class="font-semibold text-[#14294A]">—</span>
             </div>
-            <div>
-              <label class="block text-xs font-semibold text-[#14294A] mb-1">Nueva Contraseña</label>
-              <input id="adminNewPassword" type="password" placeholder="Dejar en blanco para mantener actual" class="w-full bg-[#F6F7FA] border border-[#E5E9F0] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-[#14294A] outline-none focus:border-[#F4511E] focus:bg-white" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-[#14294A] mb-1">Contraseña Actual para Verificar</label>
-              <input id="adminCurrentPassword" type="password" required placeholder="Contraseña actual" class="w-full bg-[#F6F7FA] border border-[#E5E9F0] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-[#14294A] outline-none focus:border-[#F4511E] focus:bg-white" />
-            </div>
-            <div class="pt-2">
-              <button type="submit" class="px-6 py-2.5 rounded-xl bg-[#14294A] hover:bg-[#0E1E36] text-white text-xs font-bold tracking-wide uppercase">
-                Actualizar Credenciales
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                id="syncLocalCloudBtn"
+                onclick="handleSyncLocalToCloud()"
+                class="px-5 py-2.5 rounded-xl bg-[#14294A] hover:bg-[#0E1E36] text-white text-xs font-semibold transition-colors whitespace-nowrap"
+              >
+                Subir datos locales a la nube
+              </button>
+              <button
+                type="button"
+                onclick="refreshAllFromCloud(true)"
+                class="px-5 py-2.5 rounded-xl border border-[#E5E9F0] hover:bg-[#F2F4F8] text-[#14294A] text-xs font-semibold transition-colors whitespace-nowrap"
+              >
+                Recargar desde la nube
               </button>
             </div>
-          </form>
+            <p id="cloudSyncSummary" class="text-[11px] text-[#5B6B82]"></p>
+          </div>
         </div>
 
         <div class="bg-white rounded-2xl p-6 border border-[#E5E9F0] space-y-4">
@@ -1055,22 +1061,27 @@
           <i data-lucide="lock" class="w-5 h-5"></i>
         </div>
         <h3 class="text-xl font-bold text-[#14294A]">Acceso Administrador</h3>
-        <p class="text-xs text-[#5B6B82]">Introduce tus credenciales para gestionar ANYER.</p>
+        <p class="text-xs text-[#5B6B82]">Inicia sesión con tu cuenta Google autorizada para gestionar ANYER en la nube.</p>
       </div>
 
-      <form onsubmit="handleAdminLogin(event)" class="space-y-3.5 pt-2">
-        <div>
-          <label class="block text-xs font-semibold text-[#14294A] mb-1">Usuario</label>
-          <input id="loginUser" type="text" required placeholder="admin" class="w-full bg-[#F6F7FA] border border-[#E5E9F0] rounded-xl px-3.5 py-2.5 text-xs text-[#14294A] outline-none focus:border-[#F4511E] focus:bg-white" />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-[#14294A] mb-1">Contraseña</label>
-          <input id="loginPass" type="password" required placeholder="••••••••" class="w-full bg-[#F6F7FA] border border-[#E5E9F0] rounded-xl px-3.5 py-2.5 text-xs text-[#14294A] outline-none focus:border-[#F4511E] focus:bg-white" />
-        </div>
-        <button type="submit" class="w-full py-3 rounded-xl bg-[#F4511E] hover:bg-[#DC4314] text-white text-xs font-bold tracking-wide uppercase transition-all">
-          Iniciar Sesión
+      <div class="space-y-3 pt-2">
+        <button
+          type="button"
+          id="googleAdminLoginBtn"
+          onclick="handleGoogleAdminLogin()"
+          class="w-full py-3 px-4 rounded-xl bg-[#14294A] hover:bg-[#0E1E36] text-white text-xs font-bold transition-all flex items-center justify-center gap-2.5"
+        >
+          <i data-lucide="log-in" class="w-4 h-4 text-[#F4511E]"></i>
+          <span>Continuar con Google</span>
         </button>
-      </form>
+
+        <div class="pt-1 border-t border-[#EEF2F7] space-y-2">
+          <p class="text-[11px] text-[#5B6B82] text-center">¿No carga la ventana de firebaseapp.com? Usa el acceso directo:</p>
+          <div id="googleDirectBtnContainer" class="flex justify-center min-h-[40px]"></div>
+        </div>
+
+        <p id="adminLoginError" class="hidden text-xs text-red-600 text-center font-medium"></p>
+      </div>
     </div>
   </div>
 
@@ -1443,8 +1454,215 @@
         fetchLiveBcvRate();
       }, 60 * 60 * 1000);
 
+      initFirebaseBridgeSync();
       lucide.createIcons();
     });
+
+    // =========================================================================
+    // SINCRONIZACIÓN CON FIREBASE FIRESTORE Y AUTH
+    // =========================================================================
+    let cloudAuthState = { ready: false, user: null, isAdmin: false };
+    let cloudInitialized = false;
+
+    window.__anyerOnFirebaseAuthChanged = async function (state) {
+      cloudAuthState = state || { ready: true, user: null, isAdmin: false };
+      updateCloudAccountLabels();
+      if (cloudAuthState.isAdmin) {
+        await refreshSalesFromCloud();
+      }
+      if (!cloudAuthState.isAdmin) {
+        const adminView = document.getElementById('adminView');
+        if (adminView && !adminView.classList.contains('hidden')) {
+          switchView('shop');
+        }
+      }
+    };
+
+    function updateCloudAccountLabels() {
+      const email = cloudAuthState.user?.email || '';
+      const hdr = document.getElementById('adminAccountLabel');
+      const settingsEmail = document.getElementById('cloudSettingsEmail');
+      if (hdr) {
+        if (email) {
+          hdr.textContent = `Cuenta administradora: ${email}`;
+          hdr.classList.remove('hidden');
+        } else {
+          hdr.classList.add('hidden');
+        }
+      }
+      if (settingsEmail) settingsEmail.textContent = email || 'No iniciada';
+    }
+
+    function initFirebaseBridgeSync() {
+      const start = () => {
+        if (cloudInitialized || !window.anyerCloud) return;
+        cloudInitialized = true;
+        cloudAuthState = window.anyerCloud.getAuthState();
+        updateCloudAccountLabels();
+        refreshAllFromCloud(false);
+        if (cloudAuthState.isAdmin) {
+          refreshSalesFromCloud();
+        }
+      };
+      if (window.anyerCloud) {
+        start();
+      } else {
+        window.addEventListener('anyer-cloud-ready', start, { once: true });
+      }
+    }
+
+    function buildCurrentSettingsPayload() {
+      const payCfg = getPaymentConfig();
+      return {
+        bcvRate: Number(bcvRate) || 36.50,
+        bcvDate: bcvDate || new Date().toISOString().split('T')[0],
+        bcvTimestamp: Number(bcvTimestamp) || Date.now(),
+        bank: payCfg.bank || '',
+        phone: payCfg.phone || '',
+        whatsapp: payCfg.whatsapp || '',
+        rif: payCfg.rif || '',
+        beneficiary: payCfg.beneficiary || ''
+      };
+    }
+
+    async function refreshAllFromCloud(showFeedback = false) {
+      if (!window.anyerCloud) return;
+      try {
+        const data = await window.anyerCloud.loadPublicStoreData();
+        let changed = false;
+
+        if (Array.isArray(data.categories) && data.categories.length > 0) {
+          activeCategories = data.categories.map(c => ({ name: c.name, group: c.group, id: c.id }));
+          saveCategories();
+          rebuildCategoryGroups();
+          populateCategorySelect();
+          renderCategoryCirclesBar();
+          renderCategoriesList();
+          changed = true;
+        }
+
+        if (Array.isArray(data.products) && data.products.length > 0) {
+          products = data.products;
+          saveProducts();
+          renderPromoCarousel();
+          renderShop();
+          renderInventoryTable();
+          updateAdminStats();
+          changed = true;
+        }
+
+        if (data.settings) {
+          if (data.settings.bcvRate > 0) {
+            bcvRate = Number(data.settings.bcvRate);
+            localStorage.setItem('anyer_bcv_rate', bcvRate);
+          }
+          if (data.settings.bcvDate) {
+            bcvDate = data.settings.bcvDate;
+            localStorage.setItem('anyer_bcv_date', bcvDate);
+          }
+          if (data.settings.bcvTimestamp) {
+            bcvTimestamp = Number(data.settings.bcvTimestamp);
+            localStorage.setItem('anyer_bcv_timestamp', bcvTimestamp);
+          }
+          const payCfg = {
+            bank: data.settings.bank || '',
+            phone: data.settings.phone || '',
+            whatsapp: data.settings.whatsapp || '',
+            rif: data.settings.rif || '',
+            beneficiary: data.settings.beneficiary || ''
+          };
+          localStorage.setItem('anyer_payment_config', JSON.stringify(payCfg));
+          updateBcvDisplay();
+          loadPaymentSettingsForm();
+          changed = true;
+        }
+
+        if (cloudAuthState.isAdmin) {
+          await refreshSalesFromCloud();
+        }
+
+        if (showFeedback) {
+          showToast(changed ? 'Datos actualizados desde la nube' : 'Aún no hay datos guardados en la nube', changed ? 'success' : 'info');
+        }
+      } catch (err) {
+        console.error('Error cargando desde la nube:', err);
+        if (showFeedback) showToast('No se pudieron cargar los datos de la nube', 'error');
+      }
+    }
+
+    async function refreshSalesFromCloud() {
+      if (!window.anyerCloud || !cloudAuthState.isAdmin) return;
+      try {
+        const cloudSales = await window.anyerCloud.loadSalesData();
+        if (Array.isArray(cloudSales)) {
+          salesLog = cloudSales;
+          saveSalesLog();
+          updateAdminStats();
+          renderSalesDashboard();
+        }
+      } catch (err) {
+        console.error('Error cargando ventas desde la nube:', err);
+      }
+    }
+
+    async function handleSyncLocalToCloud() {
+      if (!window.anyerCloud || !cloudAuthState.isAdmin) {
+        showToast('Inicia sesión con tu cuenta administradora primero', 'error');
+        return;
+      }
+      const btn = document.getElementById('syncLocalCloudBtn');
+      const summary = document.getElementById('cloudSyncSummary');
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Sincronizando...';
+      }
+      try {
+        const res = await window.anyerCloud.syncAllLocalToCloud({
+          products,
+          categories: activeCategories,
+          settings: buildCurrentSettingsPayload(),
+          sales: salesLog
+        });
+        if (res && res.ok) {
+          const msg = `Sincronizado: ${res.prodCount} producto(s), ${res.catCount} categoría(s) y ${res.saleCount} pedido(s) nuevos en la nube.`;
+          if (summary) summary.textContent = msg;
+          showToast('Datos locales guardados en la nube', 'success');
+          await refreshAllFromCloud(false);
+        }
+      } catch (err) {
+        console.error('Error al sincronizar con la nube:', err);
+        showToast('Error al subir datos a la nube. Verifica tamaño de imágenes y conexión.', 'error');
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = 'Subir datos locales a la nube';
+        }
+      }
+    }
+
+    function persistSettingsToCloudAsync() {
+      if (!window.anyerCloud || !cloudAuthState.isAdmin) return;
+      window.anyerCloud.saveSettingsCloud(buildCurrentSettingsPayload()).catch(err => {
+        console.error('Error guardando configuración en la nube:', err);
+        showToast('Guardado local, pero falló el respaldo en la nube', 'error');
+      });
+    }
+
+    function persistProductToCloudAsync(product) {
+      if (!window.anyerCloud || !cloudAuthState.isAdmin || !product) return;
+      window.anyerCloud.saveProductCloud(product).catch(err => {
+        console.error('Error guardando producto en la nube:', err);
+        showToast('No se pudo guardar el artículo en la nube', 'error');
+      });
+    }
+
+    function deleteProductFromCloudAsync(productId) {
+      if (!window.anyerCloud || !cloudAuthState.isAdmin || !productId) return;
+      window.anyerCloud.deleteProductCloud(productId).catch(err => {
+        console.error('Error eliminando producto en la nube:', err);
+        showToast('No se pudo eliminar el artículo en la nube', 'error');
+      });
+    }
 
     // =========================================================================
     // LOCAL STORAGE & BCV AUTOMÁTICO
@@ -1629,6 +1847,7 @@
       localStorage.setItem('anyer_bcv_rate', bcvRate);
       localStorage.setItem('anyer_bcv_date', bcvDate);
       localStorage.setItem('anyer_bcv_timestamp', bcvTimestamp);
+      persistSettingsToCloudAsync();
 
       updateBcvDisplay();
       renderPromoCarousel();
@@ -1754,6 +1973,7 @@
         beneficiary: document.getElementById('payBeneficiary').value.trim()
       };
       localStorage.setItem('anyer_payment_config', JSON.stringify(cfg));
+      persistSettingsToCloudAsync();
       updatePayPhonePreview();
       showToast(waCheck ? `Datos guardados. Pedidos a: +${waCheck}` : 'Datos de pago actualizados correctamente', 'success');
     }
@@ -1863,13 +2083,47 @@
     }
 
     function checkAdminAuth() {
-      return sessionStorage.getItem('anyer_boutique_logged') === 'true';
+      return Boolean(cloudAuthState && cloudAuthState.isAdmin);
     }
 
     function openAdminLoginModal() {
+      const errEl = document.getElementById('adminLoginError');
+      if (errEl) {
+        errEl.textContent = '';
+        errEl.classList.add('hidden');
+      }
       const modal = document.getElementById('adminLoginModal');
       if (modal) modal.classList.remove('hidden');
       document.body.style.overflow = 'hidden';
+      const directContainer = document.getElementById('googleDirectBtnContainer');
+      if (directContainer && window.anyerCloud && typeof window.anyerCloud.renderGoogleDirectButton === 'function') {
+        window.anyerCloud.renderGoogleDirectButton(
+          directContainer,
+          async (res) => {
+            cloudAuthState = { ready: true, user: res.user, isAdmin: res.isAdmin };
+            updateCloudAccountLabels();
+            if (!res.isAdmin) {
+              await window.anyerCloud.signOutAdmin();
+              if (errEl) {
+                errEl.textContent = `La cuenta ${res.user.email} no tiene permisos de administrador.`;
+                errEl.classList.remove('hidden');
+              }
+              return;
+            }
+            closeAdminLoginModal();
+            switchView('admin');
+            await refreshAllFromCloud(false);
+            showToast('Sesión administradora conectada a la nube', 'success');
+          },
+          (err) => {
+            console.error('Error en acceso directo con Google:', err);
+            if (errEl) {
+              errEl.textContent = 'No se pudo validar la cuenta con Google. Revisa tu conexión o cambia de red (datos móviles).';
+              errEl.classList.remove('hidden');
+            }
+          }
+        );
+      }
       lucide.createIcons();
     }
 
@@ -1879,57 +2133,90 @@
       document.body.style.overflow = '';
     }
 
-    function handleAdminLogin(e) {
-      e.preventDefault();
-      const u = document.getElementById('loginUser').value.trim();
-      const p = document.getElementById('loginPass').value.trim();
-      const savedCreds = getAdminCredentials();
-
-      if (u === savedCreds.user && p === savedCreds.pass) {
-        sessionStorage.setItem('anyer_boutique_logged', 'true');
-        closeAdminLoginModal();
-        switchView('admin');
-        showToast('Bienvenido al panel de administración', 'success');
-      } else {
-        showToast('Usuario o contraseña incorrectos', 'error');
+    async function handleGoogleAdminLogin() {
+      const btn = document.getElementById('googleAdminLoginBtn');
+      const errEl = document.getElementById('adminLoginError');
+      if (errEl) {
+        errEl.textContent = '';
+        errEl.classList.add('hidden');
       }
-    }
-
-    function adminLogout() {
-      sessionStorage.removeItem('anyer_boutique_logged');
-      switchView('shop');
-      showToast('Sesión cerrada', 'info');
-    }
-
-    function getAdminCredentials() {
-      try {
-        const c = localStorage.getItem('anyer_boutique_creds_v2');
-        if (c) return JSON.parse(c);
-      } catch {}
-      return { user: 'admin', pass: 'admin123' };
-    }
-
-    function handleUpdateAdminCredentials(e) {
-      e.preventDefault();
-      const newUsr = document.getElementById('adminNewUsername').value.trim();
-      const newPwd = document.getElementById('adminNewPassword').value.trim();
-      const curPwd = document.getElementById('adminCurrentPassword').value.trim();
-      const creds = getAdminCredentials();
-
-      if (curPwd !== creds.pass && curPwd !== newPwd) {
-        showToast('La contraseña actual es incorrecta', 'error');
+      if (!window.anyerCloud) {
+        showToast('Conectando con Firebase, intenta en un segundo', 'info');
         return;
       }
+      const originalHtml = btn ? btn.innerHTML : '';
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<span>Abriendo Google...</span>';
+      }
+      try {
+        const res = await window.anyerCloud.signInAdminWithGoogle();
+        cloudAuthState = { ready: true, user: res.user, isAdmin: res.isAdmin };
+        updateCloudAccountLabels();
+        if (!res.isAdmin) {
+          await window.anyerCloud.signOutAdmin();
+          if (errEl) {
+            errEl.textContent = `La cuenta ${res.user.email} no tiene permisos de administrador.`;
+            errEl.classList.remove('hidden');
+          }
+          return;
+        }
+        closeAdminLoginModal();
+        switchView('admin');
+        await refreshAllFromCloud(false);
+        showToast('Sesión administradora conectada a la nube', 'success');
+      } catch (err) {
+        const code = err && typeof err === 'object' ? String(err.code || '') : '';
+        if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
+          if (errEl) {
+            errEl.textContent = 'Se cerró la ventana de Google antes de completar el acceso. Intenta nuevamente.';
+            errEl.classList.remove('hidden');
+          }
+          return;
+        }
+        if (code === 'auth/popup-blocked') {
+          if (errEl) {
+            errEl.textContent = 'El navegador bloqueó la ventana emergente de Google. Permite las ventanas emergentes e intenta de nuevo.';
+            errEl.classList.remove('hidden');
+          }
+          return;
+        }
+        if (code === 'auth/unauthorized-domain') {
+          if (errEl) {
+            errEl.textContent = 'Este dominio aún no está autorizado en Firebase Authentication.';
+            errEl.classList.remove('hidden');
+          }
+          return;
+        }
+        if (code === 'auth/network-request-failed') {
+          if (errEl) {
+            errEl.textContent = 'Error de conexión al contactar con Google. Revisa tu internet e intenta otra vez.';
+            errEl.classList.remove('hidden');
+          }
+          return;
+        }
+        console.error('Error en inicio de sesión con Google:', err);
+        if (errEl) {
+          errEl.textContent = 'No se pudo completar el inicio de sesión con Google.';
+          errEl.classList.remove('hidden');
+        }
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = originalHtml;
+          lucide.createIcons();
+        }
+      }
+    }
 
-      const updated = {
-        user: newUsr || creds.user,
-        pass: newPwd ? newPwd : creds.pass
-      };
-
-      localStorage.setItem('anyer_boutique_creds_v2', JSON.stringify(updated));
-      showToast('Credenciales actualizadas', 'success');
-      document.getElementById('adminCurrentPassword').value = '';
-      document.getElementById('adminNewPassword').value = '';
+    async function adminLogout() {
+      if (window.anyerCloud) {
+        await window.anyerCloud.signOutAdmin();
+      }
+      cloudAuthState = { ready: true, user: null, isAdmin: false };
+      updateCloudAccountLabels();
+      switchView('shop');
+      showToast('Sesión cerrada', 'info');
     }
 
     // =========================================================================
@@ -2303,9 +2590,20 @@
         return;
       }
 
-      activeCategories.push({ name, group });
+      const orderIdx = activeCategories.length;
+      const newCat = { name, group };
+      activeCategories.push(newCat);
       saveCategories();
       rebuildCategoryGroups();
+      if (window.anyerCloud && cloudAuthState.isAdmin) {
+        window.anyerCloud.saveCategoryCloud(newCat, orderIdx).then(res => {
+          if (res && res.id) newCat.id = res.id;
+          saveCategories();
+        }).catch(err => {
+          console.error('Error guardando categoría en la nube:', err);
+          showToast('No se pudo guardar la categoría en la nube', 'error');
+        });
+      }
 
       input.value = '';
       renderCategoriesList();
@@ -2320,9 +2618,17 @@
         ? `Hay ${assignedCount} ${assignedCount === 1 ? 'artículo asignado' : 'artículos asignados'} a esta categoría. Se eliminará de la barra superior y del formulario, pero los artículos se conservarán.`
         : 'Se quitará de la barra superior y del selector de categorías.';
       openConfirmModal(`¿Eliminar "${name}"?`, detail, () => {
+        const target = activeCategories.find(c => c.name === name);
         activeCategories = activeCategories.filter(c => c.name !== name);
         saveCategories();
         rebuildCategoryGroups();
+        if (window.anyerCloud && cloudAuthState.isAdmin) {
+          const ref = (target && target.id) ? target.id : name;
+          window.anyerCloud.deleteCategoryCloud(ref, Boolean(target && target.id)).catch(err => {
+            console.error('Error eliminando categoría en la nube:', err);
+            showToast('No se pudo eliminar la categoría en la nube', 'error');
+          });
+        }
         if (currentSubCategory === name) {
           currentSubCategory = 'Todos';
         }
@@ -3057,8 +3363,17 @@
       }
       const slice = files.slice(0, remaining);
       slice.forEach(file => {
-        compressImage(file, 900, 0.8).then(dataUrl => {
-          uploadedImages.push(dataUrl);
+        compressImage(file, 600, 0.62).then(dataUrl => {
+          if (dataUrl.length > 215000) {
+            return compressImage(file, 450, 0.5);
+          }
+          return dataUrl;
+        }).then(finalUrl => {
+          if (finalUrl.length > 215000) {
+            showToast('Una imagen supera el límite permitido para guardarse en la nube', 'error');
+            return;
+          }
+          uploadedImages.push(finalUrl);
           renderUploadedThumbnails();
           updateLivePreview();
         }).catch(() => {
@@ -3067,7 +3382,7 @@
       });
     }
 
-    function compressImage(file, maxSize = 900, quality = 0.8) {
+    function compressImage(file, maxSize = 600, quality = 0.62) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = ev => {
@@ -3237,6 +3552,7 @@
 
       const images = uploadedImages.length > 0 ? [...uploadedImages] : [FALLBACK_IMG];
 
+      let savedProdRef = null;
       if (editingProductId) {
         const idx = products.findIndex(p => p.id === editingProductId);
         if (idx !== -1) {
@@ -3244,6 +3560,7 @@
             ...products[idx],
             title, category, mainGroup, price, stock, sold, description, variants, techSpecs, images,
           };
+          savedProdRef = products[idx];
           showToast('Artículo actualizado en ANYER', 'success');
         }
       } else {
@@ -3253,10 +3570,12 @@
           createdAt: Date.now(),
         };
         products.unshift(newProd);
+        savedProdRef = newProd;
         showToast('Artículo publicado en ANYER', 'success');
       }
 
       saveProducts();
+      persistProductToCloudAsync(savedProdRef);
       resetProductForm();
       updateAdminStats();
       renderInventoryTable();
@@ -3314,6 +3633,7 @@
       // direction: +1 cuando pasa a efectiva (baja stock, sube vendidos)
       // direction: -1 cuando sale de efectiva (restaura stock, baja vendidos)
       let changed = false;
+      const touched = [];
       (items || []).forEach(item => {
         if (!item.productId) return;
         const p = products.find(prod => prod.id === item.productId);
@@ -3322,10 +3642,12 @@
         if (q <= 0) return;
         p.sold = Math.max(0, (Number(p.sold) || 0) + direction * q);
         p.stock = Math.max(0, (Number(p.stock) || 0) - direction * q);
+        touched.push(p);
         changed = true;
       });
       if (changed) {
         saveProducts();
+        touched.forEach(p => persistProductToCloudAsync(p));
         renderInventoryTable();
         renderShop();
       }
@@ -3335,8 +3657,10 @@
       const now = Date.now();
       const totalUsd = Number(payload.totalUsd) || 0;
       const rate = Number(payload.bcvRate) || bcvRate || 36.50;
+      const id = generateSaleId();
       const entry = {
-        id: generateSaleId(),
+        id,
+        code: id,
         createdAt: now,
         updatedAt: now,
         status: ['efectiva', 'rechazada', 'pendiente'].includes(payload.status) ? payload.status : 'pendiente',
@@ -3357,6 +3681,12 @@
         applySaleInventoryDelta(entry.items, 1);
       }
       saveSalesLog();
+      if (window.anyerCloud && (entry.source === 'whatsapp' && entry.status === 'pendiente' || cloudAuthState.isAdmin)) {
+        window.anyerCloud.createSaleCloud(entry).catch(err => {
+          console.error('Error guardando venta en la nube:', err);
+          if (cloudAuthState.isAdmin) showToast('No se pudo guardar el registro en la nube', 'error');
+        });
+      }
       updateAdminStats();
       return entry;
     }
@@ -3373,6 +3703,12 @@
       entry.status = newStatus;
       entry.updatedAt = Date.now();
       saveSalesLog();
+      if (window.anyerCloud && cloudAuthState.isAdmin) {
+        window.anyerCloud.updateSaleStatusCloud(saleId, newStatus, entry.notes).catch(err => {
+          console.error('Error actualizando estado en la nube:', err);
+          showToast('No se pudo actualizar el estado en la nube', 'error');
+        });
+      }
       updateAdminStats();
       renderSalesDashboard();
       const label = newStatus === 'efectiva' ? 'Venta marcada como efectiva' : (newStatus === 'rechazada' ? 'Venta marcada como rechazada' : 'Pedido marcado como pendiente');
@@ -3391,6 +3727,12 @@
         }
         salesLog = salesLog.filter(s => s.id !== saleId);
         saveSalesLog();
+        if (window.anyerCloud && cloudAuthState.isAdmin) {
+          window.anyerCloud.deleteSaleCloud(saleId).catch(err => {
+            console.error('Error eliminando venta en la nube:', err);
+            showToast('No se pudo eliminar el registro en la nube', 'error');
+          });
+        }
         updateAdminStats();
         renderSalesDashboard();
         showToast('Registro de venta eliminado', 'info');
@@ -3979,6 +4321,7 @@
       };
       products.unshift(copy);
       saveProducts();
+      persistProductToCloudAsync(copy);
       updateAdminStats();
       renderInventoryTable();
       renderPromoCarousel();
@@ -3991,6 +4334,7 @@
       if (!p) return;
       p.stock = Number(p.stock) > 0 ? 0 : 10;
       saveProducts();
+      persistProductToCloudAsync(p);
       updateAdminStats();
       renderInventoryTable();
       renderShop();
@@ -4004,6 +4348,7 @@
         () => {
           products = products.filter(p => p.id !== id);
           saveProducts();
+          deleteProductFromCloudAsync(id);
           updateAdminStats();
           renderInventoryTable();
           renderPromoCarousel();
@@ -4168,5 +4513,6 @@
         .replace(/'/g, '&#39;');
     }
   </script>
+  <script type="module" src="/src/firebaseBridge.ts"></script>
 </body>
 </html>

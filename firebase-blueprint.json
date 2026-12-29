@@ -1,0 +1,345 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Catalog product displayed in the ANYER online store and managed from the admin panel.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Display name of the product."
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Category name matching an active store category."
+        },
+        "mainGroup": {
+          "type": "string",
+          "enum": ["Moda y Accesorios", "Tech y Esenciales"],
+          "description": "Top-level product group."
+        },
+        "price": {
+          "type": "number",
+          "description": "Unit price in USD."
+        },
+        "stock": {
+          "type": "integer",
+          "description": "Available inventory units."
+        },
+        "sold": {
+          "type": "integer",
+          "description": "Accumulated units sold."
+        },
+        "variants": {
+          "type": "array",
+          "description": "Optional color/size variants (max 30)."
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Product description."
+        },
+        "techSpecs": {
+          "type": "object",
+          "description": "Optional technical specifications map."
+        },
+        "images": {
+          "type": "array",
+          "description": "Product image URLs or compact compressed data URLs (max 5)."
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the admin who created the product."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update."
+        }
+      },
+      "required": [
+        "title",
+        "category",
+        "mainGroup",
+        "price",
+        "stock",
+        "sold",
+        "variants",
+        "description",
+        "images",
+        "ownerId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Store product category synced dynamically with the top category bar.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Category display name."
+        },
+        "group": {
+          "type": "string",
+          "enum": ["Moda y Accesorios", "Tech y Esenciales"],
+          "description": "Parent group of the category."
+        },
+        "order": {
+          "type": "integer",
+          "description": "Sort order in the category bar."
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the admin who created the category."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update."
+        }
+      },
+      "required": ["name", "group", "order", "ownerId", "createdAt", "updatedAt"]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Public storefront configuration including BCV exchange rate and payment destination details.",
+      "type": "object",
+      "properties": {
+        "bcvRate": {
+          "type": "number",
+          "description": "Official BCV exchange rate in Bs/USD."
+        },
+        "bcvDate": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Effective date of the BCV rate."
+        },
+        "bcvTimestamp": {
+          "type": "number",
+          "description": "Unix epoch ms when the BCV rate was last set."
+        },
+        "bank": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Pago Móvil / Transfer bank name."
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Pago Móvil phone number."
+        },
+        "whatsapp": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Dedicated WhatsApp number to confirm orders."
+        },
+        "rif": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Store RIF or ID."
+        },
+        "beneficiary": {
+          "type": "string",
+          "maxLength": 150,
+          "description": "Account beneficiary name."
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the admin who updated settings."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update."
+        }
+      },
+      "required": [
+        "bcvRate",
+        "bcvDate",
+        "bcvTimestamp",
+        "bank",
+        "phone",
+        "whatsapp",
+        "rif",
+        "beneficiary",
+        "updatedBy",
+        "updatedAt"
+      ]
+    },
+    "Sale": {
+      "title": "Sale",
+      "description": "Order or sale record tracked for effective, rejected, and pending sales statistics.",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Human-readable order code (e.g. PED-XXXX)."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["efectiva", "rechazada", "pendiente"],
+          "description": "Current order outcome status."
+        },
+        "source": {
+          "type": "string",
+          "enum": ["whatsapp", "manual"],
+          "description": "Where the order originated."
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Customer full name."
+        },
+        "customerPhone": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Customer phone number."
+        },
+        "customerAddress": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Customer delivery address."
+        },
+        "paymentMethod": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Selected payment method."
+        },
+        "bcvRate": {
+          "type": "number",
+          "description": "BCV exchange rate applied to the order."
+        },
+        "bcvDate": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Date string for the applied BCV rate."
+        },
+        "totalUsd": {
+          "type": "number",
+          "description": "Total order amount in USD."
+        },
+        "totalBs": {
+          "type": "number",
+          "description": "Total order amount in Bs."
+        },
+        "items": {
+          "type": "array",
+          "description": "Bounded list of line items (1 to 25)."
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 400,
+          "description": "Optional order or rejection notes."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update."
+        }
+      },
+      "required": [
+        "code",
+        "status",
+        "source",
+        "customerName",
+        "customerPhone",
+        "customerAddress",
+        "paymentMethod",
+        "bcvRate",
+        "bcvDate",
+        "totalUsd",
+        "totalBs",
+        "items",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminMember": {
+      "title": "AdminMember",
+      "description": "Allowlisted administrator UID granting write access to store data and read/write access to sales.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 150,
+          "description": "Verified Google account email."
+        },
+        "addedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the admin who granted access."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when admin access was granted."
+        }
+      },
+      "required": ["email", "addedBy", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Public storefront catalog products. Writable only by verified admins."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Public storefront categories. Writable only by verified admins."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Public storefront configuration doc ('store') containing BCV rate and payment details. Writable only by verified admins."
+    },
+    "/sales/{saleId}": {
+      "schema": { "$ref": "#/entities/Sale" },
+      "description": "Customer orders and sales records containing PII. Readable, updatable, and deletable strictly by verified admins. Public WhatsApp order creation is strictly validated as pending."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminMember" },
+      "description": "Administrator RBAC allowlist keyed by Firebase Auth UID. Managed strictly by verified admins."
+    }
+  }
+}

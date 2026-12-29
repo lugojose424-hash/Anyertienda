@@ -1,0 +1,260 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ==================== GLOBAL HELPERS ====================
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        request.auth.token.email == 'lugojose424@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidMainGroup(g) {
+      return g == 'Moda y Accesorios' || g == 'Tech y Esenciales';
+    }
+
+    // ==================== VALIDATION BLUEPRINTS ====================
+    function isValidTechSpecs(specs) {
+      return specs is map
+        && specs.keys().hasOnly(['brand', 'capacity', 'connector', 'autonomy', 'warranty'])
+        && (!('brand' in specs) || (specs.brand is string && specs.brand.size() <= 100))
+        && (!('capacity' in specs) || (specs.capacity is string && specs.capacity.size() <= 100))
+        && (!('connector' in specs) || (specs.connector is string && specs.connector.size() <= 100))
+        && (!('autonomy' in specs) || (specs.autonomy is string && specs.autonomy.size() <= 100))
+        && (!('warranty' in specs) || (specs.warranty is string && specs.warranty.size() <= 100));
+    }
+
+    function isValidProduct(data) {
+      return data.keys().hasAll([
+          'title', 'category', 'mainGroup', 'price', 'stock', 'sold',
+          'variants', 'description', 'images', 'ownerId', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'title', 'category', 'mainGroup', 'price', 'stock', 'sold',
+          'variants', 'description', 'techSpecs', 'images', 'ownerId', 'createdAt', 'updatedAt'
+        ])
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 200
+        && data.category is string && data.category.size() >= 1 && data.category.size() <= 80
+        && isValidMainGroup(data.mainGroup)
+        && data.price is number && data.price >= 0 && data.price <= 1000000
+        && data.stock is int && data.stock >= 0 && data.stock <= 100000
+        && data.sold is int && data.sold >= 0 && data.sold <= 1000000
+        && data.variants is list && data.variants.size() <= 30
+        && (data.variants.size() == 0 || (data.variants[0] is string && data.variants[0].size() <= 80))
+        && data.description is string && data.description.size() <= 1000
+        && (!('techSpecs' in data) || isValidTechSpecs(data.techSpecs))
+        && data.images is list && data.images.size() <= 5
+        && (data.images.size() == 0 || (data.images[0] is string && data.images[0].size() <= 220000))
+        && isValidId(data.ownerId)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCategory(data) {
+      return data.keys().hasAll(['name', 'group', 'order', 'ownerId', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['name', 'group', 'order', 'ownerId', 'createdAt', 'updatedAt'])
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 80
+        && isValidMainGroup(data.group)
+        && data.order is int && data.order >= 0 && data.order <= 10000
+        && isValidId(data.ownerId)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidStoreSettings(data) {
+      return data.keys().hasAll([
+          'bcvRate', 'bcvDate', 'bcvTimestamp',
+          'bank', 'phone', 'whatsapp', 'rif', 'beneficiary',
+          'updatedBy', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'bcvRate', 'bcvDate', 'bcvTimestamp',
+          'bank', 'phone', 'whatsapp', 'rif', 'beneficiary',
+          'updatedBy', 'updatedAt'
+        ])
+        && data.bcvRate is number && data.bcvRate > 0 && data.bcvRate <= 1000000
+        && data.bcvDate is string && data.bcvDate.size() >= 1 && data.bcvDate.size() <= 40
+        && data.bcvTimestamp is number && data.bcvTimestamp >= 0
+        && data.bank is string && data.bank.size() <= 120
+        && data.phone is string && data.phone.size() <= 40
+        && data.whatsapp is string && data.whatsapp.size() <= 40
+        && data.rif is string && data.rif.size() <= 40
+        && data.beneficiary is string && data.beneficiary.size() <= 150
+        && isValidId(data.updatedBy)
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSale(data) {
+      return data.keys().hasAll([
+          'code', 'status', 'source', 'customerName', 'customerPhone',
+          'customerAddress', 'paymentMethod', 'bcvRate', 'bcvDate',
+          'totalUsd', 'totalBs', 'items', 'notes', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'code', 'status', 'source', 'customerName', 'customerPhone',
+          'customerAddress', 'paymentMethod', 'bcvRate', 'bcvDate',
+          'totalUsd', 'totalBs', 'items', 'notes', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.code)
+        && (data.status == 'efectiva' || data.status == 'rechazada' || data.status == 'pendiente')
+        && (data.source == 'whatsapp' || data.source == 'manual')
+        && data.customerName is string && data.customerName.size() >= 1 && data.customerName.size() <= 120
+        && data.customerPhone is string && data.customerPhone.size() <= 40
+        && data.customerAddress is string && data.customerAddress.size() <= 300
+        && data.paymentMethod is string && data.paymentMethod.size() >= 1 && data.paymentMethod.size() <= 100
+        && data.bcvRate is number && data.bcvRate > 0 && data.bcvRate <= 1000000
+        && data.bcvDate is string && data.bcvDate.size() <= 40
+        && data.totalUsd is number && data.totalUsd >= 0 && data.totalUsd <= 10000000
+        && data.totalBs is number && data.totalBs >= 0 && data.totalBs <= 10000000000
+        && data.items is list && data.items.size() >= 1 && data.items.size() <= 25
+        && data.items[0] is map
+        && data.notes is string && data.notes.size() <= 400
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAdminMember(data) {
+      return data.keys().hasAll(['email', 'addedBy', 'createdAt'])
+        && data.keys().hasOnly(['email', 'addedBy', 'createdAt'])
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 150
+        && isValidId(data.addedBy)
+        && data.createdAt is timestamp;
+    }
+
+    // ==================== COLLECTION RULES ====================
+
+    // Public catalog: readable by all visitors; writable only by verified admins
+    match /products/{productId} {
+      allow get: if isValidId(productId);
+      allow list: if resource.data.price >= 0;
+      allow create: if request.auth != null
+        && isValidId(productId)
+        && isValidProduct(incoming())
+        && incoming().ownerId == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow update: if request.auth != null
+        && isValidId(productId)
+        && isValidProduct(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'category', 'mainGroup', 'price', 'stock', 'sold',
+          'variants', 'description', 'techSpecs', 'images', 'updatedAt'
+        ])
+        && isAdmin();
+      allow delete: if request.auth != null && isValidId(productId) && isAdmin();
+    }
+
+    // Public categories: readable by all visitors; writable only by verified admins
+    match /categories/{categoryId} {
+      allow get: if isValidId(categoryId);
+      allow list: if resource.data.order >= 0;
+      allow create: if request.auth != null
+        && isValidId(categoryId)
+        && isValidCategory(incoming())
+        && incoming().ownerId == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow update: if request.auth != null
+        && isValidId(categoryId)
+        && isValidCategory(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'group', 'order', 'updatedAt'])
+        && isAdmin();
+      allow delete: if request.auth != null && isValidId(categoryId) && isAdmin();
+    }
+
+    // Public store settings (BCV rate & payment destination): single-doc get only; admin write
+    match /settings/{settingId} {
+      allow get: if settingId == 'store';
+      allow list: if false;
+      allow create: if request.auth != null
+        && settingId == 'store'
+        && isValidStoreSettings(incoming())
+        && incoming().updatedBy == request.auth.uid
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow update: if request.auth != null
+        && settingId == 'store'
+        && isValidStoreSettings(incoming())
+        && incoming().updatedBy == request.auth.uid
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'bcvRate', 'bcvDate', 'bcvTimestamp',
+          'bank', 'phone', 'whatsapp', 'rif', 'beneficiary',
+          'updatedBy', 'updatedAt'
+        ])
+        && isAdmin();
+      allow delete: if false;
+    }
+
+    // Sales & orders (contains PII):
+    // - Read, list, update, delete strictly restricted to verified admins.
+    // - Shoppers may submit a new pending WhatsApp order strictly validated by blueprint.
+    match /sales/{saleId} {
+      allow get: if request.auth != null && isValidId(saleId) && isAdmin();
+      allow list: if request.auth != null && isAdmin();
+      allow create: if isValidId(saleId)
+        && isValidSale(incoming())
+        && incoming().code == saleId
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (
+          (incoming().status == 'pendiente' && incoming().source == 'whatsapp') ||
+          isAdmin()
+        );
+      allow update: if request.auth != null
+        && isValidId(saleId)
+        && isValidSale(incoming())
+        && incoming().code == existing().code
+        && incoming().source == existing().source
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'notes', 'updatedAt'])
+        && isAdmin();
+      allow delete: if request.auth != null && isValidId(saleId) && isAdmin();
+    }
+
+    // Administrator RBAC allowlist
+    match /admins/{adminUid} {
+      allow get: if request.auth != null && isValidId(adminUid) && (request.auth.uid == adminUid || isAdmin());
+      allow list: if request.auth != null && isAdmin();
+      allow create: if request.auth != null
+        && isValidId(adminUid)
+        && isValidAdminMember(incoming())
+        && incoming().addedBy == request.auth.uid
+        && incoming().createdAt == request.time
+        && isAdmin();
+      allow update: if false;
+      allow delete: if request.auth != null && isValidId(adminUid) && isAdmin();
+    }
+  }
+}

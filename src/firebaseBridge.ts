@@ -228,12 +228,30 @@ let authReady = false;
 
 async function checkIsAdminUser(user: User | null): Promise<boolean> {
   if (!user || !user.emailVerified) return false;
-  if (user.email === BOOTSTRAPPED_ADMIN_EMAIL) return true;
   try {
     const snap = await getDoc(doc(db, 'admins', user.uid));
-    return snap.exists();
+    if (snap.exists()) return true;
+    const adminsSnap = await getDocs(query(collection(db, 'admins'), limit(1)));
+    if (adminsSnap.empty) {
+      await setDoc(doc(db, 'admins', user.uid), {
+        email: user.email || '',
+        addedBy: user.uid,
+        createdAt: serverTimestamp()
+      });
+      return true;
+    }
+    return false;
   } catch {
     return false;
+  }
+}
+
+async function getIdToken(): Promise<string> {
+  if (!auth.currentUser) return '';
+  try {
+    return await auth.currentUser.getIdToken();
+  } catch {
+    return '';
   }
 }
 
@@ -810,6 +828,7 @@ async function syncAllLocalToCloud(payload: {
   updateSaleStatusCloud,
   deleteSaleCloud,
   syncAllLocalToCloud,
+  getIdToken,
 };
 
 if (typeof document !== 'undefined') {

@@ -1781,11 +1781,11 @@
       refreshIcons(el);
     }
 
-    async function fetchWithTimeout(url, timeoutMs = 8000) {
+    async function fetchWithTimeout(url, timeoutMs = 8000, options = {}) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), timeoutMs);
       try {
-        return await fetch(url, { signal: controller.signal, cache: 'no-store' });
+        return await fetch(url, { signal: controller.signal, cache: 'no-store', ...options });
       } finally {
         clearTimeout(timer);
       }
@@ -1812,63 +1812,33 @@
     }
 
     async function fetchLiveBcvRate(manual = false) {
-      const todayIso = new Date().toISOString().split('T')[0];
-      const providers = [
-        {
-          name: 'DolarAPI Oficial',
-          url: 'https://ve.dolarapi.com/v1/dolares/oficial',
-          parse: (data) => ({
-            rate: Number(data?.promedio || data?.precio || data?.price),
-            fecha: data?.fechaActualizacion ? String(data.fechaActualizacion).split('T')[0] : todayIso
-          })
-        },
-        {
-          name: 'DolarVZLA BCV',
-          url: 'https://rates.dolarvzla.com/bcv/current.json',
-          parse: (data) => {
-            const cur = data?.current;
-            const prev = data?.previous;
-            const chosen = (cur?.date && cur.date > todayIso && prev?.usd > 0) ? prev : cur;
-            return {
-              rate: Number(chosen?.usd),
-              fecha: chosen?.date ? String(chosen.date).split('T')[0] : todayIso
-            };
-          }
-        },
-        {
-          name: 'DolarAPI Lista',
-          url: 'https://ve.dolarapi.com/v1/dolares',
-          parse: (data) => {
-            const oficial = Array.isArray(data) ? data.find(d => d?.fuente === 'oficial') : null;
-            return {
-              rate: Number(oficial?.promedio || oficial?.precio),
-              fecha: oficial?.fechaActualizacion ? String(oficial.fechaActualizacion).split('T')[0] : todayIso
-            };
-          }
+      try {
+        let token = '';
+        if (window.anyerCloud && typeof window.anyerCloud.getIdToken === 'function') {
+          token = await window.anyerCloud.getIdToken();
         }
-      ];
-
-      for (const provider of providers) {
-        try {
-          const res = await fetchWithTimeout(provider.url, 8000);
-          if (!res.ok) {
-            logError(`Proveedor BCV (${provider.name}) respondió HTTP ${res.status}`, '');
-            continue;
-          }
+        const headers = {};
+        if (token) {
+          headers['Authorization'] = `Bearer ${token}`;
+        }
+        const res = await fetchWithTimeout('/api/bcv-rate', 8000, { headers });
+        if (res.ok) {
           const data = await res.json();
-          const parsed = provider.parse(data);
-          if (Number.isFinite(parsed.rate) && parsed.rate > 0) {
-            applyLiveBcvRate(parsed.rate, parsed.fecha, provider.name, manual);
+          if (data && data.rate && !isNaN(data.rate)) {
+            applyLiveBcvRate(data.rate, data.date, data.source || 'Servidor Backend', manual);
             return true;
           }
-        } catch (err) {
-          logError(`Fallo consultando proveedor BCV (${provider.name}):`, err);
+        } else if (res.status === 429) {
+          showToast('Límite de consultas BCV excedido. Espera un momento.', 'error');
+          return false;
         }
+      } catch (err) {
+        logError('Error consultando /api/bcv-rate:', err);
       }
 
       setBcvSyncStatus('Sin conexión con BCV — usando tasa de respaldo', false);
       if (manual) {
-        showToast('No se pudo conectar al BCV. Usando tasa guardada de respaldo.', 'info');
+        showToast('No se pudo conectar al servidor BCV. Usando tasa guardada de respaldo.', 'info');
       }
       return false;
     }

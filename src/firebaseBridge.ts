@@ -1,3 +1,5 @@
+import './index.css';
+import { createIcons, icons } from 'lucide';
 import { initializeApp, getApps, getApp } from 'firebase/app';
 import {
   getAuth,
@@ -20,11 +22,19 @@ import {
   deleteDoc,
   query,
   where,
+  orderBy,
   limit,
+  runTransaction,
   serverTimestamp,
   Timestamp,
 } from 'firebase/firestore';
 import firebaseConfig from '../firebase-applet-config.json';
+
+if (typeof window !== 'undefined') {
+  (window as unknown as Record<string, unknown>).lucide = {
+    createIcons: (opts?: Record<string, unknown>) => createIcons({ icons, ...(opts || {}) }),
+  };
+}
 
 const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
 // Explicit database ID is mandatory for AI Studio provisioned Enterprise Firestore databases
@@ -68,33 +78,43 @@ function handleFirestoreError(
   operationType: OperationType,
   path: string | null
 ): never {
-  const errInfo: FirestoreErrorInfo = {
-    error: error instanceof Error ? error.message : String(error),
-    authInfo: {
-      userId: auth.currentUser?.uid,
-      email: auth.currentUser?.email,
-      emailVerified: auth.currentUser?.emailVerified,
-      isAnonymous: auth.currentUser?.isAnonymous,
-      tenantId: auth.currentUser?.tenantId,
-      providerInfo:
-        auth.currentUser?.providerData?.map((provider) => ({
-          providerId: provider.providerId,
-          email: provider.email,
-        })) || [],
-    },
-    operationType,
-    path,
-  };
-  console.error('Firestore Error: ', JSON.stringify(errInfo));
-  throw new Error(JSON.stringify(errInfo));
+  const code =
+    error && typeof error === 'object' && 'code' in error
+      ? String((error as { code?: unknown }).code || 'unknown')
+      : 'unknown';
+  if (import.meta.env.DEV) {
+    const errInfo: FirestoreErrorInfo = {
+      error: error instanceof Error ? error.message : String(error),
+      authInfo: {
+        userId: auth.currentUser?.uid,
+        email: auth.currentUser?.email,
+        emailVerified: auth.currentUser?.emailVerified,
+        isAnonymous: auth.currentUser?.isAnonymous,
+        tenantId: auth.currentUser?.tenantId,
+        providerInfo:
+          auth.currentUser?.providerData?.map((provider) => ({
+            providerId: provider.providerId,
+            email: provider.email,
+          })) || [],
+      },
+      operationType,
+      path,
+    };
+    console.warn('Firestore Error:', errInfo);
+  }
+  const safeErr = new Error(`Error de sincronización (${code}).`);
+  (safeErr as Error & { code?: string }).code = code;
+  throw safeErr;
 }
 
 async function testConnection(): Promise<void> {
   try {
-    await getDocFromServer(doc(db, 'test', 'connection'));
+    await getDocFromServer(doc(db, 'settings', 'store'));
   } catch (error) {
     if (error instanceof Error && error.message.includes('the client is offline')) {
-      console.error('Please check your Firebase configuration.');
+      if (import.meta.env.DEV) {
+        console.warn('Please check your Firebase configuration (client offline).');
+      }
     }
   }
 }
@@ -338,13 +358,14 @@ async function renderGoogleDirectButton(
       ux_mode: 'popup',
       auto_select: false,
     });
+    const maxBtnWidth = Math.min(300, Math.max(200, (container.clientWidth || 300) - 8));
     gsi.renderButton(container, {
       type: 'standard',
       theme: 'outline',
       size: 'large',
       text: 'signin_with',
       shape: 'pill',
-      width: 300,
+      width: maxBtnWidth,
     });
     return true;
   } catch {
@@ -426,7 +447,7 @@ async function loadSalesData() {
   if (!currentUser || !currentIsAdmin) return [];
   const path = 'sales';
   try {
-    const salesQ = query(collection(db, path), limit(250));
+    const salesQ = query(collection(db, path), orderBy('createdAt', 'desc'), limit(250));
     const snap = await getDocs(salesQ);
     return snap.docs
       .map((d) => {
@@ -503,14 +524,47 @@ async function saveProductCloud(product: ProductInput) {
   try {
     const ref = doc(db, 'products', id);
     const snap = await getDoc(ref);
+    const payload = buildProductPayload(product, currentUser.uid, !snap.exists());
+    const approxBytes = new TextEncoder().encode(JSON.stringify(payload)).length;
+    if (approxBytes > 900_000) {
+      const err = new Error('El producto supera el límite de 900 KB permitido en la nube. Reduce la cantidad o peso de las imágenes.');
+      (err as Error & { code?: string }).code = 'payload-too-large';
+      throw err;
+    }
     if (snap.exists()) {
-      await updateDoc(ref, buildProductPayload(product, currentUser.uid, false));
+      await updateDoc(ref, payload);
     } else {
-      await setDoc(ref, buildProductPayload(product, currentUser.uid, true));
+      await setDoc(ref, payload);
     }
     return { ok: true, id };
   } catch (error) {
+    if (error && typeof error === 'object' && 'code' in error && (error as { code?: string }).code === 'payload-too-large') {
+      throw error;
+    }
     handleFirestoreError(error, OperationType.WRITE, path);
+  }
+}
+
+async function adjustStockAtomic(productId: string, deltaQty: number) {
+  if (!currentUser || !currentIsAdmin) return { ok: false, reason: 'not-admin' };
+  const qty = Math.round(Number(deltaQty) || 0);
+  if (!qty) return { ok: true };
+  const id = sanitizeId(productId, 'p');
+  const path = `products/${id}`;
+  try {
+    const ref = doc(db, 'products', id);
+    const result = await runTransaction(db, async (tx) => {
+      const snap = await tx.get(ref);
+      if (!snap.exists()) return null;
+      const data = snap.data();
+      const nextStock = Math.max(0, Math.min(100000, Math.round(Number(data.stock || 0)) - qty));
+      const nextSold = Math.max(0, Math.min(1000000, Math.round(Number(data.sold || 0)) + qty));
+      tx.update(ref, { stock: nextStock, sold: nextSold, updatedAt: serverTimestamp() });
+      return { stock: nextStock, sold: nextSold };
+    });
+    return { ok: true, result };
+  } catch (error) {
+    handleFirestoreError(error, OperationType.UPDATE, path);
   }
 }
 
@@ -608,10 +662,14 @@ async function createSaleCloud(sale: SaleInput) {
     productId: clampStr(item.productId, 128),
     title: clampStr(item.title || 'Producto', 200),
     variant: clampStr(item.variant, 80),
-    qty: clampInt(item.qty, 1, 10000, 1),
+    qty: clampInt(item.qty, 1, 1000, 1),
     unitPrice: clampNum(item.unitPrice, 0, 1000000, 0),
   }));
   if (safeItems.length === 0) return { ok: false, reason: 'empty-items' };
+
+  const safeRate = clampNum(sale.bcvRate, 0.01, 1000000, 36.5);
+  const safeTotalUsd = clampNum(sale.totalUsd, 0, 10000000, 0);
+  const safeTotalBs = Math.min(10000000000, Math.max(0, Number((safeTotalUsd * safeRate).toFixed(2))));
 
   const payload = {
     code: id,
@@ -622,10 +680,10 @@ async function createSaleCloud(sale: SaleInput) {
     customerPhone: clampStr(sale.customerPhone, 40),
     customerAddress: clampStr(sale.customerAddress, 300),
     paymentMethod: clampStr(sale.paymentMethod || 'No especificado', 100),
-    bcvRate: clampNum(sale.bcvRate, 0.01, 1000000, 36.5),
+    bcvRate: safeRate,
     bcvDate: clampStr(sale.bcvDate, 40),
-    totalUsd: clampNum(sale.totalUsd, 0, 10000000, 0),
-    totalBs: clampNum(sale.totalBs, 0, 10000000000, 0),
+    totalUsd: safeTotalUsd,
+    totalBs: safeTotalBs,
     items: safeItems,
     notes: clampStr(sale.notes, 400),
     createdAt: serverTimestamp(),
@@ -675,6 +733,16 @@ async function deleteSaleCloud(saleId: string) {
   }
 }
 
+async function runChunked<T, R>(items: T[], size: number, fn: (item: T, idx: number) => Promise<R>): Promise<PromiseSettledResult<R>[]> {
+  const results: PromiseSettledResult<R>[] = [];
+  for (let i = 0; i < items.length; i += size) {
+    const chunk = items.slice(i, i + size);
+    const chunkRes = await Promise.allSettled(chunk.map((item, offset) => fn(item, i + offset)));
+    results.push(...chunkRes);
+  }
+  return results;
+}
+
 async function syncAllLocalToCloud(payload: {
   products: ProductInput[];
   categories: CategoryInput[];
@@ -688,22 +756,28 @@ async function syncAllLocalToCloud(payload: {
 
   await saveSettingsCloud(payload.settings);
 
-  for (let i = 0; i < payload.categories.length; i++) {
-    const res = await saveCategoryCloud(payload.categories[i], i);
-    if (res?.ok) catCount++;
-  }
-  for (const prod of payload.products) {
-    const res = await saveProductCloud(prod);
-    if (res?.ok) prodCount++;
-  }
-  for (const sale of payload.sales) {
+  const catRes = await runChunked(payload.categories, 10, (cat, i) => saveCategoryCloud(cat, i));
+  catRes.forEach((r) => {
+    if (r.status === 'fulfilled' && r.value?.ok) catCount++;
+  });
+
+  const prodRes = await runChunked(payload.products, 8, (prod) => saveProductCloud(prod));
+  prodRes.forEach((r) => {
+    if (r.status === 'fulfilled' && r.value?.ok) prodCount++;
+  });
+
+  const saleRes = await runChunked(payload.sales, 10, async (sale) => {
     const ref = doc(db, 'sales', sanitizeId(sale.id, 'PED'));
     const snap = await getDoc(ref);
     if (!snap.exists()) {
-      const res = await createSaleCloud(sale);
-      if (res?.ok) saleCount++;
+      return createSaleCloud(sale);
     }
-  }
+    return { ok: false, reason: 'exists' };
+  });
+  saleRes.forEach((r) => {
+    if (r.status === 'fulfilled' && r.value?.ok) saleCount++;
+  });
+
   return { ok: true, prodCount, catCount, saleCount };
 }
 
@@ -726,6 +800,7 @@ async function syncAllLocalToCloud(payload: {
   loadPublicStoreData,
   loadSalesData,
   saveProductCloud,
+  adjustStockAtomic,
   deleteProductCloud,
   saveCategoryCloud,
   deleteCategoryCloud,
@@ -737,4 +812,7 @@ async function syncAllLocalToCloud(payload: {
   syncAllLocalToCloud,
 };
 
+if (typeof document !== 'undefined') {
+  createIcons({ icons });
+}
 window.dispatchEvent(new CustomEvent('anyer-cloud-ready'));

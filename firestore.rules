@@ -106,6 +106,17 @@ service cloud.firestore {
         && data.updatedAt is timestamp;
     }
 
+    function isValidSaleItem(item) {
+      return item is map
+        && item.keys().hasAll(['productId', 'title', 'qty', 'unitPrice'])
+        && item.keys().hasOnly(['productId', 'title', 'variant', 'qty', 'unitPrice'])
+        && item.productId is string && item.productId.size() <= 128
+        && item.title is string && item.title.size() >= 1 && item.title.size() <= 200
+        && (!('variant' in item) || (item.variant is string && item.variant.size() <= 80))
+        && item.qty is int && item.qty >= 1 && item.qty <= 1000
+        && item.unitPrice is number && item.unitPrice >= 0 && item.unitPrice <= 1000000;
+    }
+
     function isValidSale(data) {
       return data.keys().hasAll([
           'code', 'status', 'source', 'customerName', 'customerPhone',
@@ -128,8 +139,10 @@ service cloud.firestore {
         && data.bcvDate is string && data.bcvDate.size() <= 40
         && data.totalUsd is number && data.totalUsd >= 0 && data.totalUsd <= 10000000
         && data.totalBs is number && data.totalBs >= 0 && data.totalBs <= 10000000000
+        && data.totalBs >= data.totalUsd * data.bcvRate * 0.98 - 1
+        && data.totalBs <= data.totalUsd * data.bcvRate * 1.02 + 1
         && data.items is list && data.items.size() >= 1 && data.items.size() <= 25
-        && data.items[0] is map
+        && isValidSaleItem(data.items[0])
         && data.notes is string && data.notes.size() <= 400
         && data.createdAt is timestamp
         && data.updatedAt is timestamp;
